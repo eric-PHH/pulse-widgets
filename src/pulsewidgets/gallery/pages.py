@@ -31,6 +31,7 @@ from .. import (
     CheckBox,
     ComboBox,
     FramelessWindow,
+    InfoBar,
     LineEdit,
     LiveBarChart,
     LiveLineChart,
@@ -695,9 +696,11 @@ window.show()"""
 
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
-    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单 / 进度 · 全部自绘"
+    subtitle = (
+        "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单 / 消息条 / 进度 · 全部自绘"
+    )
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
-from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu
+from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -722,6 +725,9 @@ menu.add_item("新建窗口", shortcut="Ctrl+N", callback=open_window)
 export = menu.add_menu("导出")          # 返回子菜单
 export.add_item("CSV…", callback=save_csv)
 menu.popup_at_widget(button)            # 或 menu.exec(pos) 阻塞取结果
+
+InfoBar.show_in(window, "设备掉线", "COM9 无响应，已自动重连",
+                kind="error", action="重试", on_action=reconnect)
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -905,6 +911,34 @@ bar.set_indeterminate(True)          # 未知进度"""
         inputs.addLayout(menu_row)
         self.body.addWidget(inputs_card)
 
+        info_card = QFrame()
+        info = QVBoxLayout(info_card)
+        info.setContentsMargins(16, 14, 16, 14)
+        info.setSpacing(10)
+        info.addWidget(_label("消息条", "sectionTitle"))
+        bar_row = QHBoxLayout()
+        bar_row.setSpacing(10)
+        for caption, kind, title, detail in (
+            ("信息", "info", "采集已开始", "COM9 · 24 kHz · 3 通道 · 缓冲 4 s"),
+            ("成功", "success", "标定通过", "灵敏度 112.4 mV/g，偏差 0.7%"),
+            ("警告", "warning", "通道 2 接近饱和", "峰值 9.1 V，上限 10 V"),
+            ("错误", "error", "设备掉线", "COM9 在 12:41:07 无响应，已重连 1 次"),
+        ):
+            button = Button(caption, kind="secondary")
+            button.clicked.connect(
+                lambda _checked=False, k=kind, t=title, d=detail: self._show_bar(k, t, d)
+            )
+            bar_row.addWidget(button)
+        bar_row.addStretch(1)
+        info.addLayout(bar_row)
+        info.addWidget(
+            _label(
+                "点一下从窗口顶部滑入 · 多条依次下移 · 悬停暂停自动关闭 · 也能当普通行内控件",
+                "hint",
+            )
+        )
+        self.body.addWidget(info_card)
+
         progress_card = QFrame()
         progress = QHBoxLayout(progress_card)
         progress.setContentsMargins(16, 14, 16, 14)
@@ -947,6 +981,19 @@ bar.set_indeterminate(True)          # 未知进度"""
 
     def _on_progress(self, value: int) -> None:
         self.progress_bar.setValue(value)
+
+    def _show_bar(self, kind: str, title: str, detail: str) -> None:
+        InfoBar.show_in(
+            self.window(),
+            title,
+            detail,
+            kind=kind,
+            action="查看日志",
+            on_action=lambda: InfoBar.show_in(
+                self.window(), "已打开日志", "logs/acoustic.log", kind="info", auto_close_ms=1800
+            ),
+            auto_close_ms=4000,
+        )
 
     def _validate_name(self) -> None:
         empty = not self.name_edit.text().strip()

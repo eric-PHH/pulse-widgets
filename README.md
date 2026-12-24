@@ -93,6 +93,7 @@ thread — only property changes and painting must stay on the GUI thread.
 | `ComboBox` | Drop-down | self-drawn popup with shadow and rounded corners, keyboard nav, disabled rows skipped, capped visible rows |
 | `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` | Text input | native editing (caret, undo, CJK IME), painted frame with focus ring and error state, clear / hold-to-reveal / search buttons hit-tested in-line |
 | `Menu` / `MenuItem` | Popup menu | self-drawn card and rows, submenus, checkable rows, shortcut column, arrow-key nav, screen-edge flip, scroll thumb |
+| `InfoBar` | Message banner | four semantic kinds, hand-drawn glyph disc, optional action and close, slide-in / fade-out, auto-close that pauses on hover, `show_in()` for a stacking toast overlay |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
 
 ## Window shell

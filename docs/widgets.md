@@ -353,6 +353,46 @@ back, a menu generated in a loop can tell its rows apart through `data` alone.
   opens it instead of triggering.
 - Clicking outside closes it — `Qt.Popup` does that, no global event filter needed.
 
+### InfoBar
+
+A message banner in the four semantic levels, painted like everything else: a level-tinted
+icon disc with a hand-drawn glyph, a title, a single-line detail, an optional text action
+and an optional close button.
+
+```python
+from pulsewidgets import InfoBar
+
+# As a toast stack at the top of a window: slides in, stacks, auto-closes.
+InfoBar.show_in(window, "设备掉线", "COM9 无响应，已自动重连",
+                kind="error", action="重试", on_action=reconnect, auto_close_ms=4000)
+
+# Or as a plain row inside a layout.
+bar = InfoBar("标定通过", "灵敏度 112.4 mV/g", kind="success")
+layout.addWidget(bar)
+bar.start()          # slide-in animation; optional, the row is visible anyway
+```
+
+| Member | Description |
+|---|---|
+| `InfoBar(title, content="", kind="info", action="", on_action=None, closable=True, parent=None)` | Build one |
+| `set_title(text)` / `set_content(text)` / `set_kind(kind)` | Update in place (`info` / `success` / `warning` / `error`) |
+| `set_action(text, callback=None)` / `set_closable(bool)` | Optional trailing pieces |
+| `start(auto_close_ms=0)` / `close()` | Slide in, and optionally fade out after a delay |
+| `pause_auto_close()` / `resume_auto_close()` | Hold and restart the countdown (hover does this by itself) |
+| `action_triggered()` / `closed()` | Signals |
+| `InfoBar.show_in(parent, title, content="", kind="info", action="", on_action=None, auto_close_ms=0, closable=True)` | Classmethod: mount as a top-centred overlay of `parent` |
+
+**Behaviour notes**
+
+- The overlay keeps itself centred, follows `parent` resizes through an event filter, and
+  stacks later bars `HEIGHT + OVERLAY_GAP` below the visible ones. Closing one pulls the
+  ones under it back up.
+- Hovering a button pauses the auto-close countdown and resumes with the time that was
+  left, measured with `time.monotonic()` rather than a fresh full delay.
+- The icon glyph flips to the page colour on bright level colours (dark-theme warning
+  yellow, error pink) so it never washes out.
+- Width follows the text up to `MAX_WIDTH` (520 px); past that the detail line elides.
+
 ### ProgressBar, ProgressRing
 
 | Member | Description |

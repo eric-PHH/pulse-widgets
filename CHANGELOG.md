@@ -37,6 +37,11 @@ All notable changes to this project are documented here. The format follows
   free). Commands, checkable rows, separators and submenus; arrow-key navigation that
   skips separators and disabled rows; screen-edge flipping; `exec()` for a blocking
   `MenuItem | None`, `popup()` / `popup_at_widget()` for the non-blocking path.
+- `InfoBar` — semantic message banner (`info` / `success` / `warning` / `error`) with a
+  hand-drawn glyph disc, title, single-line detail, optional text action and close button.
+  `start()` slides it in, `close()` fades it out, `auto_close_ms` counts down only while the
+  pointer is away; `show_in(parent, …)` mounts it as a top-centred overlay that follows
+  parent resizes and stacks newer bars below the visible ones.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a

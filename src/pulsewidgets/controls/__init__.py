@@ -1,8 +1,9 @@
-"""Hand-drawn form controls: buttons, tags, toggles, progress, inputs, menus."""
+"""Hand-drawn form controls: buttons, tags, toggles, progress, inputs, menus, banners."""
 
 from .base import ControlWidget, blend
 from .button import Button, IconButton, Tag
 from .combo_box import ComboBox, ComboItem
+from .info_bar import InfoBar
 from .line_edit import LineEdit, PasswordLineEdit, SearchLineEdit
 from .menu import Menu, MenuItem
 from .progress import ProgressBar, ProgressRing
@@ -15,6 +16,7 @@ __all__ = [
     "ComboItem",
     "ControlWidget",
     "IconButton",
+    "InfoBar",
     "LineEdit",
     "Menu",
     "MenuItem",
