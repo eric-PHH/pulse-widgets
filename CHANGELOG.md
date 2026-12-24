@@ -55,6 +55,17 @@ All notable changes to this project are documented here. The format follows
   with a left bar that slides to the new row in 150 ms. Keyboard: `Up`/`Down` walk the
   items, `Left`/`Right` fold and unfold the current section, `Home`/`End` jump to the
   ends, `Enter` emits `itemActivated` again for the current row.
+- `Breadcrumb` / `Crumb` — the trail to the current page: ancestors in the secondary
+  colour and clickable (`linkActivated`, the current step is inert), the leaf in the text
+  colour and bold, `truncate_to()` for the usual "went back one level" response. When the
+  path is wider than the control the root and the last steps stay and the middle folds
+  into a `…`.
+- `Pagination` — 1-based pager with `‹ ›` arrows, `…` ranges and a filled accent pill on
+  the current page. Folds to `max_buttons` slots (first and last always shown), clicking a
+  `…` walks the window, arrows grey out at the ends, `pageChanged(page)` on any change,
+  arrow keys / `Home` / `End` from the keyboard.
+- `NavigationPanel(surface=...)` also takes `"none"`, which paints no background at all so
+  the panel can sit on a container the theme does not own.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
@@ -75,6 +86,12 @@ All notable changes to this project are documented here. The format follows
 - `ControlWidget` — public base class with theme subscription and interaction state for
   your own controls.
 - Gallery page `基础控件 Buttons & Inputs`.
+
+### Changed
+
+- The gallery sidebar is now the library's own `NavigationPanel` (grouped into 实时监控 /
+  图表 / 外壳与控件) instead of a `QListWidget`, so the gallery is a real consumer of the
+  navigation it ships. The `QListWidget#nav` rules are gone from the shell stylesheet.
 
 ## [0.1.0] — 2026-12-24
 

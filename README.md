@@ -96,6 +96,8 @@ thread — only property changes and painting must stay on the GUI thread.
 | `InfoBar` | Message banner | four semantic kinds, hand-drawn glyph disc, optional action and close, slide-in / fade-out, auto-close that pauses on hover, `show_in()` for a stacking toast overlay |
 | `TabView` / `TabItem` | Tabs | self-drawn strip with a sliding accent underline, per-tab close buttons, pinned tabs, keyboard nav, sideways scroll when the tabs overflow, any widget as a page |
 | `NavigationPanel` / `NavItem` | Side navigation | sections that fold, icon and badge per row, accent pill plus a left bar that slides between rows, keyboard nav |
+| `Breadcrumb` / `Crumb` | Breadcrumb trail | clickable ancestors, bold current step, `truncate_to()` to go back, middle folds into `…` when narrow |
+| `Pagination` | Pager | 1-based, `‹ ›` arrows, `…` ranges that walk the window, accent pill on the current page, `max_buttons` slots |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
 
 ## Window shell

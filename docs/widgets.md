@@ -481,6 +481,71 @@ nav.itemActivated.connect(open_page)
 - The highlight only animates when the target row was already on screen; after a
   fold that moves rows around it snaps, which keeps it from sliding from a stale
   position.
+- `surface` is what the panel paints behind the rows: `"bg"` for the theme
+  background, `"card"` for the card colour, any hex, or `"none"` to paint nothing
+  at all — that last one is what to use on a sidebar whose background the theme
+  does not own. The gallery shell uses it for its own sidebar.
+
+### Breadcrumb
+
+Where you are, and how you got there.
+
+```python
+from pulsewidgets import Breadcrumb
+
+trail = Breadcrumb()
+trail.add_items(["采集", "通道 1", "标定记录"])   # the last step is "current"
+trail.linkActivated.connect(lambda i: trail.truncate_to(i))
+```
+
+| Member | Description |
+|---|---|
+| `add_item(text, data=None, enabled=True)` / `add_items(texts)` | Append steps; the step just added becomes current |
+| `set_path(texts)` | Replace the whole trail, current = last |
+| `count()` / `item(i)` / `path()` / `set_item_text(i, text)` | Read and edit |
+| `current_index()` / `current_text()` / `set_current_index(i, emit=True)` | Which step is "here" |
+| `truncate_to(index, emit=True)` | Cut everything after `index` — the usual response to a click |
+| `linkActivated(int)` / `currentChanged(int)` | Signals |
+
+**Behaviour notes**
+
+- The current step is drawn in the text colour and bold and does not react to the
+  mouse; every other enabled step turns accent on hover and emits `linkActivated`
+  on press. The control never navigates on its own.
+- When the trail is wider than the widget, the root stays and the steps closest to
+  the current one are kept, with the rest folded into a `…`. If even the root and
+  the leaf cannot fit, only the current step is shown, elided.
+- `sizeHint()` is the natural width of the whole trail, so a breadcrumb in a
+  toolbar will not squeeze itself until the layout makes it.
+
+### Pagination
+
+```python
+from pulsewidgets import Pagination
+
+pager = Pagination(page_count=42, current=7, max_buttons=7)
+pager.pageChanged.connect(reload_page)      # 1-based
+```
+
+| Member | Description |
+|---|---|
+| `Pagination(page_count=1, current=1, max_buttons=7)` | Build one; pages are 1-based |
+| `page_count()` / `set_page_count(n, current=None)` | Total pages, current clamped into range |
+| `current_page()` / `set_current_page(page, emit=True)` | Position |
+| `next_page()` / `previous_page()` / `is_at_start()` / `is_at_end()` | Stepping |
+| `max_buttons()` / `set_max_buttons(n)` | How many page slots the pager may take, `…` included |
+| `pages()` | The slots on show, `-1` for a folded range — handy for tests |
+| `pageChanged(int)` | Emitted whenever the page actually changes |
+
+**Behaviour notes**
+
+- First and last are always shown, and the window around the current page shrinks
+  as it approaches an end: `1 … 6 [7] 8 … 42` becomes `1 2 3 4 5 … 42` near the
+  start and `1 … 38 39 40 41 [42]` at the end.
+- Clicking a `…` walks the window by `max_buttons - 2`, which is the only way to
+  cover a long range without a page-size selector.
+- The arrows grey out at the ends instead of disappearing, so the control keeps its
+  width. Arrow keys, `Home` and `End` work from the keyboard.
 
 ### ProgressBar, ProgressRing
 

@@ -68,7 +68,10 @@ def test_gallery_builds_every_page(qtbot):
     qtbot.addWidget(window)
     window.resize(1320, 860)
     window.show()
-    assert window.stack.count() == len(window.pages) == window.nav.count()
+    assert window.stack.count() == len(window.pages)
+    # The sidebar adds one header row per section on top of the page rows.
+    assert window.nav.count() == len(window.pages) + 3
+    assert window.nav.row_text(0) == "实时监控"
 
     for index, page in enumerate(window.pages):
         window.select_page(index)
@@ -90,4 +93,17 @@ def test_gallery_theme_toggle_repaints_shell(qtbot):
     manager.toggle()
     assert window.theme_button.text() == "亮色"
     manager.toggle()
+    window.close()
+
+def test_sidebar_is_the_navigation_panel(qtbot):
+    window = GalleryWindow()
+    qtbot.addWidget(window)
+    window.resize(1200, 800)
+    window.show()
+    # The shell sits its own panel on the sidebar background, so no fill of its own.
+    assert window.nav.surface() == "none"
+    for index in range(len(window.pages)):
+        window.select_page(index)
+        assert window.nav.current_row() == window._nav_rows[index]
+        assert window.stack.currentWidget() is window.pages[index]
     window.close()

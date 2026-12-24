@@ -35,26 +35,6 @@ def shell_qss(tokens: ThemeTokens) -> str:
     QLabel#hint {{ color: {p.text_secondary}; font-size: 11px; }}
     QLabel#metric {{ color: {p.text}; font-size: 13px; }}
 
-    QListWidget#nav {{
-        background: transparent;
-        border: none;
-        outline: none;
-        color: {p.text};
-        font-size: 13px;
-    }}
-    QListWidget#nav::item {{
-        padding: 9px 12px;
-        border-radius: {radius + 2}px;
-        margin: 1px 8px;
-        color: {p.text};
-    }}
-    QListWidget#nav::item:hover {{ background: {rgba(p.card, 160)}; }}
-    QListWidget#nav::item:selected {{
-        background: {rgba(p.accent, 34)};
-        color: {p.accent};
-        font-weight: 600;
-    }}
-
     QPushButton {{
         background: {p.surface};
         color: {p.text};

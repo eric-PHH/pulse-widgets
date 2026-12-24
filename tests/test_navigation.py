@@ -254,6 +254,19 @@ class TestRendering:
                 painter.end()
                 assert image.pixelColor(4, 4).alpha() == 255
 
+    def test_surface_none_leaves_the_parent_showing(self, qtbot):
+        panel = NavigationPanel(surface="none")
+        qtbot.addWidget(panel)
+        panel.add_item("A")
+        panel.set_current_row(0, animate=False)
+        image = QImage(panel.size(), QImage.Format.Format_ARGB32)
+        image.fill(0)
+        painter = QPainter(image)
+        panel.paint_control(painter, QRectF(panel.rect()))
+        painter.end()
+        corner = image.pixelColor(panel.width() - 3, panel.height() - 3)
+        assert corner.alpha() == 0
+
     def test_surface_defaults_and_accessor(self, qtbot):
         panel = NavigationPanel(surface="card")
         qtbot.addWidget(panel)

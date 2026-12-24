@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 
 from .. import (
     AlarmBadge,
+    Breadcrumb,
     Button,
     CheckBox,
     ComboBox,
@@ -37,6 +38,7 @@ from .. import (
     LiveLineChart,
     Menu,
     NavigationPanel,
+    Pagination,
     PasswordLineEdit,
     ProgressBar,
     ProgressRing,
@@ -699,12 +701,12 @@ window.show()"""
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
     subtitle = (
-        "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单"
-        " / 消息条 / 页签 / 导航 / 进度 · 全部自绘"
+        "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单 / 消息条"
+        " / 页签 / 导航 / 面包屑 / 分页 / 进度 · 全部自绘"
     )
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
 from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar, TabView
-from pulsewidgets import NavigationPanel
+from pulsewidgets import NavigationPanel, Breadcrumb, Pagination
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -746,6 +748,14 @@ nav.add_item("监控看板", icon=icon_board)        # QIcon 可选
 nav.add_item("告警记录", badge="3")              # 右侧计数胶囊
 nav.add_section("配置", foldable=True)          # 点标题折叠整组
 nav.itemActivated.connect(open_page)
+
+trail = Breadcrumb()
+trail.add_items(["采集", "通道 1", "标定记录"])   # 最后一步自动成为当前页
+trail.linkActivated.connect(lambda i: trail.truncate_to(i))
+trail.set_path(load_path())                     # 或整条替换
+
+pager = Pagination(page_count=42, current=7, max_buttons=7)
+pager.pageChanged.connect(reload_page)          # 1 起页；点 … 按窗口步进
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -1031,6 +1041,47 @@ bar.set_indeterminate(True)          # 未知进度"""
         )
         self.body.addWidget(nav_card)
 
+        trail_card = QFrame()
+        trail = QVBoxLayout(trail_card)
+        trail.setContentsMargins(16, 14, 16, 14)
+        trail.setSpacing(10)
+        trail.addWidget(_label("面包屑", "sectionTitle"))
+        self.trail = Breadcrumb()
+        self.trail.add_items(["采集", "通道 1", "标定记录", "第 3 页"])
+        self.trail.setFixedWidth(420)
+        trail.addWidget(self.trail)
+        narrow = Breadcrumb()
+        narrow.add_items(["采集", "通道 1", "标定记录", "第 3 页", "通道明细"])
+        narrow.set_current_index(2, emit=False)
+        narrow.setFixedWidth(210)
+        trail.addLayout(_controls("窄宽度", narrow))
+        self.trail_state = _label("当前：第 3 页", "hint")
+        trail.addWidget(self.trail_state)
+        trail.addWidget(
+            _label("点上级只发出 linkActivated，截断用 truncate_to()；放不下时中段折成 …", "hint")
+        )
+        self.trail.linkActivated.connect(self._on_crumb)
+        self.body.addWidget(trail_card)
+
+        pager_card = QFrame()
+        pager = QVBoxLayout(pager_card)
+        pager.setContentsMargins(16, 14, 16, 14)
+        pager.setSpacing(10)
+        pager.addWidget(_label("分页", "sectionTitle"))
+        self.pager = Pagination(page_count=42, current=7, max_buttons=7)
+        pager.addWidget(self.pager)
+        self.pager_compact = Pagination(page_count=42, current=7, max_buttons=5)
+        pager.addLayout(_controls("5 槽位", self.pager_compact))
+        self.pager_state = _label("第 7 / 42 页", "hint")
+        pager.addWidget(self.pager_state)
+        pager.addWidget(
+            _label("1 起页 · 首末页常驻 · 点 … 按窗口步进 · 左右方向键翻页", "hint")
+        )
+        self.pager.pageChanged.connect(
+            lambda page: self.pager_state.setText(f"第 {page} / {self.pager.page_count()} 页")
+        )
+        self.body.addWidget(pager_card)
+
         progress_card = QFrame()
         progress = QHBoxLayout(progress_card)
         progress.setContentsMargins(16, 14, 16, 14)
@@ -1070,6 +1121,10 @@ bar.set_indeterminate(True)          # 未知进度"""
 
         self.body.addWidget(progress_card)
         self.body.addStretch(1)
+
+    def _on_crumb(self, index: int) -> None:
+        self.trail.truncate_to(index)
+        self.trail_state.setText(f"当前：{self.trail.current_text()}")
 
     def _on_progress(self, value: int) -> None:
         self.progress_bar.setValue(value)

@@ -1,11 +1,13 @@
 """Pulse-Widgets: real-time data-visualization widgets for PySide6."""
 
 from .controls import (
+    Breadcrumb,
     Button,
     CheckBox,
     ComboBox,
     ComboItem,
     ControlWidget,
+    Crumb,
     IconButton,
     InfoBar,
     LineEdit,
@@ -13,6 +15,7 @@ from .controls import (
     MenuItem,
     NavigationPanel,
     NavItem,
+    Pagination,
     PasswordLineEdit,
     ProgressBar,
     ProgressRing,
@@ -44,11 +47,13 @@ __version__ = "0.1.0"
 __all__ = [
     "AlarmBadge",
     "Button",
+    "Breadcrumb",
     "ChartWidget",
     "CheckBox",
     "ComboBox",
     "ComboItem",
     "ControlWidget",
+    "Crumb",
     "FramelessWindow",
     "IconButton",
     "InfoBar",
@@ -59,6 +64,7 @@ __all__ = [
     "MenuItem",
     "NavItem",
     "NavigationPanel",
+    "Pagination",
     "PasswordLineEdit",
     "ProgressBar",
     "ProgressRing",

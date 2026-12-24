@@ -1,4 +1,8 @@
-"""Gallery shell: sidebar navigation, per-page demos, theme controls."""
+"""Gallery shell: sidebar navigation, per-page demos, theme controls.
+
+The sidebar is the library's own ``NavigationPanel`` rather than a ``QListWidget``
+— the gallery is the first consumer of every control it shows.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +13,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
-    QListWidget,
     QMainWindow,
     QPushButton,
     QScrollArea,
@@ -19,6 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import __version__
+from ..controls.navigation import NavigationPanel
 from ..theme.manager import ThemeManager
 from .pages import (
     BarChartPage,
@@ -34,6 +38,13 @@ from .pages import (
 from .style import shell_qss
 
 ACCENTS = ("#0078D4", "#5B8DEF", "#00B294", "#8B5CF6", "#FF6A00", "#C42B1C")
+
+# Sidebar sections, in the order they appear: (caption, page indices).
+SECTIONS = (
+    ("实时监控", (0, 1, 2, 5)),
+    ("图表", (3, 4)),
+    ("外壳与控件", (6, 7, 8)),
+)
 
 
 class GalleryWindow(QMainWindow):
@@ -54,10 +65,11 @@ class GalleryWindow(QMainWindow):
             WindowPage(),
             ControlsPage(),
         ]
+        self._nav_rows: list[int] = [0] * len(self.pages)
         self._build()
         self._manager.themeChanged.connect(self._apply_theme)
         self._apply_theme(self._manager.tokens)
-        self.nav.setCurrentRow(0)
+        self.select_page(0)
 
     # -- construction ---------------------------------------------------
     def _build(self) -> None:
@@ -86,13 +98,14 @@ class GalleryWindow(QMainWindow):
         column.addWidget(meta)
         column.addSpacing(14)
 
-        self.nav = QListWidget()
-        self.nav.setObjectName("nav")
-        self.nav.setFrameShape(QFrame.Shape.NoFrame)
-        self.nav.setCursor(Qt.CursorShape.PointingHandCursor)
-        for page in self.pages:
-            self.nav.addItem(page.title.split(" ")[0])
-        self.nav.currentRowChanged.connect(self._on_page_changed)
+        self.nav = NavigationPanel(surface="none", width=204)
+        for caption, indices in SECTIONS:
+            self.nav.add_section(caption)
+            for index in indices:
+                row = self.nav.add_item(self.pages[index].title.split(" ")[0], data=index)
+                self._nav_rows[index] = row
+        self.nav.currentChanged.connect(self._on_nav_row_changed)
+        self.nav.itemActivated.connect(self._on_nav_row_changed)
         column.addWidget(self.nav, 1)
 
         footer = QLabel("纯 QPainter 绘制\n除 PySide6 外零依赖")
@@ -164,9 +177,12 @@ class GalleryWindow(QMainWindow):
         return holder
 
     # -- behaviour ------------------------------------------------------
-    def _on_page_changed(self, index: int) -> None:
-        if index < 0:
-            return
+    def _on_nav_row_changed(self, row: int) -> None:
+        data = self.nav.row(row).data if self.nav.row(row) is not None else None
+        if isinstance(data, int):
+            self._show_page(data)
+
+    def _show_page(self, index: int) -> None:
         self.stack.setCurrentIndex(index)
         page = self.pages[index]
         self.title_label.setText(page.title)
@@ -174,7 +190,10 @@ class GalleryWindow(QMainWindow):
 
     def select_page(self, index: int) -> None:
         """Switch pages by index (used by screenshots and tests)."""
-        self.nav.setCurrentRow(index)
+        self.nav.set_current_row(self._nav_rows[index])
+        # The panel only emits on an actual change, so set the page either way.
+        if self.stack.currentIndex() != index:
+            self._show_page(index)
 
     def _apply_theme(self, tokens) -> None:
         self.setStyleSheet(shell_qss(tokens))

@@ -1,0 +1,18 @@
+feat(controls): Breadcrumb and Pagination, and a sidebar that eats its own dog food
+
+Breadcrumb lays the trail out with font metrics instead of a layout: the root
+stays, the steps nearest the current one are kept, and the middle folds into an
+ellipsis when the control is too narrow. Ancestors are clickable and emit
+linkActivated (the current step is inert and bold); truncate_to() is the usual
+response, so navigation stays the caller's job.
+
+Pagination is one widget drawing every slot. First and last are always shown and
+the window around the current page shrinks near either end; clicking an ellipsis
+walks the window by max_buttons - 2, which covers long ranges without a page-size
+selector. The current page is an accent pill with white text, same as a primary
+button, in both themes.
+
+The gallery sidebar is now NavigationPanel in three sections instead of a
+QListWidget. That needed surface "none": a mode that paints no background, so the
+panel can sit on a container the theme does not own. The QListWidget#nav rules are
+gone from the shell stylesheet with it.

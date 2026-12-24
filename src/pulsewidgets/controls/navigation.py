@@ -143,8 +143,13 @@ class NavigationPanel(ControlWidget):
         return self._surface
 
     def set_surface(self, surface: str) -> None:
-        """What the panel paints behind the rows: ``"bg"``, ``"card"`` or a hex colour."""
-        self._surface = surface or "bg"
+        """What the panel paints behind the rows.
+
+        ``"bg"`` fills with the theme background, ``"card"`` with the card colour, a
+        hex colour fills with that, and ``"none"`` leaves the parent's background
+        showing — use that when the panel sits on something the theme does not own.
+        """
+        self._surface = surface or "none"
         self.update()
 
     # -- folding --------------------------------------------------------
@@ -316,18 +321,22 @@ class NavigationPanel(ControlWidget):
         self.update()
 
     # -- painting -------------------------------------------------------
-    def _surface_color(self) -> QColor:
+    def _surface_color(self) -> QColor | None:
         palette = self.tokens.palette
         if self._surface == "card":
             return QColor(palette.card)
-        if self._surface in ("bg", "", None):
+        if self._surface == "bg":
             return QColor(palette.bg)
+        if self._surface in ("", "none", "transparent", None):
+            return None
         return QColor(self._surface)
 
     def paint_control(self, painter: QPainter, rect: QRectF) -> None:
         tokens = self.tokens
         radius = tokens.shape.radius_control
-        painter.fillRect(rect, self._surface_color())
+        surface = self._surface_color()
+        if surface is not None:
+            painter.fillRect(rect, surface)
 
         highlight_y, highlight_h = self._current_highlight()
         if highlight_h > 0:
