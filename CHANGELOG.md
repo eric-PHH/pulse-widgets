@@ -26,6 +26,12 @@ All notable changes to this project are documented here. The format follows
   `removeItem` / `clear` / `findText` / `findData` / `itemText` / `itemData` /
   `setItemEnabled` / `setCurrentIndex` / `setCurrentText`), plus `activated` /
   `textActivated` alongside `currentIndexChanged`.
+- `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` — themed single-line inputs that keep
+  the native `QLineEdit` core, so the caret, selection, undo, clipboard, validators and
+  CJK IME composition are untouched, while the frame, focus ring and error state are
+  painted with the theme tokens. Buttons (clear, hold-to-reveal eye, search) are
+  hit-tested inside the editor rather than added as child widgets — a child button would
+  steal focus and break IME mid-word. `SearchLineEdit` emits `searched(str)` / `cleared`.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a

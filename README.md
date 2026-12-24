@@ -91,6 +91,7 @@ thread — only property changes and painting must stay on the GUI thread.
 | `Button` / `IconButton` / `Tag` | Form controls | four button kinds, icon buttons, coloured pills — hover, press, focus drawn by hand |
 | `Switch` / `CheckBox` / `RadioButton` | Toggles | animated knobs and ticks, `RadioGroup` keeps a set exclusive |
 | `ComboBox` | Drop-down | self-drawn popup with shadow and rounded corners, keyboard nav, disabled rows skipped, capped visible rows |
+| `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` | Text input | native editing (caret, undo, CJK IME), painted frame with focus ring and error state, clear / hold-to-reveal / search buttons hit-tested in-line |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
 
 ## Window shell

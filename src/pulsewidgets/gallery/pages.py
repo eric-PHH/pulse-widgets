@@ -31,13 +31,16 @@ from .. import (
     CheckBox,
     ComboBox,
     FramelessWindow,
+    LineEdit,
     LiveBarChart,
     LiveLineChart,
+    PasswordLineEdit,
     ProgressBar,
     ProgressRing,
     RadialGauge,
     RadioButton,
     RadioGroup,
+    SearchLineEdit,
     StatCard,
     StatusLamp,
     Switch,
@@ -701,8 +704,9 @@ window.show()"""
 
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
-    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 进度条 / 进度环 · 全部自绘"
+    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 进度条 / 进度环 · 全部自绘"
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
+from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -713,6 +717,14 @@ dark.toggled.connect(set_dark)
 combo = ComboBox(placeholder="请选择机种")
 combo.addItems(["G1612", "G1614", "G1701"])
 combo.activated.connect(on_pick)     # 只在用户选择时触发
+
+name = LineEdit("1 号工位", clear_button=True)
+name.set_error(not name.text().strip())   # 校验未过：边框转红
+
+pwd = PasswordLineEdit(placeholder="登录口令")   # 按住眼睛才显示
+
+find = SearchLineEdit()
+find.searched.connect(run_query)
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -832,6 +844,40 @@ bar.set_indeterminate(True)          # 未知进度"""
         toggles.addLayout(combo_row)
         self.body.addWidget(toggles_card)
 
+        inputs_card = QFrame()
+        inputs = QVBoxLayout(inputs_card)
+        inputs.setContentsMargins(16, 14, 16, 14)
+        inputs.setSpacing(10)
+        inputs.addWidget(_label("输入框", "sectionTitle"))
+
+        input_row = QHBoxLayout()
+        input_row.setSpacing(10)
+        self.name_edit = LineEdit(placeholder="必填：工位名称", clear_button=True)
+        self.name_edit.setFixedWidth(190)
+        self.name_edit.editingFinished.connect(self._validate_name)
+        self.pwd_edit = PasswordLineEdit(placeholder="登录口令")
+        self.pwd_edit.setFixedWidth(170)
+        self.search_edit = SearchLineEdit()
+        self.search_edit.setFixedWidth(190)
+        self.search_edit.setText("G1612")
+        for widget, caption in (
+            (self.name_edit, "工位"),
+            (self.pwd_edit, "口令"),
+            (self.search_edit, "搜索"),
+        ):
+            input_row.addWidget(_label(caption, "hint"))
+            input_row.addWidget(widget)
+        input_row.addStretch(1)
+        inputs.addLayout(input_row)
+
+        self.input_state = _label("工位名称留空会触发错误态", "hint")
+        self.search_edit.searched.connect(
+            lambda text: self.input_state.setText(f"搜索「{text}」" if text else "搜索已清空")
+        )
+        self.search_edit.cleared.connect(lambda: self.input_state.setText("搜索已清空"))
+        inputs.addWidget(self.input_state)
+        self.body.addWidget(inputs_card)
+
         progress_card = QFrame()
         progress = QHBoxLayout(progress_card)
         progress.setContentsMargins(16, 14, 16, 14)
@@ -874,6 +920,14 @@ bar.set_indeterminate(True)          # 未知进度"""
 
     def _on_progress(self, value: int) -> None:
         self.progress_bar.setValue(value)
+
+    def _validate_name(self) -> None:
+        empty = not self.name_edit.text().strip()
+        self.name_edit.set_error(empty)
+        if empty:
+            self.input_state.setText("工位名称不能为空")
+        else:
+            self.input_state.setText(f"工位名称已填：{self.name_edit.text().strip()}")
 
 
 __all__ = [

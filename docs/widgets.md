@@ -200,8 +200,8 @@ Pill showing the number of unacknowledged alarms.
 ## Controls
 
 Form controls from `pulsewidgets.controls` — same tokens, same interaction states, no
-stylesheets. All of them derive from `ControlWidget`, which handles theme subscription,
-hover/press tracking and keyboard focus rings.
+stylesheets of yours to keep in sync. All of them derive from `ControlWidget`, which
+handles theme subscription, hover/press tracking and keyboard focus rings.
 
 ### Button
 
@@ -240,6 +240,70 @@ save.clicked.connect(do_save)
 | `RadioGroup()` | Keeps members exclusive; `add(button)`, `changed(int)`, `current_index()` |
 | `setChecked(bool, animate=True)` / `isChecked()` / `toggle()` | Shared API |
 | `toggled(bool)` | Shared signal |
+
+### ComboBox
+
+Rounded field with a self-drawn popup — no `QComboBox`, no `QAction` list, no native
+drop-down, so the popup keeps its radius and shadow under a dark theme.
+
+```python
+combo = ComboBox(placeholder="请选择机种")
+combo.addItems(["G1612", "G1614", "G1701"])
+combo.setItemEnabled(2, False)
+combo.activated.connect(on_pick)
+```
+
+| Member | Description |
+|---|---|
+| `ComboBox(items=None, placeholder="", max_visible_items=8)` | Constructor; items are `str` or `ComboItem` |
+| `addItem` / `addItems` / `insertItem` / `removeItem` / `clear` / `count` | Item list |
+| `currentIndex` / `setCurrentIndex(i)` | `-1` clears the field |
+| `currentText` / `setCurrentText` / `currentData` | Current values |
+| `findText` / `findData` / `itemText` / `itemData` | Lookup by value |
+| `setItemEnabled` / `isItemEnabled` | Disabled rows are skipped by the keyboard |
+| `currentIndexChanged` / `activated` / `textActivated` | Any change / user picks / user picks, by text |
+
+`ComboItem(text, data=None, enabled=True)` is the row type returned by the lookups.
+
+### LineEdit, PasswordLineEdit, SearchLineEdit
+
+The editing core stays native `QLineEdit`: caret, selection, undo, clipboard and — most
+importantly — CJK IME composition keep working. Only the chrome is painted: rounded
+frame, focus ring, error state, and the clear / reveal / search buttons. The buttons are
+hit-tested inside the editor rather than added as child widgets, because a child button
+would steal focus and break IME mid-word.
+
+```python
+from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit
+
+name = LineEdit("1 号工位", placeholder="必填", clear_button=True)
+name.set_error(not name.text().strip())      # red frame, no dialog needed
+
+pwd = PasswordLineEdit(placeholder="登录口令")   # hold the eye to reveal
+
+find = SearchLineEdit()
+find.searched.connect(run_query)             # Enter and the magnifier both fire it
+```
+
+| Member | Description |
+|---|---|
+| `LineEdit(text="", placeholder="", clear_button=False, error=False)` | Constructor |
+| `set_error(bool)` / `is_error()` | Error frame |
+| `set_clear_button_enabled(bool)` / `setClearButtonEnabled` | X button, shown while focused and non-empty |
+| `PasswordLineEdit(text="", placeholder="")` | Masked field with a hold-to-reveal eye |
+| `is_password_visible()` / `set_password_visible(bool)` | Reveal state; the caret position is kept |
+| `SearchLineEdit(text="", placeholder="搜索", clear_button=True)` | Field with a magnifier |
+| `searched(str)` / `cleared` | Emitted on search with text / on search while empty |
+| `search()` | Trigger the same path programmatically |
+
+Everything `QLineEdit` offers works unchanged: `text()`, `setText()`, `textChanged`,
+`textEdited`, `returnPressed`, validators, input masks, `setEchoMode`, `undo()`.
+
+The field paints its own panel, so it switches off the style's opaque one with a single
+widget-local rule (`background: transparent; border: none;`). Without it, the Windows 11
+style — or any stylesheet on an ancestor — paints a square native text-field background
+straight over the rounded frame. That rule is applied to the field itself and never
+propagates to your widgets.
 
 ### ProgressBar, ProgressRing
 

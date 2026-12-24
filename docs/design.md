@@ -35,7 +35,7 @@
 | 构建 | `pyproject.toml` + hatchling；`src/` 布局 |
 | 测试 | pytest + pytest-qt，`QT_QPA_PLATFORM=offscreen` 无头运行 |
 | 代码规范 | ruff（format + lint） |
-| 绘制 | 100% QPainter；不使用 QSS 样式表 |
+| 绘制 | 100% QPainter；不使用 QSS 样式表（唯一例外：`LineEdit` 内部一行 `background: transparent; border: none;`，用来关掉系统样式画在自绘圆角框上的方形输入框底，见 `docs/widgets.md`） |
 | 字体 | 系统字体族回退，不打包字体文件 |
 | 命名 | 包 `Pulse-Widgets`，导入 `pulsewidgets`，命名空间 `pulsewidgets` |
 
@@ -398,6 +398,7 @@ AlarmBadge: set_count(int) / set_level(...) / set_blink(bool)
 |---|---|
 | 绑定选择 | PySide6（LGPL，商业友好），不用 PyQt6 |
 | 绘制路线 | 100% QPainter 自绘，不用 QSS / QtCharts / WebEngine |
+| 输入框的 QLineEdit 内核 | 保留原生编辑内核（光标 / 撤销 / 中文输入法无法自绘复刻），只换外壳；系统样式的方形输入底用控件自身一行 QSS 关掉，不外泄 |
 | 第三方依赖 | 运行时零依赖（不引入 numpy） |
 | 刷新机制 | 30fps 帧合并调度 + 脏标记；空闲零重绘 |
 | 数据存储 | 定长环形缓冲 + 线程锁；结构变更限主线程 |
