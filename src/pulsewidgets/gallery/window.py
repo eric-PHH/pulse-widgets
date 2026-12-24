@@ -27,9 +27,11 @@ from ..controls.navigation import NavigationSidebar
 from ..theme.manager import ThemeManager
 from .pages import (
     BarChartPage,
+    CardsPage,
     ControlsPage,
     DashboardGalleryPage,
     GaugePage,
+    IndustrialPage,
     LineChartPage,
     StatCardPage,
     StatusPage,
@@ -44,7 +46,8 @@ ACCENTS = ("#0078D4", "#5B8DEF", "#00B294", "#8B5CF6", "#FF6A00", "#C42B1C")
 SECTIONS = (
     ("实时监控", (0, 1, 2, 5)),
     ("图表", (3, 4)),
-    ("外壳与控件", (6, 7, 8)),
+    ("外壳与控件", (6, 7, 8, 9)),
+    ("工业控件", (10,)),
 )
 
 
@@ -65,6 +68,8 @@ class GalleryWindow(QMainWindow):
             ThemePage(),
             WindowPage(),
             ControlsPage(),
+            CardsPage(),
+            IndustrialPage(),
         ]
         self._nav_rows: list[int] = [0] * len(self.pages)
         # Which sidebar section a page belongs to, and where its first page is —

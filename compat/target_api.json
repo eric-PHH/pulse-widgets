@@ -70,6 +70,67 @@
     "BarMeter": ["setRange", "setValue", "value", "peak", "clearPeak"],
     "TankGauge": ["setRange", "setValue", "value", "setLimits", "limits"],
     "DialGauge": ["setRange", "setValue", "value", "getDisplayValue", "setDisplayValue"],
-    "TrendChart": ["setChannels", "append", "appendMany", "latest", "setYRange", "yRange", "clear"]
+    "TrendChart": ["setChannels", "append", "appendMany", "latest", "setYRange", "yRange", "clear"],
+    "CardWidget": [
+      "setClickEnabled",
+      "isClickEnabled",
+      "setBorderRadius",
+      "getBorderRadius",
+      "setShadowEnabled",
+      "isShadowEnabled",
+      "add_widget",
+      "content_layout",
+      "set_content"
+    ],
+    "SimpleCardWidget": ["setClickEnabled", "isClickEnabled", "add_widget"],
+    "HeaderCardWidget": ["title", "setTitle", "setClickEnabled", "add_widget"],
+    "InfoBadge": [
+      "text",
+      "setText",
+      "level",
+      "setLevel",
+      "setColor",
+      "setCustomBackgroundColor",
+      "attach_to",
+      "make",
+      "info",
+      "success",
+      "attension",
+      "warning",
+      "error",
+      "custom"
+    ],
+    "Pivot": [
+      "addItem",
+      "addWidget",
+      "insertItem",
+      "insertWidget",
+      "removeWidget",
+      "clear",
+      "count",
+      "item",
+      "widget",
+      "setItemText",
+      "currentItem",
+      "currentRouteKey",
+      "setCurrentItem",
+      "setIndicatorLength",
+      "indicatorLength",
+      "setIndicatorColor",
+      "setItemFontSize",
+      "currentIndicatorGeometry"
+    ],
+    "SegmentedWidget": ["addItem", "insertItem", "currentItem", "setCurrentItem", "count"],
+    "Slider": [
+      "setValue",
+      "value",
+      "setRange",
+      "setMinimum",
+      "setMaximum",
+      "setOrientation",
+      "setThemeColor",
+      "grooveLength",
+      "setSingleStep"
+    ]
   }
 }

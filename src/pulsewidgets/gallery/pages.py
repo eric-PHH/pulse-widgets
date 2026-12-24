@@ -27,11 +27,16 @@ from PySide6.QtWidgets import (
 
 from .. import (
     AlarmBadge,
+    BarMeter,
     Breadcrumb,
     Button,
+    CardWidget,
     CheckBox,
     ComboBox,
+    DialGauge,
     FramelessWindow,
+    HeaderCardWidget,
+    InfoBadge,
     InfoBar,
     LampChip,
     LineEdit,
@@ -41,17 +46,25 @@ from .. import (
     NavigationSidebar,
     Pagination,
     PasswordLineEdit,
+    Pivot,
     ProgressBar,
     ProgressRing,
     RadialGauge,
     RadioButton,
     RadioGroup,
     SearchLineEdit,
+    SegmentedWidget,
+    SignalTower,
+    SimpleCardWidget,
+    Slider,
     StatCard,
+    StatusLamp,
     Switch,
     TabView,
     Tag,
+    TankGauge,
     Threshold,
+    TrendChart,
     Zone,
 )
 from ..theme.manager import ThemeManager
@@ -1196,12 +1209,264 @@ bar.set_indeterminate(True)          # 未知进度"""
             self.input_state.setText(f"工位名称已填：{self.name_edit.text().strip()}")
 
 
+class CardsPage(DemoPage):
+    title = "卡片与切换 Cards & Switches"
+    subtitle = "卡片容器 / 计数徽标 / 下划线切换条 / 分段控件 / 滑块 · 名字与 pulseui 一致"
+    snippet = """from pulsewidgets import CardWidget, HeaderCardWidget, SimpleCardWidget
+from pulsewidgets import InfoBadge, Pivot, SegmentedWidget, Slider
+
+card = CardWidget()
+card.add_widget(LineEdit(placeholder="工位名称"))
+card.setClickEnabled(True)
+card.clicked.connect(open_detail)
+
+panel = HeaderCardWidget("趋势")
+panel.add_widget(chart)
+
+badge = InfoBadge.error(7, target=button)      # 钉在按钮右上角，跟着 resize
+badge.setLevel("warning")
+
+pivot = Pivot()
+pivot.addItem("live", "实时", onClick=show_live)   # 下划线滑动 180 ms
+pivot.addItem("hist", "历史")
+pivot.setCurrentItem("hist")
+
+seg = SegmentedWidget()
+seg.addItem("d", "日"); seg.addItem("w", "周")     # 圆角胶囊分段
+
+gain = Slider(minimum=0, maximum=60, value=24)
+gain.valueChanged.connect(set_gain)               # 也支持 Vertical + 键盘"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+
+        grid_card = QFrame()
+        grid = QVBoxLayout(grid_card)
+        grid.setContentsMargins(16, 14, 16, 14)
+        grid.setSpacing(12)
+        grid.addWidget(_label("卡片", "sectionTitle"))
+
+        row = QHBoxLayout()
+        row.setSpacing(12)
+
+        plain = CardWidget()
+        plain.setFixedSize(196, 112)
+        plain.add_widget(_label("CardWidget"))
+        plain.add_widget(_label("阴影 + 边框 + 圆角，内容放 body"))
+        row.addWidget(plain)
+
+        clickable = CardWidget()
+        clickable.setFixedSize(196, 112)
+        clickable.setClickEnabled(True)
+        clickable.add_widget(_label("可点击卡片"))
+        clickable_state = _label("点一下试试", "hint")
+        clickable.add_widget(clickable_state)
+        clickable.clicked.connect(lambda: clickable_state.setText("clicked 已发出"))
+        row.addWidget(clickable)
+
+        header = HeaderCardWidget("通道 2")
+        header.setFixedSize(196, 112)
+        header.add_widget(_label("HeaderCardWidget"))
+        header.add_widget(_label("标题行 + 分隔线"))
+        row.addWidget(header)
+
+        simple = SimpleCardWidget()
+        simple.setFixedSize(196, 112)
+        simple.add_widget(_label("SimpleCardWidget"))
+        simple.add_widget(_label("无阴影，适合嵌在卡片里"))
+        row.addWidget(simple)
+        row.addStretch(1)
+        grid.addLayout(row)
+
+        badge_row = QHBoxLayout()
+        badge_row.setSpacing(18)
+        badge_row.addWidget(_label("计数徽标", "sectionTitle"))
+        for text, level in (("3", "info"), ("12", "success"), ("!", "attension"), ("7", "error")):
+            badge = InfoBadge(text, level=level)
+            badge.setFixedHeight(20)
+            badge_row.addWidget(badge)
+        dot = InfoBadge()
+        badge_row.addWidget(dot)
+
+        host = Button("告警记录", kind="secondary")
+        badge_row.addWidget(host)
+        InfoBadge.error(7, target=host)
+        badge_row.addWidget(_label("空文本 = 圆点；target= 钉在任意控件角上", "hint"))
+        badge_row.addStretch(1)
+        grid.addLayout(badge_row)
+        self.body.addWidget(grid_card)
+
+        switch_card = QFrame()
+        switch = QVBoxLayout(switch_card)
+        switch.setContentsMargins(16, 14, 16, 14)
+        switch.setSpacing(10)
+        switch.addWidget(_label("切换条", "sectionTitle"))
+
+        self.pivot = Pivot()
+        for key, text in (("live", "实时监控"), ("hist", "历史批次"), ("cfg", "采集配置")):
+            self.pivot.addItem(key, text)
+        self.pivot.setFixedWidth(360)
+        self.pivot_state = _label("当前：实时监控", "hint")
+        self.pivot.currentItemChanged.connect(
+            lambda key: self.pivot_state.setText(f"当前：{self.pivot.currentItem().text}")
+        )
+        switch.addWidget(self.pivot)
+        switch.addWidget(self.pivot_state)
+
+        self.segment = SegmentedWidget()
+        for key, text in (("d", "日"), ("w", "周"), ("m", "月"), ("y", "年")):
+            self.segment.addItem(key, text)
+        self.segment.setCurrentItem("w")
+        self.segment.setFixedWidth(280)
+        switch.addLayout(_controls("分段控件", self.segment))
+        switch.addWidget(_label("Pivot 是下划线滑动，SegmentedWidget 是圆角胶囊填充", "hint"))
+        self.body.addWidget(switch_card)
+
+        slider_card = QFrame()
+        slider = QVBoxLayout(slider_card)
+        slider.setContentsMargins(16, 14, 16, 14)
+        slider.setSpacing(10)
+        slider.addWidget(_label("滑块", "sectionTitle"))
+
+        self.gain = Slider(minimum=0, maximum=60, value=24)
+        self.gain_value = _label("24 dB", "hint")
+        self.gain.valueChanged.connect(lambda value: self.gain_value.setText(f"{value} dB"))
+        slider.addLayout(_controls("增益", self.gain, self.gain_value))
+
+        self.hold = Slider(minimum=0, maximum=100, value=68)
+        self.hold_value = _label("68 %", "hint")
+        self.hold.valueChanged.connect(lambda value: self.hold_value.setText(f"{value} %"))
+        slider.addLayout(_controls("保持时间", self.hold, self.hold_value))
+
+        vertical = Slider(
+            orientation=Qt.Orientation.Vertical, minimum=0, maximum=100, value=42
+        )
+        vertical.setFixedHeight(96)
+        slider.addLayout(_controls("竖向", vertical, "拖动 / 滚轮 / 方向键 / Home / End"))
+        self.body.addWidget(slider_card)
+        self.body.addStretch(1)
+
+
+class IndustrialPage(DemoPage):
+    title = "工业控件 Industrial"
+    subtitle = "状态灯 / 信号塔 / 条形表 / 罐容表 / 表盘 / 趋势图 · 全部 QPainter 绘制"
+    snippet = """from pulsewidgets import StatusLamp, SignalTower, BarMeter
+from pulsewidgets import TankGauge, DialGauge, TrendChart
+
+lamp = StatusLamp("主轴", "run")        # ok / run / warning / error / offline / off
+lamp.setState("warning")
+lamp.setBlinking(True)
+
+tower = SignalTower()                   # 三色灯 + 蜂鸣器
+tower.setLights(red=False, yellow=True, green=False)
+tower.setBuzzer(True)
+
+bar = BarMeter("压力", maximum=10.0, unit="bar")
+bar.setValue(6.4)                       # 峰值线自动跟随
+bar.clearPeak()
+
+tank = TankGauge(unit="L")
+tank.setRange(0, 100)
+tank.setValue(64)
+tank.setLimits(low=15, high=85)
+
+dial = DialGauge("转速", unit="rpm", maximum=3000)
+dial.setValue(1840)                     # getDisplayValue() 取当前值
+
+chart = TrendChart(channels=["振动 X", "振动 Y"])
+chart.setYRange(0, 100)
+chart.append({"振动 X": 32.0, "振动 Y": 41.0})"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+
+        lamp_card = QFrame()
+        lamps = QVBoxLayout(lamp_card)
+        lamps.setContentsMargins(16, 14, 16, 14)
+        lamps.setSpacing(12)
+        lamps.addWidget(_label("状态灯与信号塔", "sectionTitle"))
+
+        row = QHBoxLayout()
+        row.setSpacing(16)
+        for name, state in (
+            ("主轴", "run"),
+            ("进料", "ok"),
+            ("液压", "warning"),
+            ("气源", "error"),
+            ("备用", "offline"),
+        ):
+            row.addWidget(StatusLamp(name, state))
+        row.addStretch(1)
+        row.addWidget(SignalTower())
+        lamps.addLayout(row)
+        self.body.addWidget(lamp_card)
+
+        meters_card = QFrame()
+        meters = QHBoxLayout(meters_card)
+        meters.setContentsMargins(16, 14, 16, 14)
+        meters.setSpacing(24)
+
+        left = QVBoxLayout()
+        left.setSpacing(10)
+        left.addWidget(_label("条形表", "sectionTitle"))
+        for name, value, top, unit in (
+            ("压力", 6.4, 10.0, "bar"),
+            ("流量", 42.0, 100.0, "L/min"),
+            ("温升", 78.0, 100.0, "°C"),
+        ):
+            bar = BarMeter(name, maximum=top, unit=unit)
+            bar.setValue(value)
+            left.addWidget(bar)
+        left.addStretch(1)
+        meters.addLayout(left, 1)
+
+        middle = QVBoxLayout()
+        middle.setSpacing(10)
+        middle.addWidget(_label("罐容与表盘", "sectionTitle"))
+        tank_row = QHBoxLayout()
+        tank_row.setSpacing(16)
+        tank = TankGauge("液位", unit="L")
+        tank.setRange(0, 100)
+        tank.setValue(64)
+        tank.setLimits(low=15, high=85)
+        tank_row.addWidget(tank)
+        dial = DialGauge("转速", unit="rpm", maximum=3000)
+        dial.setValue(1840)
+        tank_row.addWidget(dial)
+        tank_row.addStretch(1)
+        middle.addLayout(tank_row)
+        middle.addStretch(1)
+        meters.addLayout(middle, 1)
+        self.body.addWidget(meters_card)
+
+        chart_card = QFrame()
+        chart = QVBoxLayout(chart_card)
+        chart.setContentsMargins(16, 14, 16, 14)
+        chart.setSpacing(10)
+        chart.addWidget(_label("趋势图", "sectionTitle"))
+        self.trend = TrendChart(channels=["振动 X", "振动 Y", "振动 Z"])
+        self.trend.setYRange(0, 100)
+        self.trend.setMinimumHeight(220)
+        for step in range(60):
+            for channel, offset in ((0, 0.0), (1, 2.1), (2, 4.2)):
+                point = 50 + 28 * math.sin(step / 6.0 + offset)
+                self.trend.append(round(point, 2), channel=channel)
+        chart.addWidget(self.trend)
+        chart.addWidget(
+            _label("三通道累计 / 每通道独立配色 / 阈值线可单独设定", "hint")
+        )
+        self.body.addWidget(chart_card)
+        self.body.addStretch(1)
+
+
 __all__ = [
     "BarChartPage",
+    "CardsPage",
     "ControlsPage",
     "DashboardGalleryPage",
     "DemoPage",
     "GaugePage",
+    "IndustrialPage",
     "LineChartPage",
     "StatCardPage",
     "StatusPage",

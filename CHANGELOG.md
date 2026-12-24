@@ -81,6 +81,20 @@ All notable changes to this project are documented here. The format follows
   `StatusLamp.setText/state/lampSize/blinking`, `Breadcrumb.addItem/setCurrentItem/popItem`,
   `TabView.addPage/currentWidget/setMovable`, `ComboBox.item`, `Menu.addSeparator/addMenu`,
   `Button.setIcon/icon`.
+- `CardWidget`, `SimpleCardWidget`, `HeaderCardWidget` — rounded surfaces with an optional
+  shadow, an optional `clicked` hover state and a title row, holding ordinary widgets in
+  `body`. Same names and methods as `pulseui` (`setClickEnabled` / `setBorderRadius` /
+  `setShadowEnabled` / `setTitle`).
+- `InfoBadge` — count / status pill with `level` colours, a bare-dot form for empty text and
+  `attach_to(target, position)`, which pins it in a corner and follows resizes.
+- `Pivot` / `PivotItem` / `SegmentedWidget` — `routeKey`-based tab strip with a 180 ms sliding
+  underline, hover and keyboard handling; `SegmentedWidget` keeps the same API and paints a
+  rounded track with a filled pill.
+- `Slider` — hand-drawn horizontal or vertical level control with `valueChanged` /
+  `sliderMoved` / `sliderReleased` / `clicked`, click-to-jump, wheel and keyboard stepping.
+- Gallery: a `卡片与切换` page (cards, badges, both switchers, two sliders) and an
+  `工业控件` page (lamps, signal tower, meters, gauges, trend chart), plus
+  `tools/render_cards.py` and `docs/images/cards-{light,dark}.png`.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a

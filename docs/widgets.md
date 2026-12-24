@@ -641,6 +641,94 @@ pager.pageChanged.connect(reload_page)      # 1-based
 | `ProgressRing(value=0, size=96, thickness=8)` | Arc with a centred percentage |
 | `setValue(value, animate=True)` | Tweened to the new value |
 
+### CardWidget, SimpleCardWidget, HeaderCardWidget
+
+![Cards, badges, pivots and sliders](../images/cards-light.png)
+
+```python
+from pulsewidgets import CardWidget, HeaderCardWidget, SimpleCardWidget
+
+card = CardWidget()
+card.add_widget(LineEdit(placeholder="工位名称"))
+card.setClickEnabled(True)            # 整块卡片可点，发 clicked
+card.clicked.connect(open_detail)
+
+panel = HeaderCardWidget("通道 2")     # 标题行 + 分隔线
+panel.add_widget(chart)
+```
+
+| Member | Description |
+|---|---|
+| `CardWidget(radius=None, shadow=True, padding=14)` | Rounded surface with a soft shadow |
+| `add_widget(w)` / `body` / `content_layout()` | Where children go (a `QVBoxLayout`) |
+| `set_content(w)` | Drop everything and host one widget |
+| `setClickEnabled(bool)` / `isClickEnabled()` | Hover lifts the surface and emits `clicked` |
+| `setBorderRadius(r)` / `getBorderRadius()` | Corner radius |
+| `setShadowEnabled(bool)` / `isShadowEnabled()` | Shadow on/off |
+| `SimpleCardWidget(...)` | Same, no shadow — for cards nested in cards |
+| `HeaderCardWidget(title="")` / `title()` / `setTitle(str)` | Card with a 46 px title row |
+
+**Behaviour notes**
+
+- The card only paints; children are ordinary Qt widgets in `body`, so any layout
+  works. `setClickEnabled(True)` does not swallow child clicks — a button inside a
+  clickable card still gets its own presses.
+- There is no stylesheet involved: the surface, border and shadow are drawn in
+  `paint_control`, so the card follows `ThemeManager` switches for free.
+
+### InfoBadge
+
+| Member | Description |
+|---|---|
+| `InfoBadge(text="", level="info", color=None)` | Pill with a count or a short word |
+| `make(text, parent=None, level="info", target=None, position="topright")` | Build + pin in one call |
+| `info` / `success` / `attension` / `warning` / `error` / `custom` | Level shortcuts |
+| `setText(str)` / `text()` | Empty text renders an 18 px dot |
+| `setLevel(str)` / `level()` | `info`, `success`, `warning`, `error`, `attension`, `offline`, `custom` |
+| `setColor(c)` / `setCustomBackgroundColor(light, dark=None)` | Fixed fill (theme-aware is left to the palette) |
+| `attach_to(target, position="topright")` | Follows `target` on resize via an event filter |
+
+`position` accepts `topright`, `topleft`, `bottomright`, `bottomleft`, `left`, `right`.
+
+### Pivot, SegmentedWidget
+
+| Member | Description |
+|---|---|
+| `Pivot(font_size=None)` | Underlined tab strip |
+| `addItem(routeKey, text="", onClick=None, icon=None)` | Append a tab |
+| `addWidget(routeKey, widget, onClick=None)` | Text taken from `widget.text()` / `title()` |
+| `insertItem` / `insertWidget` / `removeWidget(routeKey)` / `clear()` | Structure |
+| `item(routeKey)` / `widget(routeKey)` / `setItemText(routeKey, text)` / `count()` / `route_keys()` | Access |
+| `currentItem()` / `currentRouteKey()` / `setCurrentItem(routeKey)` / `currentIndex()` | Selection |
+| `setIndicatorLength(px)` / `indicatorLength()` / `setIndicatorColor(c)` / `setItemFontSize(px)` | Styling |
+| `currentIndicatorGeometry()` | Where the underline currently sits (tests, tooltips) |
+| `SegmentedWidget(font_size=None)` | Same API, drawn as a rounded track with a filled pill |
+
+**Behaviour notes**
+
+- Switching animates the underline over 180 ms; the first item is selected
+  silently when it is added (no `currentItemChanged`), later changes do emit.
+- Left/Right (and Up/Down) move between tabs, hover turns the label to the text
+  colour, and `onClick` runs after the signal.
+- `SegmentedWidget` reuses every `Pivot` method — only the painting differs.
+
+### Slider
+
+| Member | Description |
+|---|---|
+| `Slider(orientation=Horizontal, minimum=0, maximum=100, value=0, single_step=1)` | Level control |
+| `setValue(v)` / `value()` / `setRange(a, b)` / `minimum()` / `maximum()` | Value |
+| `setOrientation(o)` | Horizontal or vertical |
+| `setThemeColor(c)` / `setSingleStep(n)` / `pageStep()` / `grooveLength()` | Styling and metrics |
+| `valueChanged(int)` / `sliderMoved(int)` / `sliderReleased()` / `clicked()` | Signals |
+
+**Behaviour notes**
+
+- Clicking the groove jumps the handle there; dragging emits `sliderMoved` as well
+  as `valueChanged`; the wheel and the arrow keys step by `single_step`.
+- The handle grows on hover and the fill is the accent colour, so a slider picked
+  up from the gallery looks native next to `ProgressBar`.
+
 ---
 
 ## Helpers

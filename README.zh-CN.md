@@ -88,6 +88,10 @@ app.exec()
 | `Breadcrumb` / `Crumb` | 面包屑 | 上级可点、当前加粗，`truncate_to()` 回退一级，宽度不够时中段折成 `…` |
 | `Pagination` | 分页 | 1 起页，`‹ ›` 箭头，`…` 点击按窗口步进，当前页强调色胶囊，`max_buttons` 控槽位 |
 | `ProgressBar` / `ProgressRing` | 进度 | 确定进度与不确定动画，环形进度带居中百分比 |
+| `CardWidget` / `SimpleCardWidget` / `HeaderCardWidget` | 卡片 | 圆角填充、边框、阴影全部自绘，可开启 `clicked` 悬停态，内容放 `body` |
+| `InfoBadge` | 计数徽标 | 分级别配色，空文本画成圆点，`attach_to()` 钉在任意控件角上并跟随缩放 |
+| `Pivot` / `SegmentedWidget` | 切换条 | `routeKey` 条目 + 180 ms 滑动下划线；同 API 的分段控件画成圆角胶囊 |
+| `Slider` | 滑块 | 横竖皆可，点击跳转、滚轮与键盘步进，强调色填充 + 悬停放大的手柄 |
 
 ## 窗口外壳
 
@@ -185,7 +189,7 @@ gallery → widgets         随包发布的演示窗口
 
 ### 与 `pulseui` 同名可平替
 
-`pulseui` 是同一作者的 PyQt5 版本（GPL-3.0-or-later）。`pulsewidgets.compat` 提供同一套类名、方法名与信号名 —— `PushButton`、`PrimaryPushButton`、`SwitchButton`、`RoundMenu`、`TabWidget`、`BreadcrumbBar`、`FramelessMainWindow`、`Theme`、`setTheme` 等 —— 迁移时每个模块只改一行 import，实现仍是各自的。承诺由 `compat/target_api.json` 加 `tests/test_api_parity.py` 机器校验，对照表与明确不做的部分见 [docs/compat.md](docs/compat.md)。
+`pulseui` 是同一作者的 PyQt5 版本（GPL-3.0-or-later）。`pulsewidgets.compat` 提供同一套类名、方法名与信号名 —— `PushButton`、`PrimaryPushButton`、`SwitchButton`、`RoundMenu`、`TabWidget`、`BreadcrumbBar`、`FramelessMainWindow`、`Theme`、`setTheme` 等 —— 迁移时每个模块只改一行 import，实现仍是各自的。用 `pulseui` 原名写的控件（`CardWidget`、`InfoBadge`、`Pivot`、`SegmentedWidget`、`Slider` 以及工业那一组）也从 `pulsewidgets` 和 `pulsewidgets.compat` 直接导出，`routeKey` / `setClickEnabled` / `attach_to` 这类写法一致。承诺由 `compat/target_api.json` 加 `tests/test_api_parity.py` 机器校验，对照表与明确不做的部分见 [docs/compat.md](docs/compat.md)。
 
 ## 路线图
 

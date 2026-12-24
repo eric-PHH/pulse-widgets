@@ -79,8 +79,9 @@ def scan(package: pathlib.Path) -> dict[str, set[str]]:
         for node in tree.body:
             if isinstance(node, ast.ClassDef):
                 names.add(node.name)
-            elif isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
-                names.add(node.name)
+            elif isinstance(node, ast.FunctionDef):
+                if not node.name.startswith("_"):
+                    names.add(node.name)
             elif isinstance(node, ast.Assign):
                 for target in node.targets:
                     if isinstance(target, ast.Name) and not target.id.startswith("_"):

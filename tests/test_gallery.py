@@ -1,7 +1,8 @@
 from pulsewidgets.gallery import GalleryWindow
 from pulsewidgets.gallery.dashboard import DashboardPage
-from pulsewidgets.gallery.pages import ControlsPage
+from pulsewidgets.gallery.pages import CardsPage, ControlsPage, IndustrialPage
 from pulsewidgets.gallery.simulator import Simulator
+from pulsewidgets.gallery.window import SECTIONS
 from pulsewidgets.theme.manager import ThemeManager
 
 
@@ -71,7 +72,7 @@ def test_gallery_builds_every_page(qtbot):
     window.show()
     assert window.stack.count() == len(window.pages)
     # The sidebar adds one header row per section on top of the page rows.
-    assert window.nav.count() == len(window.pages) + 3
+    assert window.nav.count() == len(window.pages) + len(SECTIONS)
     assert window.nav.row_text(0) == "实时监控"
 
     for index, page in enumerate(window.pages):
@@ -80,6 +81,18 @@ def test_gallery_builds_every_page(qtbot):
         assert window.title_label.text() == page.title
         image = page.grab().toImage()
         assert image.width() >= 1 and image.height() >= 1
+    window.close()
+
+
+def test_gallery_lists_the_new_pages(qtbot):
+    window = GalleryWindow()
+    qtbot.addWidget(window)
+    kinds = [type(page) for page in window.pages]
+    assert CardsPage in kinds
+    assert IndustrialPage in kinds
+    # Every page belongs to exactly one sidebar section.
+    listed = [index for _, indices in SECTIONS for index in indices]
+    assert sorted(listed) == list(range(len(window.pages)))
     window.close()
 
 

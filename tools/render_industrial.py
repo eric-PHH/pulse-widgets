@@ -1,4 +1,8 @@
-"""Render the industrial widget sheet used by docs/widgets.md.\n\nRun with the native Qt platform plugin (no QT_QPA_PLATFORM=offscreen), otherwise the\nChinese labels come out as empty boxes. Writes docs/images/industrial-{light,dark}.png.\n"""
+"""Render the industrial widget sheet used by docs/widgets.md.
+
+Run with the native Qt platform plugin (no QT_QPA_PLATFORM=offscreen), otherwise the
+Chinese labels come out as empty boxes. Writes docs/images/industrial-{light,dark}.png.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +12,6 @@ import sys
 sys.path.insert(0, str(pathlib.Path("src").resolve()))
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication, QGridLayout, QWidget
 
 from pulsewidgets.theme.manager import ThemeManager

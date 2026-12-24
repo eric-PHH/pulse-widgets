@@ -20,6 +20,10 @@ python -m pulsewidgets.gallery     # module entry point
 | 条形图 / LiveBarChart | Vertical/horizontal, max highlight, value labels, hover tooltip |
 | 状态与告警 / LampChip + AlarmBadge | Five lamps with per-lamp state pickers, alarm badge with count slider and acknowledge |
 | 主题令牌 / Theme tokens | Palette chips, typography ladder, accent swatches in the header |
+| 窗口外壳 / FramelessWindow | Frameless shell with its own title bar next to a plain window for comparison |
+| 基础控件 / Controls | Buttons, tags, toggles, combo, inputs, menu, info bar, tabs, navigation, breadcrumb, pager, progress |
+| 卡片与切换 / Cards & switchers | Card surfaces, info badges, `Pivot` and `SegmentedWidget`, two `Slider`s |
+| 工业控件 / Industrial | Lamps, signal tower, bar meters, tank gauge, dial gauge and a three-channel trend chart |
 
 The header holds the light/dark switch and six accent colours; the sidebar switches pages.
 Each page starts its feed only while visible and stops it on hide, so browsing costs

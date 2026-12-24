@@ -102,6 +102,10 @@ thread — only property changes and painting must stay on the GUI thread.
 | `Breadcrumb` / `Crumb` | Breadcrumb trail | clickable ancestors, bold current step, `truncate_to()` to go back, middle folds into `…` when narrow |
 | `Pagination` | Pager | 1-based, `‹ ›` arrows, `…` ranges that walk the window, accent pill on the current page, `max_buttons` slots |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
+| `CardWidget` / `SimpleCardWidget` / `HeaderCardWidget` | Card surfaces | rounded fill, border and shadow painted by hand, optional `clicked` hover state, body layout for any children |
+| `InfoBadge` | Count / status pill | level colours, bare dot for empty text, `attach_to()` pins it in a corner and follows resizes |
+| `Pivot` / `SegmentedWidget` | Tab switchers | `routeKey` items with a 180 ms sliding underline, or the same API drawn as a filled segmented pill |
+| `Slider` | Level control | horizontal or vertical, click-to-jump, wheel and keyboard stepping, accent fill with a growing handle |
 
 ## Window shell
 
@@ -215,9 +219,13 @@ without it — and on Linux — the window falls back to a painted solid backgro
 `pulseui` is the same author's PyQt5 library (GPL-3.0-or-later). `pulsewidgets.compat`
 exposes the same class, method and signal names — `PushButton`, `PrimaryPushButton`,
 `SwitchButton`, `RoundMenu`, `TabWidget`, `BreadcrumbBar`, `FramelessMainWindow`, `Theme`,
-`setTheme` and friends — so porting is one import line per module. The implementations stay
-independent, and the promise is enforced by `compat/target_api.json` plus
-`tests/test_api_parity.py`. Details and the intentional gaps: [docs/compat.md](docs/compat.md).
+`setTheme` and friends — so porting is one import line per module. Widgets written against
+`pulseui` under their own names (`CardWidget`, `InfoBadge`, `Pivot`, `SegmentedWidget`,
+`Slider`, the industrial family) are exported from both `pulsewidgets` and
+`pulsewidgets.compat`, with the same `routeKey` / `setClickEnabled` / `attach_to` style
+methods. The implementations stay independent, and the promise is enforced by
+`compat/target_api.json` plus `tests/test_api_parity.py`. Details and the intentional gaps:
+[docs/compat.md](docs/compat.md).
 
 ## Roadmap
 

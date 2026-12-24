@@ -48,6 +48,10 @@ python tools/api_parity.py --scan ../pulseui
 | `FramelessMainWindow` | `compat.FramelessMainWindow` | `FramelessWindow` |
 | `Theme`, `setTheme`, `theme`, `toggleTheme`, `isDarkTheme` | `compat` | thin layer over `ThemeManager` |
 | `StatusLamp`, `SignalTower`, `BarMeter`, `TankGauge`, `DialGauge`, `TrendChart` | `pulsewidgets.widgets.industrial` | same signatures, same `LampState` enum |
+| `CardWidget` / `SimpleCardWidget` / `HeaderCardWidget` | same names | `setClickEnabled` / `setBorderRadius` / `setShadowEnabled` / `title` |
+| `InfoBadge` | same name | `make` / `info` / `success` / `attension` / `warning` / `error` / `custom`, `attach_to` |
+| `Pivot` / `PivotItem` / `SegmentedWidget` | same names | `addItem(routeKey, text)` / `addWidget` / `setCurrentItem` / `currentRouteKey` |
+| `Slider` | same name | `setValue` / `setRange` / `setOrientation` / `setThemeColor` / `grooveLength` |
 
 Two names that used to collide now belong to `pulseui` semantics:
 
@@ -65,10 +69,10 @@ deliberately avoids:
 - `theme.style_sheet` and the `ThemeColor` palette — the QSS theme layer.
 - Everything under `QtWebEngine`.
 - Linux/GTK window effects (the reference implementation is 144 lines of `pass`).
-- `NavigationInterface` (collapsible route-key sidebar), `Pivot` / `SegmentedWidget`,
-  `CardWidget`, `InfoBadge`, `Slider`, `SpinBox`, `TextEdit`, `SeparatorWidget`, the
-  `SettingCard` family, the `DatePicker` family and `MediaPlayer` — real widgets that need a
-  ported implementation, tracked as follow-up work rather than aliased.
+- `NavigationInterface` (collapsible route-key sidebar), `SpinBox`, `TextEdit`,
+  `SeparatorWidget`, the `SettingCard` family, the `DatePicker` family and `MediaPlayer` —
+  real widgets that need a ported implementation, tracked as follow-up work rather than
+  aliased.
 
 Methods that are accepted for source compatibility but have no visual effect here are documented
 where they are defined: `ProgressBar.setUseAni` and `TabView.setMovable`. Icon arguments
