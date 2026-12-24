@@ -36,6 +36,7 @@ from .. import (
     LiveBarChart,
     LiveLineChart,
     Menu,
+    NavigationPanel,
     PasswordLineEdit,
     ProgressBar,
     ProgressRing,
@@ -699,10 +700,11 @@ class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
     subtitle = (
         "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单"
-        " / 消息条 / 页签 / 进度 · 全部自绘"
+        " / 消息条 / 页签 / 导航 / 进度 · 全部自绘"
     )
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
 from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar, TabView
+from pulsewidgets import NavigationPanel
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -737,6 +739,13 @@ tabs.add_tab("告警记录", alarm_page)
 tabs.set_tab_closable(1, False)                  # 单页固定，不给关闭按钮
 tabs.tabCloseRequested.connect(tabs.remove_tab)  # 关不关由你决定
 tabs.set_current_index(1)                        # 下划线滑动过去
+
+nav = NavigationPanel(surface="card")
+nav.add_section("采集")
+nav.add_item("监控看板", icon=icon_board)        # QIcon 可选
+nav.add_item("告警记录", badge="3")              # 右侧计数胶囊
+nav.add_section("配置", foldable=True)          # 点标题折叠整组
+nav.itemActivated.connect(open_page)
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -979,6 +988,48 @@ bar.set_indeterminate(True)          # 未知进度"""
         tabs.addLayout(tab_row)
         self._tab_counter = 3
         self.body.addWidget(tabs_card)
+
+        nav_card = QFrame()
+        nav = QHBoxLayout(nav_card)
+        nav.setContentsMargins(16, 14, 16, 14)
+        nav.setSpacing(20)
+
+        left = QVBoxLayout()
+        left.setSpacing(10)
+        left.addWidget(_label("导航", "sectionTitle"))
+        self.nav_panel = NavigationPanel(surface="card", width=196)
+        self.nav_panel.add_section("采集")
+        self.nav_panel.add_item("监控看板")
+        self.nav_panel.add_item("实时折线图", badge="2")
+        self.nav_panel.add_item("告警记录", badge="7")
+        self.nav_panel.add_section("配置")
+        self.nav_panel.add_item("通道设置")
+        self.nav_panel.add_item("标定记录")
+        self.nav_panel.add_item("诊断日志", enabled=False)
+        self.nav_panel.add_section("归档", foldable=False)
+        self.nav_panel.add_item("历史批次")
+        self.nav_panel.set_current_row(3, animate=False)
+        left.addWidget(self.nav_panel)
+        left.addStretch(1)
+        nav.addLayout(left)
+
+        right = QVBoxLayout()
+        right.setSpacing(8)
+        self.nav_state = _label("当前：告警记录", "hint")
+        right.addWidget(self.nav_state)
+        for line in (
+            "分组标题可点击折叠，收起后整组不占高度",
+            "选中态是强调色胶囊 + 左侧竖条，切换时纵向滑动",
+            "badge 是右侧计数胶囊，enabled=False 的行点不动",
+            "方向键上下走，左右折叠展开当前分组",
+        ):
+            right.addWidget(_label(line, "hint"))
+        right.addStretch(1)
+        nav.addLayout(right, 1)
+        self.nav_panel.itemActivated.connect(
+            lambda row: self.nav_state.setText(f"当前：{self.nav_panel.row_text(row)}")
+        )
+        self.body.addWidget(nav_card)
 
         progress_card = QFrame()
         progress = QHBoxLayout(progress_card)

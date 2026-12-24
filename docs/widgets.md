@@ -438,6 +438,50 @@ Qt spellings are available too: `addTab`, `insertTab`, `removeTab`, `tabText`,
   tabs overflow.
 - Pages live in a `QStackedWidget`, so each one keeps its own state while hidden.
 
+### NavigationPanel
+
+Side navigation built from rows: section headers that fold, items that can carry
+an icon and a badge, and a selection highlight (accent pill plus a left-hand bar)
+that animates vertically instead of jumping.
+
+```python
+from pulsewidgets import NavigationPanel
+
+nav = NavigationPanel(surface="card", width=196)   # surface: "bg", "card" or a hex
+nav.add_section("采集")
+nav.add_item("监控看板", icon=board_icon)          # any QIcon, or none
+nav.add_item("告警记录", badge="3")                # count pill on the right
+nav.add_section("配置")
+nav.add_item("诊断日志", enabled=False)
+nav.set_current_row(1)
+nav.itemActivated.connect(open_page)
+```
+
+| Member | Description |
+|---|---|
+| `NavigationPanel(surface="bg", width=208)` | Build one; `surface` is what it paints behind the rows |
+| `add_section(title, foldable=True)` / `add_item(text, icon=None, data=None, badge="", enabled=True)` | Append rows; both return the row index |
+| `count()` / `row(i)` / `row_text(i)` / `is_section(i)` / `set_row_text(i, text)` | Read and edit rows |
+| `set_badge(i, text)` / `set_row_enabled(i, bool)` | Badge and enabled state |
+| `set_section_folded(i, folded, notify=True)` / `toggle_section(i)` / `is_section_folded(i)` | Folding |
+| `current_row()` / `set_current_row(i, animate=True)` / `current_data()` | Selection |
+| `select_next()` / `select_previous()` | Step, skipping headers and disabled rows |
+| `surface()` / `set_surface(value)` | Background: `"bg"`, `"card"` or a hex colour |
+| `currentChanged(int)` / `itemActivated(int)` / `sectionToggled(int, bool)` | Signals |
+
+**Behaviour notes**
+
+- A folded section takes only its header height, and its items are neither drawn
+  nor hit-tested; the selection keeps its index, so the highlight simply returns
+  when the section opens again.
+- `itemActivated` fires on click and on `Enter`, and also when you click the row
+  that is already current — that is the "re-open this page" case.
+- Keyboard: `Up` / `Down` walk the visible items, `Left` folds and `Right` unfolds
+  the section you are in, `Home` / `End` jump to the ends.
+- The highlight only animates when the target row was already on screen; after a
+  fold that moves rows around it snaps, which keeps it from sliding from a stale
+  position.
+
 ### ProgressBar, ProgressRing
 
 | Member | Description |

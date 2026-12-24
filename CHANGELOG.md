@@ -49,6 +49,12 @@ All notable changes to this project are documented here. The format follows
   keyboard navigation, `document_mode` for evenly shared widths, and sideways scrolling
   when the tabs overflow. Pages are plain widgets in a `QStackedWidget`, so each keeps
   its state while hidden.
+- `NavigationPanel` / `NavItem` — side navigation of section headers and items: sections
+  fold down to their header height (their rows stop taking space and stop being hit),
+  items take an optional `QIcon` and a badge pill, and the selection is an accent pill
+  with a left bar that slides to the new row in 150 ms. Keyboard: `Up`/`Down` walk the
+  items, `Left`/`Right` fold and unfold the current section, `Home`/`End` jump to the
+  ends, `Enter` emits `itemActivated` again for the current row.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
