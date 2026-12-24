@@ -305,6 +305,54 @@ style — or any stylesheet on an ancestor — paints a square native text-field
 straight over the rounded frame. That rule is applied to the field itself and never
 propagates to your widgets.
 
+### Menu
+
+A popup menu that is a `Qt.Popup` widget painting its own card, rows, checkmarks,
+shortcut column, submenu arrow and scroll thumb — no `QMenu`, no `QAction` list, so it
+matches the rest of the library instead of the platform look.
+
+```python
+from pulsewidgets import Menu
+from PySide6.QtCore import QPoint
+
+menu = Menu()
+menu.add_item("新建窗口", shortcut="Ctrl+N", callback=open_window)
+menu.add_check_item("显示网格", checked=True, callback=set_grid)
+menu.add_separator()
+export = menu.add_menu("导出")          # returns the child Menu
+export.add_item("CSV…", shortcut="Ctrl+E", callback=save_csv)
+
+item = menu.exec(event.globalPos())      # blocks, returns the picked MenuItem
+menu.popup(pos)                          # or non-blocking, reports through triggered
+menu.popup_at_widget(button)             # hang it under a widget; below=False opens upward
+```
+
+| Member | Description |
+|---|---|
+| `add_item(text, shortcut="", icon=None, checkable=False, checked=False, enabled=True, data=None, callback=None)` | Append a row; returns the `MenuItem` (`addAction` is the Qt spelling) |
+| `add_check_item(text, checked=False, ...)` | Shorthand for a checkable row |
+| `add_menu(title, enabled=True)` | Append a submenu row and return the child `Menu` |
+| `add_separator()` / `add_items(items)` | Divider row / bulk append |
+| `insert_item(index, item)` / `remove_item(item)` / `clear()` | Edit the list |
+| `count()` / `items()` / `item_at(i)` / `find_text(text)` / `is_empty()` | Read it back |
+| `popup(pos=None)` / `popup_at_widget(widget, below=True)` / `exec(pos=None)` | Show it |
+| `activate(index)` / `result()` | Run a row programmatically / the item `exec` returned |
+| `triggered(item)` / `toggled(item, checked)` / `aboutToShow()` | Signals; rebuild the item list in `aboutToShow` |
+
+`MenuItem` carries `text`, `shortcut`, `icon`, `checkable`, `checked`, `enabled`,
+`separator`, `submenu`, `data` and `callback`. Because `triggered` hands the whole item
+back, a menu generated in a loop can tell its rows apart through `data` alone.
+
+**Behaviour notes**
+
+- Arrow keys move the highlight and skip separators and disabled rows; `Right` / `Enter`
+  opens a submenu, `Left` / `Esc` closes; `Home` / `End` jump to the ends.
+- The menu flips up and left when it would leave the screen, and scrolls (with a thumb)
+  when the list is taller than the screen.
+- A submenu opens on hover and closes with its parent; picking a row that has a submenu
+  opens it instead of triggering.
+- Clicking outside closes it — `Qt.Popup` does that, no global event filter needed.
+
 ### ProgressBar, ProgressRing
 
 | Member | Description |

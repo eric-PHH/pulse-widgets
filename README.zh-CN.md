@@ -78,6 +78,7 @@ app.exec()
 | `Switch` / `CheckBox` / `RadioButton` | 开关类 | 拨动与勾选带缓动，`RadioGroup` 负责互斥 |
 | `ComboBox` | 下拉选择 | 自绘弹层（带阴影与圆角）、键盘导航、禁用项自动跳过、可设最大可见行数 |
 | `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` | 输入框 | 编辑内核保留原生 QLineEdit（光标、撤销、中文输入法），边框与焦点环、错误态自绘，清除 / 按住显示 / 搜索按钮在框内命中测试 |
+| `Menu` / `MenuItem` | 弹出菜单 | 自绘卡片与行，支持子菜单、勾选项、快捷键列、方向键导航、贴边翻转、超长滚动 |
 | `ProgressBar` / `ProgressRing` | 进度 | 确定进度与不确定动画，环形进度带居中百分比 |
 
 ## 窗口外壳

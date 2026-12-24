@@ -34,6 +34,7 @@ from .. import (
     LineEdit,
     LiveBarChart,
     LiveLineChart,
+    Menu,
     PasswordLineEdit,
     ProgressBar,
     ProgressRing,
@@ -292,9 +293,7 @@ gauge.set_value(72, animate=True)     # QTimer 内做缓动，不阻塞"""
         self.needle_slider.valueChanged.connect(
             lambda value: self.needle.set_value(value, animate=True)
         )
-        self.body.addLayout(
-            _controls("CPU", self.value_slider, "压力", self.needle_slider)
-        )
+        self.body.addLayout(_controls("CPU", self.value_slider, "压力", self.needle_slider))
 
 
 class StatCardPage(DemoPage):
@@ -340,9 +339,7 @@ card.clicked.connect(open_detail)"""
         self.trend_check.toggled.connect(self._on_trend)
         self.status_combo = QComboBox()
         self.status_combo.addItems(["normal", "success", "warning", "error"])
-        self.status_combo.currentTextChanged.connect(
-            lambda level: self.cards[0].set_status(level)
-        )
+        self.status_combo.currentTextChanged.connect(lambda level: self.cards[0].set_status(level))
         self.clicked_label = _label("点击卡片试试", "metric")
         self.body.addLayout(
             _controls(self.trend_check, "状态", self.status_combo, self.clicked_label)
@@ -462,9 +459,7 @@ badge.acknowledged.connect(on_ack)"""
             combo = QComboBox()
             combo.addItems(LAMP_STATES)
             combo.setCurrentText(state)
-            combo.currentTextChanged.connect(
-                lambda value, target=lamp: target.set_state(value)
-            )
+            combo.currentTextChanged.connect(lambda value, target=lamp: target.set_state(value))
             self.lamps.append(lamp)
             self.state_combos.append(combo)
             row.addWidget(lamp, 1)
@@ -597,9 +592,7 @@ theme.follow_system()            # 跟随操作系统深浅色"""
         for label, spec_name in self._type_rows:
             spec = getattr(tokens.typography, spec_name)
             label.setStyleSheet(
-                f"color: {tokens.palette.text};"
-                f"font-size: {spec.size}px;"
-                f"font-weight: {spec.weight};"
+                f"color: {tokens.palette.text};font-size: {spec.size}px;font-weight: {spec.weight};"
             )
 
 
@@ -656,9 +649,7 @@ window.show()"""
         ):
             button = QPushButton(label)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.clicked.connect(
-                lambda _checked=False, value=backdrop: self.open_window(value)
-            )
+            button.clicked.connect(lambda _checked=False, value=backdrop: self.open_window(value))
             button_layout.addWidget(button)
         button_layout.addStretch(1)
         button_layout.addWidget(_label("非 Windows 11 自动退回纯色"))
@@ -704,9 +695,9 @@ window.show()"""
 
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
-    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 进度条 / 进度环 · 全部自绘"
+    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单 / 进度 · 全部自绘"
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
-from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit
+from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -725,6 +716,12 @@ pwd = PasswordLineEdit(placeholder="登录口令")   # 按住眼睛才显示
 
 find = SearchLineEdit()
 find.searched.connect(run_query)
+
+menu = Menu()
+menu.add_item("新建窗口", shortcut="Ctrl+N", callback=open_window)
+export = menu.add_menu("导出")          # 返回子菜单
+export.add_item("CSV…", callback=save_csv)
+menu.popup_at_widget(button)            # 或 menu.exec(pos) 阻塞取结果
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -818,9 +815,7 @@ bar.set_indeterminate(True)          # 未知进度"""
         radio_row.addStretch(1)
         self.radio_state = _label("当前采样率 30 Hz", "hint")
         self.radio_group.changed.connect(
-            lambda index: self.radio_state.setText(
-                f"当前采样率 {('10', '30', '60')[index]} Hz"
-            )
+            lambda index: self.radio_state.setText(f"当前采样率 {('10', '30', '60')[index]} Hz")
         )
         toggles.addLayout(radio_row)
         toggles.addWidget(self.radio_state)
@@ -876,6 +871,38 @@ bar.set_indeterminate(True)          # 未知进度"""
         )
         self.search_edit.cleared.connect(lambda: self.input_state.setText("搜索已清空"))
         inputs.addWidget(self.input_state)
+
+        menu_row = QHBoxLayout()
+        menu_row.setSpacing(10)
+        self.menu = Menu(self)
+        self.menu.add_item("新建窗口", shortcut="Ctrl+N", data="新建窗口")
+        self.menu.add_item("打开工程…", shortcut="Ctrl+O", data="打开工程")
+        self.menu.add_separator()
+        self.menu.add_check_item("显示网格线", checked=True, data="显示网格线")
+        self.menu.add_check_item("保持窗口置顶", data="保持窗口置顶")
+        self.menu.add_separator()
+        export = self.menu.add_menu("导出")
+        export.add_item("CSV…", shortcut="Ctrl+E", data="导出 CSV")
+        export.add_item("PNG 截图", data="导出 PNG")
+        export.add_check_item("包含图例", checked=True, data="包含图例")
+        self.menu.add_item("连接设备", enabled=False, data="连接设备")
+        self.menu.triggered.connect(lambda item: self.input_state.setText(f"菜单：{item.text}"))
+        self.menu.toggled.connect(
+            lambda item, checked: self.input_state.setText(
+                f"{item.text}：{'已勾选' if checked else '已取消'}"
+            )
+        )
+        self.menu_button = Button("更多操作", kind="secondary")
+        self.menu_button.clicked.connect(
+            lambda: self.menu.popup_at_widget(self.menu_button, below=False)
+        )
+        menu_row.addWidget(_label("菜单", "hint"))
+        menu_row.addWidget(self.menu_button)
+        menu_row.addWidget(
+            _label("右键式弹层 · 子菜单 · 勾选项 · 快捷键列 · 禁用项自动跳过", "hint")
+        )
+        menu_row.addStretch(1)
+        inputs.addLayout(menu_row)
         self.body.addWidget(inputs_card)
 
         progress_card = QFrame()

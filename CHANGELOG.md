@@ -32,6 +32,11 @@ All notable changes to this project are documented here. The format follows
   painted with the theme tokens. Buttons (clear, hold-to-reveal eye, search) are
   hit-tested inside the editor rather than added as child widgets — a child button would
   steal focus and break IME mid-word. `SearchLineEdit` emits `searched(str)` / `cleared`.
+- `Menu` / `MenuItem` — popup menu built as a `Qt.Popup` widget that paints its own card,
+  rows, checkmarks, shortcut column, submenu arrow and scroll thumb (`QMenu` / `QAction`
+  free). Commands, checkable rows, separators and submenus; arrow-key navigation that
+  skips separators and disabled rows; screen-edge flipping; `exec()` for a blocking
+  `MenuItem | None`, `popup()` / `popup_at_widget()` for the non-blocking path.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
