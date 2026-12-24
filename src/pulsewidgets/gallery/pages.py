@@ -1069,17 +1069,26 @@ bar.set_indeterminate(True)          # 未知进度"""
         pager.setSpacing(10)
         pager.addWidget(_label("分页", "sectionTitle"))
         self.pager = Pagination(page_count=42, current=7, max_buttons=7)
-        pager.addWidget(self.pager)
+        pager_title = QHBoxLayout()
+        pager_title.setSpacing(10)
+        pager_title.addWidget(self.pager)
+        pager_title.addStretch(1)
+        self.page_size = ComboBox()
+        self.page_size.addItems(["每页 10 条", "每页 20 条", "每页 50 条"])
+        self.page_size.setCurrentIndex(1)
+        self.page_size.setFixedWidth(130)
+        pager_title.addWidget(self.page_size)
+        pager.addLayout(pager_title)
         self.pager_compact = Pagination(page_count=42, current=7, max_buttons=5)
         pager.addLayout(_controls("5 槽位", self.pager_compact))
-        self.pager_state = _label("第 7 / 42 页", "hint")
+        self.pager_state = _label("第 7 / 42 页 · 共 168 条", "hint")
         pager.addWidget(self.pager_state)
         pager.addWidget(
-            _label("1 起页 · 首末页常驻 · 点 … 按窗口步进 · 左右方向键翻页", "hint")
+            _label("1 起页 · 首末页常驻 · 点 … 按窗口步进 · 每页条数改总页数", "hint")
         )
-        self.pager.pageChanged.connect(
-            lambda page: self.pager_state.setText(f"第 {page} / {self.pager.page_count()} 页")
-        )
+        self.pager.pageChanged.connect(lambda _page: self._update_pager_state())
+        self.page_size.activated.connect(self._on_page_size)
+        self._total_rows = 168
         self.body.addWidget(pager_card)
 
         progress_card = QFrame()
@@ -1121,6 +1130,19 @@ bar.set_indeterminate(True)          # 未知进度"""
 
         self.body.addWidget(progress_card)
         self.body.addStretch(1)
+
+    def _update_pager_state(self) -> None:
+        self.pager_state.setText(
+            f"第 {self.pager.current_page()} / {self.pager.page_count()} 页"
+            f" · 共 {self._total_rows} 条"
+        )
+
+    def _on_page_size(self, index: int) -> None:
+        size = (10, 20, 50)[index]
+        pages = -(-self._total_rows // size)
+        self.pager.set_page_count(pages, current=1)
+        self.pager_compact.set_page_count(pages, current=1)
+        self._update_pager_state()
 
     def _on_crumb(self, index: int) -> None:
         self.trail.truncate_to(index)

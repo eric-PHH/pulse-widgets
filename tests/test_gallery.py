@@ -1,5 +1,6 @@
 from pulsewidgets.gallery import GalleryWindow
 from pulsewidgets.gallery.dashboard import DashboardPage
+from pulsewidgets.gallery.pages import ControlsPage
 from pulsewidgets.gallery.simulator import Simulator
 from pulsewidgets.theme.manager import ThemeManager
 
@@ -107,3 +108,32 @@ def test_sidebar_is_the_navigation_panel(qtbot):
         assert window.nav.current_row() == window._nav_rows[index]
         assert window.stack.currentWidget() is window.pages[index]
     window.close()
+
+
+def test_header_breadcrumb_follows_the_sidebar_section(qtbot):
+    window = GalleryWindow()
+    qtbot.addWidget(window)
+    window.resize(1200, 800)
+    window.show()
+    window.select_page(8)  # 基础控件 lives under 外壳与控件
+    assert window.crumb.path() == ["Pulse Widgets", "外壳与控件", "基础控件"]
+    assert window.crumb.current_index() == 2
+    # The section crumb goes back to the first page of that section.
+    window.crumb.linkActivated.emit(1)
+    assert window.stack.currentIndex() == 6
+    assert window.crumb.path()[2] == "主题令牌"
+    window.crumb.linkActivated.emit(0)
+    assert window.stack.currentIndex() == 0
+    window.close()
+
+
+def test_pager_page_size_rewires_the_page_count(qtbot):
+    page = ControlsPage()
+    qtbot.addWidget(page)
+    page._on_page_size(0)
+    assert page.pager.page_count() == 17  # 168 rows at 10 per page
+    assert page.pager.current_page() == 1
+    page._on_page_size(2)
+    assert page.pager.page_count() == 4
+    assert page.pager_compact.page_count() == 4
+    assert "共 168 条" in page.pager_state.text()

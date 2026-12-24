@@ -92,6 +92,9 @@ All notable changes to this project are documented here. The format follows
 - The gallery sidebar is now the library's own `NavigationPanel` (grouped into 实时监控 /
   图表 / 外壳与控件) instead of a `QListWidget`, so the gallery is a real consumer of the
   navigation it ships. The `QListWidget#nav` rules are gone from the shell stylesheet.
+- The gallery header carries a `Breadcrumb` too (`Pulse Widgets › 外壳与控件 › 基础控件`),
+  fed from the same section table the sidebar uses; the section crumb jumps to that
+  section's first page.
 
 ## [0.1.0] — 2026-12-24
 

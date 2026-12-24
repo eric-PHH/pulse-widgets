@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import __version__
+from ..controls.breadcrumb import Breadcrumb
 from ..controls.navigation import NavigationPanel
 from ..theme.manager import ThemeManager
 from .pages import (
@@ -66,6 +67,15 @@ class GalleryWindow(QMainWindow):
             ControlsPage(),
         ]
         self._nav_rows: list[int] = [0] * len(self.pages)
+        # Which sidebar section a page belongs to, and where its first page is —
+        # that is what the header breadcrumb navigates back to.
+        self._section_of_page: dict[int, str] = {}
+        self._section_first: dict[str, int] = {}
+        for caption, indices in SECTIONS:
+            self._section_first[caption] = indices[0]
+            for index in indices:
+                self._section_of_page[index] = caption
+        self._crumb_targets = [0, 0]
         self._build()
         self._manager.themeChanged.connect(self._apply_theme)
         self._apply_theme(self._manager.tokens)
@@ -119,6 +129,9 @@ class GalleryWindow(QMainWindow):
         column.setContentsMargins(26, 18, 26, 18)
         column.setSpacing(12)
 
+        self.crumb = Breadcrumb()
+        self.crumb.linkActivated.connect(self._on_crumb)
+
         self.title_label = QLabel()
         self.title_label.setObjectName("pageTitle")
         self.subtitle_label = QLabel()
@@ -126,6 +139,7 @@ class GalleryWindow(QMainWindow):
 
         heading = QVBoxLayout()
         heading.setSpacing(2)
+        heading.addWidget(self.crumb)
         heading.addWidget(self.title_label)
         heading.addWidget(self.subtitle_label)
 
@@ -185,8 +199,15 @@ class GalleryWindow(QMainWindow):
     def _show_page(self, index: int) -> None:
         self.stack.setCurrentIndex(index)
         page = self.pages[index]
+        section = self._section_of_page.get(index, "")
+        self._crumb_targets = [0, self._section_first.get(section, 0)]
+        self.crumb.set_path(["Pulse Widgets", section, page.title.split(" ")[0]])
         self.title_label.setText(page.title)
         self.subtitle_label.setText(page.subtitle)
+
+    def _on_crumb(self, index: int) -> None:
+        if 0 <= index < len(self._crumb_targets):
+            self.select_page(self._crumb_targets[index])
 
     def select_page(self, index: int) -> None:
         """Switch pages by index (used by screenshots and tests)."""
