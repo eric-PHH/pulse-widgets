@@ -3,6 +3,8 @@
 from .controls import (
     Button,
     CheckBox,
+    ComboBox,
+    ComboItem,
     ControlWidget,
     IconButton,
     ProgressBar,
@@ -34,6 +36,8 @@ __all__ = [
     "Button",
     "ChartWidget",
     "CheckBox",
+    "ComboBox",
+    "ComboItem",
     "ControlWidget",
     "FramelessWindow",
     "IconButton",

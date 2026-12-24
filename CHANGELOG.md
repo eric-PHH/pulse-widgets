@@ -19,6 +19,13 @@ All notable changes to this project are documented here. The format follows
   `UnderWindowBackground`, `mica_alt` to `Sidebar` and `acrylic` to `Popover`, and syncs
   `NSAppearance` with the active theme. New optional extra `pulse-widgets[mac]`
   (`pyobjc-framework-Cocoa`); without it the window falls back to a solid background.
+- `ComboBox` — a drop-down field painted like the rest of the library, with a `Qt.Popup`
+  list that draws its own card, shadow, selection tint, tick and scroll thumb. Keyboard
+  navigation (arrows skip disabled rows, Home/End, Enter, Esc), wheel selection,
+  `max_visible_items`, and the `QComboBox`-shaped API (`addItem(s)` / `insertItem` /
+  `removeItem` / `clear` / `findText` / `findData` / `itemText` / `itemData` /
+  `setItemEnabled` / `setCurrentIndex` / `setCurrentText`), plus `activated` /
+  `textActivated` alongside `currentIndexChanged`.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a

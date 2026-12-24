@@ -90,6 +90,7 @@ thread — only property changes and painting must stay on the GUI thread.
 | `TitleBar` / `TitleBarButton` | Title bar parts | icon + title + subtitle, caption buttons with hover / press states, works standalone |
 | `Button` / `IconButton` / `Tag` | Form controls | four button kinds, icon buttons, coloured pills — hover, press, focus drawn by hand |
 | `Switch` / `CheckBox` / `RadioButton` | Toggles | animated knobs and ticks, `RadioGroup` keeps a set exclusive |
+| `ComboBox` | Drop-down | self-drawn popup with shadow and rounded corners, keyboard nav, disabled rows skipped, capped visible rows |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
 
 ## Window shell

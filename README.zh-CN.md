@@ -76,6 +76,7 @@ app.exec()
 | `TitleBar` / `TitleBarButton` | 标题栏与三键 | 图标 + 标题 + 副标题，悬停/按下态自绘，可单独使用 |
 | `Button` / `IconButton` / `Tag` | 表单控件 | 四种按钮形态、图标按钮、彩色标签，悬停/按下/焦点全部自绘 |
 | `Switch` / `CheckBox` / `RadioButton` | 开关类 | 拨动与勾选带缓动，`RadioGroup` 负责互斥 |
+| `ComboBox` | 下拉选择 | 自绘弹层（带阴影与圆角）、键盘导航、禁用项自动跳过、可设最大可见行数 |
 | `ProgressBar` / `ProgressRing` | 进度 | 确定进度与不确定动画，环形进度带居中百分比 |
 
 ## 窗口外壳

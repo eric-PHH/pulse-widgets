@@ -29,6 +29,7 @@ from .. import (
     AlarmBadge,
     Button,
     CheckBox,
+    ComboBox,
     FramelessWindow,
     LiveBarChart,
     LiveLineChart,
@@ -700,14 +701,18 @@ window.show()"""
 
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
-    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 进度条 / 进度环 · 全部自绘"
-    snippet = """from pulsewidgets import Button, Switch, CheckBox, ProgressBar
+    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 进度条 / 进度环 · 全部自绘"
+    snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
 
 dark = Switch("夜间模式")
 dark.toggled.connect(set_dark)
+
+combo = ComboBox(placeholder="请选择机种")
+combo.addItems(["G1612", "G1614", "G1701"])
+combo.activated.connect(on_pick)     # 只在用户选择时触发
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -807,6 +812,24 @@ bar.set_indeterminate(True)          # 未知进度"""
         )
         toggles.addLayout(radio_row)
         toggles.addWidget(self.radio_state)
+
+        combo_row = QHBoxLayout()
+        combo_row.setSpacing(16)
+        combo_row.addWidget(_label("机种", "sectionTitle"))
+        self.combo = ComboBox(placeholder="请选择机种")
+        self.combo.addItems(["G1612 高速线", "G1614", "G1701", "G1800（未接机）"])
+        self.combo.setItemEnabled(3, False)
+        self.combo.setFixedWidth(200)
+        combo_row.addWidget(self.combo)
+        self.combo_state = _label(f"当前 {self.combo.currentText()}", "hint")
+        combo_row.addWidget(self.combo_state)
+        combo_row.addStretch(1)
+        self.combo.activated.connect(
+            lambda index: self.combo_state.setText(
+                f"已选择 {self.combo.currentText()}（索引 {index}）"
+            )
+        )
+        toggles.addLayout(combo_row)
         self.body.addWidget(toggles_card)
 
         progress_card = QFrame()
