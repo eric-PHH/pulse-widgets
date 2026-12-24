@@ -1,0 +1,278 @@
+# Widget reference
+
+Every widget is a `QWidget`, accepts a `parent`, and repaints itself through the shared
+`RepaintScheduler`. Methods below are the public surface; anything starting with `_` is
+internal and may change.
+
+- [Common base](#common-base)
+- [LiveLineChart](#livelinechart)
+- [RadialGauge](#radialgauge)
+- [StatCard](#statcard)
+- [LiveBarChart](#livebarchart)
+- [StatusLamp](#statuslamp)
+- [AlarmBadge](#alarmbadge)
+- [Controls](#controls)
+- [Helpers](#helpers)
+
+---
+
+## Common base
+
+`ChartWidget(parent=None, framed=True)` — subclass this to build your own card-shaped,
+theme-aware, self-drawing widget.
+
+| Member | Description |
+|---|---|
+| `tokens` | Current `ThemeTokens` from `ThemeManager` (always live) |
+| `font(spec)` | `QFont` for a `FontSpec` such as `tokens.typography.title` |
+| `request_repaint()` | Mark dirty; the scheduler paints it on the next tick |
+| `card_rect()` / `content_rect()` | Card bounds / inner content bounds |
+| `paint_content(painter, rect)` | **Override** to draw; `painter` is already antialiased |
+| `paint_overlay(painter)` | Optional second pass, e.g. hover tooltips |
+| `render_to_image(w, h, dpr=1.0)` | Offscreen `QImage` at any pixel density |
+| `framed` | `False` draws edge-to-edge without card background |
+
+```python
+class SparklineTile(ChartWidget):
+    def paint_content(self, painter, rect):
+        painter.setPen(QColor(self.tokens.palette.accent))
+        painter.drawLine(rect.topLeft(), rect.bottomRight())
+```
+
+The base class subscribes to `themeChanged`, caches the card background per
+(size, DPR, theme, accent), and unregisters itself from the scheduler when closed.
+
+---
+
+## LiveLineChart
+
+Multi-series streaming line chart with a sliding time window.
+
+```python
+chart = LiveLineChart()
+series = chart.add_series("cpu", color="#5B8DEF", capacity=5000)
+```
+
+| Method | Description |
+|---|---|
+| `add_series(name, color=None, capacity=5000)` | Create (or return existing) series; returns `Series` |
+| `remove_series(name)` | Drop a series |
+| `append(name, t, value)` | Append one sample; thread-safe |
+| `append_many(name, points)` | Append an iterable of `(t, value)` under one lock |
+| `set_window(seconds)` | Visible history in seconds; `None` shows everything |
+| `set_follow(bool)` | `True` keeps the window glued to the newest sample |
+| `freeze(t=None)` / `unfreeze()` | Hold the window at a timestamp / release it |
+| `set_y_range(lo, hi)` | Fixed Y range; pass `None, None` for auto |
+| `set_thresholds([Threshold, ...])` | Coloured bands behind the series |
+| `set_show_area(bool)` | Gradient fill under the line (default on) |
+| `set_show_grid(bool)` / `set_show_legend(bool)` / `set_crosshair(bool)` | Chrome toggles |
+| `pause()` / `resume()` | Freeze the window and show a "paused" badge |
+
+`Threshold(lo, hi, level="warning", label="")` — `level` is one of `success`, `warning`,
+`error`, `info`, `normal`.
+
+`Series` exposes `name`, `color`, `visible`, `width`, `area` and the underlying `buffer`
+(a `SeriesRingBuffer`), so you can flag a series off or make it thicker at runtime.
+
+**Behaviour notes**
+
+- `NaN` / `±Inf` are dropped at the buffer, never painted.
+- Timestamps may arrive slightly out of order; the buffer detects the unsorted case and
+  sorts before slicing (the monotonic case takes a `bisect` fast path).
+- Above two samples per pixel the series renders as a min/max envelope — visual detail is
+  preserved, cost stays bounded.
+- Auto Y range includes thresholds, so a band never falls outside the plot.
+
+---
+
+## RadialGauge
+
+Arc or needle gauge with zones, a target marker and tweened values.
+
+```python
+gauge = RadialGauge()
+gauge.set_range(0, 100)
+gauge.set_zones([Zone(0, 60, "success"), Zone(60, 85, "warning"), Zone(85, 100, "error")])
+gauge.set_target(80)
+gauge.set_value(72, animate=True)
+```
+
+| Method | Description |
+|---|---|
+| `set_range(lo, hi)` | Value range (invalid ranges are coerced) |
+| `set_value(value, animate=True)` | `None` shows `--` and stops the tween |
+| `set_zones([Zone, ...])` | `Zone(start, end, level="success")` |
+| `set_mode("arc" \| "needle")` | Filled arc or a needle from the centre |
+| `set_start_angle(deg)` / `set_sweep(deg)` | Default 225° / −270° (opens at the bottom) |
+| `set_thickness(ratio)` | Track width as a fraction of the radius, 0.05–0.40 |
+| `set_target(value)` | Small radial tick outside the track |
+| `set_label(text)` / `set_unit(text)` | Caption above the value / unit under it |
+| `set_formatter(fn)` | `float -> str`, used for value, min and max |
+| `set_blink_on_alarm(bool)` | Pulse the arc on `warning` / `error` |
+| `value` / `display_value` | Target value / currently tweened value |
+
+---
+
+## StatCard
+
+KPI tile: animated number, delta pill, sparkline, status dot, optional click.
+
+```python
+card = StatCard()
+card.set_title("在线节点")
+card.set_subtitle("最近 5 分钟")
+card.set_value(1280, animate=True)
+card.set_unit("req/s")
+card.set_delta(0.082, better="up")
+card.set_sparkline([900, 1050, 1180, 1100, 1280])
+card.set_clickable(True)
+card.clicked.connect(open_detail)
+```
+
+| Method | Description |
+|---|---|
+| `set_title(text)` / `set_subtitle(text)` | Two header lines; long text is elided |
+| `set_value(value, animate=True)` | `float` tweens, `str` shows as-is, `None` shows `--` |
+| `set_unit(text)` | Unit drawn at the baseline of the value |
+| `set_delta(delta, better="up")` | Ratio (0.082 → `▲ +8.2%`); `better` decides green/red |
+| `set_sparkline(values \| Series \| None)` | Trend line, last 400 points kept |
+| `set_trend(bool)` | Show or hide the sparkline |
+| `set_status(level)` | Dot colour: `normal`, `success`, `warning`, `error` |
+| `set_clickable(bool)` | Hand cursor plus `clicked` signal |
+| `display_value` | Currently displayed (tweened) number |
+
+Cards shrink gracefully: under 168 × 98 px the subtitle and sparkline disappear and the
+font steps down until the number fits.
+
+---
+
+## LiveBarChart
+
+Vertical or horizontal bars with tweened heights.
+
+```python
+bars = LiveBarChart()
+bars.set_categories(["node-01", "node-02", "node-03"])
+bars.set_values([760, 990, 1120], animate=True)
+```
+
+| Method | Description |
+|---|---|
+| `set_categories(names)` | Fixed X (or Y) slots |
+| `set_values(values, animate=True)` | Sequence aligned with categories, or a `{name: value}` mapping |
+| `set_orientation("vertical" \| "horizontal")` | Layout direction |
+| `set_value_formatter(fn)` | Number formatting for labels and tooltips |
+| `set_highlight_max(bool)` | Emphasise the largest bar |
+| `set_show_values(bool)` | Numbers above bars / right of them |
+| `categories` / `display_values` | Current names / tweened values |
+
+Negative and non-finite values are clamped to zero — this widget is meant for counts and
+throughput, not for signed deltas.
+
+---
+
+## StatusLamp
+
+Small semantic indicator with optional breathing.
+
+| Method | Description |
+|---|---|
+| `set_state(state)` | `ok`, `info`, `warning`, `error`, `offline` (unknown → `offline`) |
+| `set_text(text)` | Label to the right; empty means a bare dot |
+| `set_compact(bool)` | 26 × 24 px dot without text |
+| `set_pulse(bool)` | Breathe while in `warning` / `error` |
+
+## AlarmBadge
+
+Pill showing the number of unacknowledged alarms.
+
+| Method | Description |
+|---|---|
+| `set_count(count)` | `0` shows "正常" (or hides, see below) |
+| `set_level(level)` | `info`, `success`, `warning`, `error`, `offline`, `normal` |
+| `set_blink(bool)` | Blink while `count > 0` and level is `error` |
+| `set_show_normal(bool)` | `False` hides the pill entirely when the count is zero |
+| `acknowledged` | Signal emitted on click |
+| `count` | Current count |
+
+---
+
+## Controls
+
+Form controls from `pulsewidgets.controls` — same tokens, same interaction states, no
+stylesheets. All of them derive from `ControlWidget`, which handles theme subscription,
+hover/press tracking and keyboard focus rings.
+
+### Button
+
+```python
+from pulsewidgets import Button
+
+save = Button("保存", kind="primary")
+save.clicked.connect(do_save)
+```
+
+| Member | Description |
+|---|---|
+| `Button(text="", parent=None, kind="secondary", icon=None, minimum_width=0)` | Constructor |
+| `kind` | `primary` (accent fill), `secondary` (outlined), `subtle` (text only), `danger` (error fill) |
+| `setText(text)` / `text()` | Label |
+| `set_kind(kind)` | Raises `ValueError` on unknown kinds |
+| `set_icon(QIcon)` | 16 px leading icon |
+| `clicked` | Signal, also emitted by `click()`, `Enter` and `Space` |
+| `IconButton(icon)` | 32 × 32 square variant |
+
+### Tag
+
+| Member | Description |
+|---|---|
+| `Tag(text="", parent=None, kind="neutral")` | 22 px pill with a coloured dot |
+| `kind` | `info` / `success` / `warning` / `error` / `neutral` |
+| `setText(text)` / `set_kind(kind)` | Update in place |
+
+### Switch, CheckBox, RadioButton, RadioGroup
+
+| Member | Description |
+|---|---|
+| `Switch(text="", checked=False)` | 40 × 20 track, animated 14 px knob |
+| `CheckBox(text="", checked=False)` | 18 px box with a drawn tick |
+| `RadioButton(text="", checked=False)` | 18 px circle, clicking an unchecked one selects it |
+| `RadioGroup()` | Keeps members exclusive; `add(button)`, `changed(int)`, `current_index()` |
+| `setChecked(bool, animate=True)` / `isChecked()` / `toggle()` | Shared API |
+| `toggled(bool)` | Shared signal |
+
+### ProgressBar, ProgressRing
+
+| Member | Description |
+|---|---|
+| `ProgressBar(value=0, maximum=100, height=6)` | Rounded track and fill |
+| `set_indeterminate(bool)` | Sliding chunk animation for unknown progress |
+| `ProgressRing(value=0, size=96, thickness=8)` | Arc with a centred percentage |
+| `setValue(value, animate=True)` | Tweened to the new value |
+
+---
+
+## Helpers
+
+Useful when you build custom widgets on the same data and paint primitives.
+
+```python
+from pulsewidgets.data.ring import SeriesRingBuffer      # thread-safe (t, value) deque
+from pulsewidgets.data.series import Series, TimeWindow  # series metadata, window math
+from pulsewidgets.data.stats import RunningStats         # count / total / min / max / avg
+from pulsewidgets.core.scale import LinearScale, nice_ticks, format_number, format_time
+from pulsewidgets.core.geometry import arc_points, polar_point, minmax_downsample
+from pulsewidgets.core.animation import Tween, Easing
+from pulsewidgets.core.paint import draw_text, elided, paint_card, level_color, with_alpha
+from pulsewidgets.core.scheduler import RepaintScheduler
+```
+
+- `LinearScale(domain_min, domain_max, range_min, range_max)` supports inverted ranges, so
+  a Y axis can be built bottom-to-top; `.map(value)` → pixel, `.invert(pixel)` → value.
+- `nice_ticks(lo, hi, target=5)` picks 1/2/5-based ticks; `format_number` compacts to
+  K/M/B.
+- `minmax_downsample(values, columns)` collapses a pixel column into its min/max pair.
+- `Tween(start, end, duration_ms)` with `Easing.linear / ease_out_cubic /
+  ease_in_out_cubic` drives every built-in animation on a 16 ms `QTimer`.
+- `RepaintScheduler.instance()` exposes `mark_dirty(widget)`, `pause()`, `resume()`,
+  `set_target_fps(fps)` and a `paint_count` counter used by the performance tests.

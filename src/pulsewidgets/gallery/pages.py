@@ -1,0 +1,867 @@
+"""One demo page per widget family.
+
+Every page follows the same shape: a control row, the live widgets, and a
+short copy-pasteable snippet. Pages start their feed only while visible, so
+the gallery costs nothing when you look at another tab.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QPlainTextEdit,
+    QPushButton,
+    QSlider,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .. import (
+    AlarmBadge,
+    Button,
+    CheckBox,
+    FramelessWindow,
+    LiveBarChart,
+    LiveLineChart,
+    ProgressBar,
+    ProgressRing,
+    RadialGauge,
+    RadioButton,
+    RadioGroup,
+    StatCard,
+    StatusLamp,
+    Switch,
+    Tag,
+    Threshold,
+    Zone,
+)
+from ..theme.manager import ThemeManager
+from .dashboard import DashboardPage
+
+LAMP_STATES = ("ok", "info", "warning", "error", "offline")
+
+
+def _label(text: str, name: str = "hint") -> QLabel:
+    widget = QLabel(text)
+    widget.setObjectName(name)
+    return widget
+
+
+def _controls(*items) -> QHBoxLayout:
+    """Lay out controls left to right; plain strings become hint labels."""
+    row = QHBoxLayout()
+    row.setSpacing(10)
+    for item in items:
+        if isinstance(item, str):
+            row.addWidget(_label(item))
+        else:
+            row.addWidget(item)
+    row.addStretch(1)
+    return row
+
+
+class DemoPage(QWidget):
+    """Shared skeleton: body area, optional code snippet, stream lifecycle."""
+
+    title = ""
+    subtitle = ""
+    snippet = ""
+
+    def __init__(self, parent=None, show_snippet: bool = True) -> None:
+        super().__init__(parent)
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(12)
+        self.body = QVBoxLayout()
+        self.body.setContentsMargins(0, 0, 0, 0)
+        self.body.setSpacing(12)
+        root.addLayout(self.body, 1)
+        if show_snippet and self.snippet:
+            root.addWidget(_label("示例代码"))
+            code = QPlainTextEdit(self.snippet)
+            code.setObjectName("snippet")
+            code.setReadOnly(True)
+            code.setFixedHeight(104)
+            code.setTabChangesFocus(True)
+            code.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+            root.addWidget(code)
+
+    # Subclasses override these two when they stream data.
+    def start_streaming(self) -> None:
+        pass
+
+    def stop_streaming(self) -> None:
+        pass
+
+    def showEvent(self, event) -> None:  # noqa: N802
+        super().showEvent(event)
+        self.start_streaming()
+
+    def hideEvent(self, event) -> None:  # noqa: N802
+        self.stop_streaming()
+        super().hideEvent(event)
+
+
+class DashboardGalleryPage(DemoPage):
+    title = "监控看板"
+    subtitle = "五类控件组合成一块完整的实时看板 · 10 Hz 数据源"
+    snippet = """from pulsewidgets.gallery import GalleryWindow
+from pulsewidgets.gallery.dashboard import DashboardPage
+
+board = DashboardPage()          # 自带顶部工具栏
+board_embedded = DashboardPage(show_toolbar=False)   # 嵌到自己的界面里"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent, show_snippet=False)
+        self.dashboard = DashboardPage(show_toolbar=False)
+        self.body.addWidget(self.dashboard)
+
+    def start_streaming(self) -> None:
+        self.dashboard.simulator.start()
+
+    def stop_streaming(self) -> None:
+        self.dashboard.simulator.stop()
+
+
+class LineChartPage(DemoPage):
+    title = "实时折线图 LiveLineChart"
+    subtitle = "线程安全追加 · 时间窗口 · 阈值区间 · 悬停十字线 · 密集数据包络降采样"
+    snippet = """chart = LiveLineChart()
+chart.add_series("P50", color="#5B8DEF")
+chart.add_series("P95", color="#FFB020")
+chart.set_window(60)                       # 秒；None 表示显示全部
+chart.set_thresholds([Threshold(200, 400, "warning")])
+
+def on_sample(t, value):                   # 可从工作线程调用
+    chart.append("P50", t, value)
+    chart.request_repaint()"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.chart = LiveLineChart()
+        self.chart.add_series("P50", color="#5B8DEF")
+        self.chart.add_series("P95", color="#FFB020")
+        self.chart.add_series("P99", color="#E5484D")
+        self._threshold_list = [
+            Threshold(200, 400, "warning", "attention"),
+            Threshold(400, 700, "error", "critical"),
+        ]
+        self.chart.set_thresholds(self._threshold_list)
+        self.chart.set_window(60)
+        self.chart.set_y_range(0, 700)
+
+        self.window_combo = QComboBox()
+        for seconds in (30, 60, 120, 300):
+            self.window_combo.addItem(f"{seconds} 秒", seconds)
+        self.window_combo.setCurrentIndex(1)
+        self.window_combo.currentIndexChanged.connect(self._on_window)
+
+        self.area_check = QCheckBox("面积填充")
+        self.area_check.setChecked(True)
+        self.area_check.toggled.connect(self._on_area)
+        self.grid_check = QCheckBox("网格")
+        self.grid_check.setChecked(True)
+        self.grid_check.toggled.connect(self.chart.set_show_grid)
+        self.threshold_check = QCheckBox("阈值")
+        self.threshold_check.setChecked(True)
+        self.threshold_check.toggled.connect(self._on_thresholds)
+        self.pause_button = QPushButton("冻结")
+        self.pause_button.setCheckable(True)
+        self.pause_button.toggled.connect(self._on_pause)
+
+        self.body.addLayout(
+            _controls(
+                "窗口",
+                self.window_combo,
+                self.area_check,
+                self.grid_check,
+                self.threshold_check,
+                self.pause_button,
+            )
+        )
+        self.body.addWidget(self.chart, 1)
+
+        self._t = 0.0
+        self._rng = random.Random(3)
+        self._timer = QTimer(self)
+        self._timer.setInterval(100)
+        self._timer.timeout.connect(self._tick)
+
+    def _on_window(self, index: int) -> None:
+        self.chart.set_window(float(self.window_combo.itemData(index)))
+
+    def _on_area(self, checked: bool) -> None:
+        self.chart.set_show_area(checked)
+
+    def _on_thresholds(self, checked: bool) -> None:
+        self.chart.set_thresholds(self._threshold_list if checked else [])
+
+    def _on_pause(self, paused: bool) -> None:
+        self.pause_button.setText("继续" if paused else "冻结")
+        if paused:
+            self.chart.pause()
+            self._timer.stop()
+        else:
+            self.chart.resume()
+            self._timer.start()
+
+    def _tick(self) -> None:
+        self._t = round(self._t + 0.1, 3)
+        seconds = self._t
+        noise = self._rng.gauss
+        p50 = 48 + 14 * math.sin(seconds / 5.0) + noise(0, 1.2)
+        burst = (int(seconds * 10) % 220) < 26
+        p95 = p50 + 70 + 18 * math.sin(seconds / 3.1) + (170 if burst else 0) + noise(0, 3)
+        p99 = p95 + 60 + (150 if burst else 0) + noise(0, 5)
+        self.chart.append("P50", seconds, round(max(1.0, p50), 1))
+        self.chart.append("P95", seconds, round(max(1.0, p95), 1))
+        self.chart.append("P99", seconds, round(max(1.0, p99), 1))
+
+    def start_streaming(self) -> None:
+        if not self.pause_button.isChecked():
+            self._timer.start()
+
+    def stop_streaming(self) -> None:
+        self._timer.stop()
+
+
+class GaugePage(DemoPage):
+    title = "仪表盘 RadialGauge"
+    subtitle = "弧线 / 指针两种模式 · 分区配色 · 目标标记 · 数值缓动"
+    snippet = """gauge = RadialGauge()
+gauge.set_range(0, 100)
+gauge.set_zones([
+    Zone(0, 60, "success"),
+    Zone(60, 85, "warning"),
+    Zone(85, 100, "error"),
+])
+gauge.set_target(80)
+gauge.set_value(72, animate=True)     # QTimer 内做缓动，不阻塞"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.arc = RadialGauge()
+        self.arc.set_label("CPU 负载")
+        self.arc.set_unit("%")
+        self.arc.set_zones(
+            [Zone(0, 60, "success"), Zone(60, 85, "warning"), Zone(85, 100, "error")]
+        )
+        self.arc.set_target(80)
+        self.arc.set_value(64, animate=False)
+
+        self.needle = RadialGauge()
+        self.needle.set_mode("needle")
+        self.needle.set_label("进水压力")
+        self.needle.set_unit("kPa")
+        self.needle.set_range(0, 600)
+        self.needle.set_zones(
+            [Zone(0, 380, "success"), Zone(380, 500, "warning"), Zone(500, 600, "error")]
+        )
+        self.needle.set_value(320, animate=False)
+
+        gauges = QHBoxLayout()
+        gauges.setSpacing(14)
+        gauges.addWidget(self.arc, 1)
+        gauges.addWidget(self.needle, 1)
+        self.body.addLayout(gauges, 1)
+
+        self.value_slider = QSlider(Qt.Orientation.Horizontal)
+        self.value_slider.setRange(0, 100)
+        self.value_slider.setValue(64)
+        self.value_slider.setFixedWidth(260)
+        self.value_slider.valueChanged.connect(
+            lambda value: self.arc.set_value(value, animate=True)
+        )
+        self.needle_slider = QSlider(Qt.Orientation.Horizontal)
+        self.needle_slider.setRange(0, 600)
+        self.needle_slider.setValue(320)
+        self.needle_slider.setFixedWidth(260)
+        self.needle_slider.valueChanged.connect(
+            lambda value: self.needle.set_value(value, animate=True)
+        )
+        self.body.addLayout(
+            _controls("CPU", self.value_slider, "压力", self.needle_slider)
+        )
+
+
+class StatCardPage(DemoPage):
+    title = "统计卡片 StatCard"
+    subtitle = "数值缓动 · 环比胶囊 · 迷你趋势 · 状态圆点 · 可点击"
+    snippet = """card = StatCard()
+card.set_title("在线节点")
+card.set_subtitle("最近 5 分钟")
+card.set_value(1280, animate=True)
+card.set_unit("req/s")
+card.set_delta(0.082, better="up")     # better="up"/"down"/"none"
+card.set_sparkline([900, 1050, 1180, 1100, 1280])
+card.clicked.connect(open_detail)"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        specs = (
+            ("在线节点", "最近 5 分钟", "req/s", "up"),
+            ("平均延迟", "P50", "ms", "down"),
+            ("错误率", "全部接口", "%", "down"),
+            ("缓存命中", "Redis", "%", "up"),
+        )
+        self.cards: list[StatCard] = []
+        self._better = [spec[3] for spec in specs]
+        self._rng = random.Random(5)
+        grid = QGridLayout()
+        grid.setSpacing(14)
+        for index, (title, subtitle, unit, better) in enumerate(specs):
+            card = StatCard()
+            card.set_title(title)
+            card.set_subtitle(subtitle)
+            card.set_unit(unit)
+            card.set_delta(0.0, better)
+            card.setMinimumHeight(176)
+            card.set_clickable(True)
+            card.clicked.connect(lambda name=title: self._on_clicked(name))
+            self.cards.append(card)
+            grid.addWidget(card, index // 2, index % 2)
+        self.body.addLayout(grid, 1)
+
+        self.trend_check = QCheckBox("迷你趋势")
+        self.trend_check.setChecked(True)
+        self.trend_check.toggled.connect(self._on_trend)
+        self.status_combo = QComboBox()
+        self.status_combo.addItems(["normal", "success", "warning", "error"])
+        self.status_combo.currentTextChanged.connect(
+            lambda level: self.cards[0].set_status(level)
+        )
+        self.clicked_label = _label("点击卡片试试", "metric")
+        self.body.addLayout(
+            _controls(self.trend_check, "状态", self.status_combo, self.clicked_label)
+        )
+
+        self._history = {index: [] for index in range(len(specs))}
+        self._timer = QTimer(self)
+        self._timer.setInterval(900)
+        self._timer.timeout.connect(self._tick)
+        self._tick()
+
+    def _on_trend(self, checked: bool) -> None:
+        for card in self.cards:
+            card.set_trend(checked)
+
+    def _on_clicked(self, name: str) -> None:
+        self.clicked_label.setText(f"已点击：{name}")
+
+    def _tick(self) -> None:
+        for index, card in enumerate(self.cards):
+            previous = self._history[index][-1] if self._history[index] else None
+            base = (1280, 42, 0.7, 94)[index]
+            spread = (160, 12, 0.25, 4)[index]
+            value = max(0.0, base + spread * (self._rng.random() - 0.5) * 2)
+            self._history[index] = (self._history[index] + [value])[-40:]
+            card.set_value(value, animate=True)
+            if previous:
+                card.set_delta((value - previous) / previous, self._better[index])
+            card.set_sparkline(self._history[index])
+        self.cards[2].set_status("warning" if self._history[2][-1] > 0.85 else "normal")
+
+    def start_streaming(self) -> None:
+        self._timer.start()
+
+    def stop_streaming(self) -> None:
+        self._timer.stop()
+
+
+class BarChartPage(DemoPage):
+    title = "条形图 LiveBarChart"
+    subtitle = "竖向 / 横向 · 高度缓动 · 最大值高亮 · 悬停提示"
+    snippet = """bars = LiveBarChart()
+bars.set_categories(["node-01", "node-02", "node-03"])
+bars.set_values([760, 990, 1120], animate=True)
+bars.set_orientation("horizontal")     # "vertical" | "horizontal"
+bars.set_highlight_max(True)"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.chart = LiveBarChart()
+        self.categories = [f"node-0{index + 1}" for index in range(6)]
+        self.chart.set_categories(self.categories)
+        self.chart.set_value_formatter(lambda value: f"{value:.0f}")
+        self.chart.set_values([760, 990, 620, 1120, 880, 430], animate=False)
+
+        self.orientation_combo = QComboBox()
+        self.orientation_combo.addItems(["vertical", "horizontal"])
+        self.orientation_combo.currentTextChanged.connect(self.chart.set_orientation)
+        self.highlight_check = QCheckBox("高亮最大值")
+        self.highlight_check.setChecked(True)
+        self.highlight_check.toggled.connect(self.chart.set_highlight_max)
+        self.values_check = QCheckBox("显示数值")
+        self.values_check.setChecked(True)
+        self.values_check.toggled.connect(self.chart.set_show_values)
+
+        self.body.addLayout(
+            _controls("方向", self.orientation_combo, self.highlight_check, self.values_check)
+        )
+        self.body.addWidget(self.chart, 1)
+
+        self._values = {name: 7.0 + index * 0.6 for index, name in enumerate(self.categories)}
+        self._timer = QTimer(self)
+        self._timer.setInterval(1200)
+        self._timer.timeout.connect(self._tick)
+
+    def _tick(self) -> None:
+        rng = random.Random()
+        for name in self.categories:
+            self._values[name] = max(60.0, min(1300.0, self._values[name] + rng.uniform(-190, 190)))
+        self.chart.set_values({name: round(value) for name, value in self._values.items()})
+
+    def start_streaming(self) -> None:
+        self._timer.start()
+
+    def stop_streaming(self) -> None:
+        self._timer.stop()
+
+
+class StatusPage(DemoPage):
+    title = "状态灯与告警 StatusLamp / AlarmBadge"
+    subtitle = "语义状态色 · 告警呼吸 · 角标闪烁 · 点击确认"
+    snippet = """lamp = StatusLamp()
+lamp.set_text("API 网关")
+lamp.set_state("warning")        # ok / info / warning / error / offline
+
+badge = AlarmBadge()
+badge.set_level("error")
+badge.set_count(3)
+badge.acknowledged.connect(on_ack)"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        lamps_card = QFrame()
+        lamps_layout = QVBoxLayout(lamps_card)
+        lamps_layout.setContentsMargins(16, 16, 16, 16)
+        lamps_layout.setSpacing(10)
+        labels = ("API 网关", "主数据库", "缓存集群", "消息队列", "边缘节点")
+        default_states = ("ok", "warning", "error", "info", "offline")
+        self.lamps: list[StatusLamp] = []
+        self.state_combos: list[QComboBox] = []
+        for text, state in zip(labels, default_states, strict=True):
+            row = QHBoxLayout()
+            row.setSpacing(12)
+            lamp = StatusLamp()
+            lamp.set_text(text)
+            lamp.set_state(state)
+            combo = QComboBox()
+            combo.addItems(LAMP_STATES)
+            combo.setCurrentText(state)
+            combo.currentTextChanged.connect(
+                lambda value, target=lamp: target.set_state(value)
+            )
+            self.lamps.append(lamp)
+            self.state_combos.append(combo)
+            row.addWidget(lamp, 1)
+            row.addWidget(combo)
+            lamps_layout.addLayout(row)
+        lamps_layout.addStretch(1)
+
+        badge_card = QFrame()
+        badge_layout = QVBoxLayout(badge_card)
+        badge_layout.setContentsMargins(16, 16, 16, 16)
+        badge_layout.setSpacing(12)
+        badge_layout.addWidget(_label("未确认告警", "sectionTitle"))
+
+        self.badge = AlarmBadge()
+        self.badge.set_count(3)
+        self.badge.set_level("error")
+        self.ack_label = _label("点击角标确认告警", "hint")
+        self.badge.acknowledged.connect(self._ack)
+
+        self.count_slider = QSlider(Qt.Orientation.Horizontal)
+        self.count_slider.setRange(0, 20)
+        self.count_slider.setValue(3)
+        self.count_slider.valueChanged.connect(self.badge.set_count)
+
+        badge_row = QHBoxLayout()
+        badge_row.addWidget(self.badge)
+        badge_row.addStretch(1)
+        badge_layout.addLayout(badge_row)
+        badge_layout.addLayout(_controls("数量", self.count_slider))
+        badge_layout.addWidget(self.ack_label)
+        badge_layout.addStretch(1)
+
+        body = QHBoxLayout()
+        body.setSpacing(14)
+        body.addWidget(lamps_card, 3)
+        body.addWidget(badge_card, 2)
+        self.body.addLayout(body, 1)
+
+    def _ack(self) -> None:
+        self.badge.set_count(0)
+        self.count_slider.setValue(0)
+        self.ack_label.setText("已确认，角标已清零")
+
+
+class ThemePage(DemoPage):
+    title = "主题令牌 Theme Tokens"
+    subtitle = "一处切换，全部控件重绘 · 支持自定义强调色与系统主题跟随"
+    snippet = """from pulsewidgets import ThemeManager
+
+theme = ThemeManager.instance()
+theme.set_theme("dark")          # "light" / "dark"
+theme.toggle()
+theme.set_accent("#FF6A00")      # 任意强调色
+theme.follow_system()            # 跟随操作系统深浅色"""
+
+    COLOR_FIELDS = (
+        "bg",
+        "surface",
+        "card",
+        "border",
+        "text",
+        "text_secondary",
+        "accent",
+        "success",
+        "warning",
+        "error",
+        "grid",
+        "axis",
+    )
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._manager = ThemeManager.instance()
+        grid = QGridLayout()
+        grid.setSpacing(10)
+        grid.setHorizontalSpacing(18)
+        self._chips: list[tuple[QFrame, QLabel, str]] = []
+        for index, field in enumerate(self.COLOR_FIELDS):
+            chip = QFrame()
+            chip.setFixedSize(56, 26)
+            name = _label(field, "metric")
+            value = _label("", "hint")
+            cell = QVBoxLayout()
+            cell.setSpacing(4)
+            cell.addWidget(name)
+            chip_row = QHBoxLayout()
+            chip_row.setSpacing(8)
+            chip_row.addWidget(chip)
+            chip_row.addWidget(value)
+            chip_row.addStretch(1)
+            cell.addLayout(chip_row)
+            holder = QWidget()
+            holder.setLayout(cell)
+            grid.addWidget(holder, index // 4, index % 4)
+            self._chips.append((chip, value, field))
+        self.body.addLayout(grid)
+
+        self.body.addWidget(_label("字号层级", "sectionTitle"))
+        self._type_rows: list[tuple[QLabel, str]] = []
+        for spec_name, caption in (
+            ("display", "Display 28 / 600"),
+            ("title", "Title 20 / 600"),
+            ("body", "Body 14 / 400"),
+            ("caption", "Caption 12 / 400"),
+        ):
+            row = QHBoxLayout()
+            row.setSpacing(14)
+            label = QLabel("实时监控看板 1280 req/s")
+            tag = _label(caption, "hint")
+            tag.setFixedWidth(130)
+            row.addWidget(tag)
+            row.addWidget(label)
+            row.addStretch(1)
+            self.body.addLayout(row)
+            self._type_rows.append((label, spec_name))
+        self.body.addStretch(1)
+
+        self._manager.themeChanged.connect(self._refresh)
+        self._refresh(self._manager.tokens)
+
+    def _refresh(self, tokens) -> None:
+        for chip, value, field in self._chips:
+            color = getattr(tokens.palette, field)
+            chip.setStyleSheet(
+                f"background: {color};"
+                f"border: 1px solid {tokens.palette.border};"
+                f"border-radius: {int(tokens.shape.radius_control)}px;"
+            )
+            value.setText(color.upper())
+        for label, spec_name in self._type_rows:
+            spec = getattr(tokens.typography, spec_name)
+            label.setStyleSheet(
+                f"color: {tokens.palette.text};"
+                f"font-size: {spec.size}px;"
+                f"font-weight: {spec.weight};"
+            )
+
+
+class WindowPage(DemoPage):
+    title = "窗口外壳 FramelessWindow"
+    subtitle = "自带标题栏 · Win11 Mica / 亚克力背景 · 系统阴影 · 8 向缩放 · 贴靠布局"
+    snippet = """from pulsewidgets import FramelessWindow
+
+window = FramelessWindow(
+    backdrop="mica",          # "solid" / "mica" / "mica_alt" / "acrylic"
+    title="我的应用",
+    subtitle="v1.0 · 无边框",
+)
+window.set_content(my_page)
+window.resize(1100, 720)
+window.show()"""
+
+    CAPABILITIES = (
+        ("无边框 + 自绘标题栏", "图标、标题、副标题、三键均为 QPainter 自绘，跟随主题与强调色"),
+        ("系统级缩放", "保留 WS_THICKFRAME 但取消可视边框，得到 DWM 阴影和 8 向缩放"),
+        ("Win11 背景材质", "mica / mica_alt / acrylic，Windows 10 退化为亚克力模糊"),
+        ("标题栏拖动与贴靠", "WM_NCHITTEST 直接返回 HTCAPTION / HTMAXBUTTON，支持贴靠布局"),
+        ("主题同步", "深浅色切换时同步 DWM 深色模式与标题栏颜色"),
+    )
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._windows: list[FramelessWindow] = []
+
+        intro = QFrame()
+        intro_layout = QVBoxLayout(intro)
+        intro_layout.setContentsMargins(16, 14, 16, 14)
+        intro_layout.setSpacing(8)
+        intro_layout.addWidget(_label("能力", "sectionTitle"))
+        for name, detail in self.CAPABILITIES:
+            row = QHBoxLayout()
+            row.setSpacing(10)
+            head = QLabel(name)
+            head.setMinimumWidth(150)
+            row.addWidget(head)
+            row.addWidget(_label(detail), 1)
+            intro_layout.addLayout(row)
+        self.body.addWidget(intro)
+
+        buttons = QFrame()
+        button_layout = QHBoxLayout(buttons)
+        button_layout.setContentsMargins(16, 10, 16, 10)
+        button_layout.setSpacing(10)
+        button_layout.addWidget(_label("打开示例窗口"))
+        for label, backdrop in (
+            ("纯色", "solid"),
+            ("Mica", "mica"),
+            ("亚克力", "acrylic"),
+        ):
+            button = QPushButton(label)
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.clicked.connect(
+                lambda _checked=False, value=backdrop: self.open_window(value)
+            )
+            button_layout.addWidget(button)
+        button_layout.addStretch(1)
+        button_layout.addWidget(_label("非 Windows 11 自动退回纯色"))
+        self.body.addWidget(buttons)
+        self.body.addStretch(1)
+
+    def open_window(self, backdrop: str = "solid") -> FramelessWindow:
+        """Open a sample frameless window (kept alive by the page)."""
+        window = FramelessWindow(
+            backdrop=backdrop,
+            title="Pulse Widgets",
+            subtitle=f"无边框窗口 · {backdrop}",
+            min_size=(560, 380),
+        )
+        card = StatCard()
+        card.set_title("窗口内容区")
+        card.set_value(100, animate=False)
+        card.set_unit("%")
+        card.set_sparkline([40, 55, 48, 62, 70, 66, 100])
+        card.setMinimumHeight(150)
+        holder = QLabel(
+            "把任意 QWidget 放进 window.set_content(...)，标题栏、缩放和主题都由窗口接管。"
+        )
+        holder.setWordWrap(True)
+        holder.setContentsMargins(16, 4, 16, 16)
+        window.add_content(card)
+        window.add_content(holder)
+        window.resize(720, 420)
+        window.show()
+        self._windows.append(window)
+        window.destroyed.connect(lambda: self._forget(window))
+        return window
+
+    def _forget(self, window) -> None:
+        if window in self._windows:
+            self._windows.remove(window)
+
+    def stop_streaming(self) -> None:
+        for window in list(self._windows):
+            window.close()
+        self._windows.clear()
+
+
+class ControlsPage(DemoPage):
+    title = "基础控件 Buttons & Inputs"
+    subtitle = "按钮 / 标签 / 开关 / 勾选 / 单选 / 进度条 / 进度环 · 全部自绘"
+    snippet = """from pulsewidgets import Button, Switch, CheckBox, ProgressBar
+
+save = Button("保存", kind="primary")
+save.clicked.connect(do_save)
+
+dark = Switch("夜间模式")
+dark.toggled.connect(set_dark)
+
+bar = ProgressBar(value=42)          # 0-100
+bar.set_indeterminate(True)          # 未知进度"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+
+        buttons_card = QFrame()
+        buttons = QVBoxLayout(buttons_card)
+        buttons.setContentsMargins(16, 14, 16, 14)
+        buttons.setSpacing(12)
+        buttons.addWidget(_label("按钮", "sectionTitle"))
+        row = QHBoxLayout()
+        row.setSpacing(10)
+        for text, kind in (
+            ("主要操作", "primary"),
+            ("次要操作", "secondary"),
+            ("文字按钮", "subtle"),
+            ("危险操作", "danger"),
+        ):
+            button = Button(text, kind=kind)
+            button.clicked.connect(
+                lambda _checked=False, name=text: self.click_label.setText(f"点击了「{name}」")
+            )
+            row.addWidget(button)
+        disabled = Button("已禁用", kind="primary")
+        disabled.setEnabled(False)
+        row.addWidget(disabled)
+        row.addStretch(1)
+        buttons.addLayout(row)
+
+        tags_row = QHBoxLayout()
+        tags_row.setSpacing(8)
+        for text, kind in (
+            ("运行中", "info"),
+            ("已通过", "success"),
+            ("待复核", "warning"),
+            ("已超限", "error"),
+            ("草稿", "neutral"),
+        ):
+            tags_row.addWidget(Tag(text, kind=kind))
+        tags_row.addStretch(1)
+        buttons.addLayout(tags_row)
+        self.click_label = _label("点击上面的按钮试试", "hint")
+        buttons.addWidget(self.click_label)
+        self.body.addWidget(buttons_card)
+
+        toggles_card = QFrame()
+        toggles = QVBoxLayout(toggles_card)
+        toggles.setContentsMargins(16, 14, 16, 14)
+        toggles.setSpacing(10)
+        toggles.addWidget(_label("开关与勾选", "sectionTitle"))
+
+        self.switch = Switch("启用告警推送")
+        self.switch.setChecked(True)
+        switch_row = QHBoxLayout()
+        switch_row.setSpacing(16)
+        switch_row.addWidget(self.switch)
+        self.switch_state = _label("已开启", "hint")
+        switch_row.addWidget(self.switch_state)
+        switch_row.addStretch(1)
+        self.switch.toggled.connect(
+            lambda checked: self.switch_state.setText("已开启" if checked else "已关闭")
+        )
+        toggles.addLayout(switch_row)
+
+        check_row = QHBoxLayout()
+        check_row.setSpacing(16)
+        self.check_top = CheckBox("置顶显示")
+        self.check_grid = CheckBox("显示网格线")
+        self.check_grid.setChecked(True)
+        self.check_hint = CheckBox("允许调试模式")
+        self.check_hint.setEnabled(False)
+        for box in (self.check_top, self.check_grid, self.check_hint):
+            check_row.addWidget(box)
+        check_row.addStretch(1)
+        toggles.addLayout(check_row)
+
+        self.radio_group = RadioGroup()
+        radio_row = QHBoxLayout()
+        radio_row.setSpacing(16)
+        self.radios = [
+            RadioButton("10 Hz"),
+            RadioButton("30 Hz"),
+            RadioButton("60 Hz"),
+        ]
+        self.radios[1].setChecked(True)
+        for radio in self.radios:
+            self.radio_group.add(radio)
+            radio_row.addWidget(radio)
+        radio_row.addStretch(1)
+        self.radio_state = _label("当前采样率 30 Hz", "hint")
+        self.radio_group.changed.connect(
+            lambda index: self.radio_state.setText(
+                f"当前采样率 {('10', '30', '60')[index]} Hz"
+            )
+        )
+        toggles.addLayout(radio_row)
+        toggles.addWidget(self.radio_state)
+        self.body.addWidget(toggles_card)
+
+        progress_card = QFrame()
+        progress = QHBoxLayout(progress_card)
+        progress.setContentsMargins(16, 14, 16, 14)
+        progress.setSpacing(24)
+
+        left = QVBoxLayout()
+        left.setSpacing(10)
+        left.addWidget(_label("进度", "sectionTitle"))
+        self.progress_bar = ProgressBar(value=42)
+        left.addWidget(self.progress_bar)
+        self.indeterminate = ProgressBar()
+        self.indeterminate.set_indeterminate(True)
+        left.addWidget(self.indeterminate)
+        self.progress_slider = QSlider(Qt.Orientation.Horizontal)
+        self.progress_slider.setRange(0, 100)
+        self.progress_slider.setValue(42)
+        self.progress_slider.valueChanged.connect(self._on_progress)
+        left.addLayout(_controls("进度值", self.progress_slider))
+        left.addStretch(1)
+        progress.addLayout(left, 1)
+
+        right = QVBoxLayout()
+        right.setSpacing(8)
+        right.addWidget(_label("进度环", "sectionTitle"))
+        self.ring = ProgressRing(value=42, size=104)
+        ring_row = QHBoxLayout()
+        ring_row.addWidget(self.ring)
+        ring_row.addStretch(1)
+        right.addLayout(ring_row)
+        self.ring_slider = QSlider(Qt.Orientation.Horizontal)
+        self.ring_slider.setRange(0, 100)
+        self.ring_slider.setValue(42)
+        self.ring_slider.valueChanged.connect(lambda value: self.ring.setValue(value))
+        right.addLayout(_controls("进度环值", self.ring_slider))
+        right.addStretch(1)
+        progress.addLayout(right, 1)
+
+        self.body.addWidget(progress_card)
+        self.body.addStretch(1)
+
+    def _on_progress(self, value: int) -> None:
+        self.progress_bar.setValue(value)
+
+
+__all__ = [
+    "BarChartPage",
+    "ControlsPage",
+    "DashboardGalleryPage",
+    "DemoPage",
+    "GaugePage",
+    "LineChartPage",
+    "StatCardPage",
+    "StatusPage",
+    "ThemePage",
+    "WindowPage",
+]

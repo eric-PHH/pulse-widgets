@@ -1,0 +1,14 @@
+# Normalize all text files to LF in the repository and in the working tree,
+# so Windows and POSIX checkouts produce identical diffs.
+* text=auto eol=lf
+
+# Keep shell/batch scripts usable on Windows without CRLF noise.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binaries — never touch line endings.
+*.png binary
+*.ico binary
+*.whl binary
+*.jpg binary
+*.gif binary

@@ -1,0 +1,93 @@
+from pulsewidgets.gallery import GalleryWindow
+from pulsewidgets.gallery.dashboard import DashboardPage
+from pulsewidgets.gallery.simulator import Simulator
+from pulsewidgets.theme.manager import ThemeManager
+
+
+def test_simulator_tick_emits_complete_payload(qtbot):
+    simulator = Simulator(seed=11)
+    payloads = []
+    simulator.sample.connect(payloads.append)
+    simulator.tick()
+    assert len(payloads) == 1
+    payload = payloads[0]
+    for key in ("t", "cpu", "memory", "p50", "p95", "p99", "qps", "nodes", "burst"):
+        assert key in payload
+    assert len(payload["nodes"]) == 6
+
+
+def test_dashboard_builds_and_updates(qtbot):
+    page = DashboardPage()
+    qtbot.addWidget(page)
+    page.simulator.stop()
+    page.resize(1440, 900)
+    page.show()
+
+    page.simulator.tick()
+    assert len(page.p95_series.buffer) == 1
+    assert page.gauge.value is not None
+    # Stat cards animate from zero; let one event-loop step advance the tween.
+    qtbot.wait(80)
+    assert page.stat_cards["cpu"].display_value > 0
+    assert page.bar_chart.display_values
+
+    image = page.grab().toImage()
+    assert image.width() == page.width()
+
+
+def test_dashboard_pause_and_theme_controls(qtbot):
+    page = DashboardPage()
+    qtbot.addWidget(page)
+    page.simulator.stop()
+    page.resize(1200, 800)
+
+    page.toggle_pause()
+    assert page.pause_button.text() == "继续"
+    page.toggle_pause()
+    assert page.pause_button.text() == "暂停"
+
+    before = page._manager.tokens.name
+    page.toggle_theme()
+    assert page._manager.tokens.name != before
+    page.toggle_theme()
+    assert page._manager.tokens.name == before
+
+
+def test_embedded_dashboard_hides_its_toolbar(qtbot):
+    page = DashboardPage(show_toolbar=False)
+    qtbot.addWidget(page)
+    page.simulator.stop()
+    assert not hasattr(page, "pause_button")
+    page.set_paused(True)
+    assert page.simulator._timer.isActive() is False
+    page.set_paused(False)
+
+
+def test_gallery_builds_every_page(qtbot):
+    window = GalleryWindow()
+    qtbot.addWidget(window)
+    window.resize(1320, 860)
+    window.show()
+    assert window.stack.count() == len(window.pages) == window.nav.count()
+
+    for index, page in enumerate(window.pages):
+        window.select_page(index)
+        assert window.stack.currentWidget() is page
+        assert window.title_label.text() == page.title
+        image = page.grab().toImage()
+        assert image.width() >= 1 and image.height() >= 1
+    window.close()
+
+
+def test_gallery_theme_toggle_repaints_shell(qtbot):
+    manager = ThemeManager.instance()
+    manager.set_theme("light")
+    window = GalleryWindow()
+    qtbot.addWidget(window)
+    window.resize(1200, 800)
+    window.show()
+    assert window.theme_button.text() == "暗色"
+    manager.toggle()
+    assert window.theme_button.text() == "亮色"
+    manager.toggle()
+    window.close()

@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
+  shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
+  Windows 10 acrylic fallback, dark title bar and theme-synced caption colours. Falls back
+  to a solid themed background on non-Windows platforms.
+- `TitleBar` / `TitleBarButton` — icon, title, subtitle and the three caption buttons
+  drawn with the active theme tokens; usable standalone.
+- `qpalette_for(tokens)` — matching `QPalette` so plain Qt children (labels, edits) follow
+  the active theme instead of the system palette.
+- Gallery page `窗口外壳 FramelessWindow` with sample windows per backdrop.
+- `Button` / `IconButton` / `Tag` — four button kinds (`primary`, `secondary`, `subtle`,
+  `danger`), icon buttons and coloured pills, all painted with hover, press and focus
+  states; `clicked` signal, keyboard activation.
+- `Switch` / `CheckBox` / `RadioButton` / `RadioGroup` — animated knob, tick and dot,
+  `setChecked(value, animate=False)` for instant state, exclusive groups.
+- `ProgressBar` / `ProgressRing` — determinate and indeterminate bars, tweened ring with a
+  centred percentage.
+- `ControlWidget` — public base class with theme subscription and interaction state for
+  your own controls.
+- Gallery page `基础控件 Buttons & Inputs`.
+
+## [0.1.0] — 2026-12-24
+
+First public release.
+
+### Added
+
+- `LiveLineChart` — multi-series streaming line chart with sliding time window, fixed or
+  auto Y range, threshold bands, hover crosshair, legend, pause/freeze, min/max envelope
+  downsampling for dense data.
+- `RadialGauge` — arc and needle modes, zone colouring, target marker, tweened values,
+  alarm blink, custom number formatter.
+- `StatCard` — animated KPI value, delta pill with better/worse semantics, sparkline,
+  status dot, clickable cards, compact layout for small sizes.
+- `LiveBarChart` — vertical and horizontal bars, tweened heights, max highlight, value
+  labels, hover tooltip.
+- `StatusLamp` and `AlarmBadge` — semantic status colours with optional pulse, alarm count
+  with blink levels and an `acknowledged` signal.
+- `ChartWidget` — public base class with theme tokens, cached card background,
+  `render_to_image()` and automatic scheduler registration.
+- `ThemeManager` — light/dark palettes from semantic tokens, accent overrides,
+  `follow_system()`, `themeChanged` signal.
+- `RepaintScheduler` — dirty-flag coalescing at 30 fps; idle widgets repaint zero times.
+- Thread-safe `SeriesRingBuffer` with bisect slicing for monotonic timestamps.
+- Gallery application (`pulse-widgets` / `python -m pulsewidgets.gallery`) with one page
+  per widget and a composed dashboard, shipped inside the wheel.
+- Offscreen test suite: geometry, scales, ring buffer, every widget rendered in both
+  themes, layer-boundary enforcement, idle-repaint and dense-paint performance guards.
+- Packaging: PEP 621 metadata, PEP 561 `py.typed`, MIT license, GitHub Actions CI and
+  trusted-publishing release workflow.
+
+[Unreleased]: https://github.com/eric-PHH/pulse-widgets/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.1.0

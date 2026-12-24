@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pulse-widgets"
+dynamic = ["version"]
+description = "Real-time data-visualization widgets for PySide6 — streaming charts, gauges, KPI cards and status lights, drawn entirely with QPainter."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Eric Peng" }]
+keywords = [
+    "pyside6",
+    "qt",
+    "widgets",
+    "dashboard",
+    "realtime",
+    "chart",
+    "gauge",
+    "hmi",
+    "industrial",
+    "fluent",
+    "qpainter",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: MacOS X",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: User Interfaces",
+    "Typing :: Typed",
+]
+dependencies = ["PySide6-Essentials>=6.8"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-qt>=4.4",
+    "ruff>=0.6",
+    "build>=1.2",
+    "twine>=5",
+]
+
+[project.scripts]
+pulse-widgets = "pulsewidgets.gallery.app:main"
+
+[project.urls]
+Homepage = "https://github.com/eric-PHH/pulse-widgets"
+Documentation = "https://github.com/eric-PHH/pulse-widgets/tree/main/docs"
+Repository = "https://github.com/eric-PHH/pulse-widgets"
+Changelog = "https://github.com/eric-PHH/pulse-widgets/blob/main/CHANGELOG.md"
+Issues = "https://github.com/eric-PHH/pulse-widgets/issues"
+
+[tool.hatch.version]
+path = "src/pulsewidgets/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pulsewidgets"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/examples",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/README.md",
+    "/README.zh-CN.md",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+markers = ["slow: performance smoke tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pulsewidgets", "tests"]

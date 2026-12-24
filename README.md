@@ -1,0 +1,222 @@
+# Pulse-Widgets
+
+**Real-time dashboard widgets for PySide6 — streaming charts, gauges, KPI cards and status lights, drawn entirely with QPainter.**
+
+English | [简体中文](README.zh-CN.md)
+
+[![PyPI](https://img.shields.io/pypi/v/pulse-widgets)](https://pypi.org/project/pulse-widgets/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/pulse-widgets/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/eric-PHH/pulse-widgets/actions/workflows/ci.yml/badge.svg)](https://github.com/eric-PHH/pulse-widgets/actions/workflows/ci.yml)
+
+![Gallery, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gallery-light.png)
+
+```bash
+pip install pulse-widgets
+pulse-widgets        # or: python -m pulsewidgets.gallery
+```
+
+---
+
+## Why another widget library?
+
+Most Qt dashboard code ends up as a pile of QSS files, pixmap icons and per-widget theme
+hacks that break at 150 % DPI, or when someone asks for a different brand colour. This
+library takes the opposite route:
+
+- **Pure QPainter.** Every widget is drawn from primitives. No QSS theme files, no images,
+  no icon fonts, no asset folders. One dependency: `PySide6-Essentials`.
+- **Built for streaming data.** A lock-protected ring buffer takes samples from worker
+  threads, a dirty-flag scheduler coalesces repaints at 30 fps, and idle widgets repaint
+  **zero** times (a test asserts it).
+- **Dense data stays fast.** Above two samples per pixel a series collapses into a min/max
+  envelope, so 5 000 points per series still render in about 10 ms per frame.
+- **One theme object rules them all.** `ThemeManager` publishes semantic tokens (palette,
+  typography, motion, shape). Switch light/dark or change the accent colour and every
+  widget re-renders immediately, including its cached card background.
+- **Export without screenshots.** `render_to_image(w, h, dpr=2)` returns a clean PNG for
+  reports, PDFs and test baselines at any pixel density.
+- **HMI vocabulary.** Threshold bands, zoned gauges, target markers, alarm badges and
+  status lamps — the vocabulary of production-line dashboards, not of chart demos.
+
+## Installation
+
+```bash
+pip install pulse-widgets
+```
+
+- Python 3.10+
+- `PySide6-Essentials >= 6.8` (installed automatically). The full `PySide6` distribution
+  works too — only `QtCore`, `QtGui` and `QtWidgets` are imported.
+
+## Quick start
+
+```python
+from PySide6.QtWidgets import QApplication
+from pulsewidgets import LiveLineChart, ThemeManager, Threshold
+
+app = QApplication([])
+ThemeManager.instance().set_theme("dark")
+
+chart = LiveLineChart()
+chart.add_series("cpu", color="#5B8DEF")
+chart.set_window(60)                                # seconds of history on screen
+chart.set_thresholds([Threshold(200, 400, "warning")])
+chart.resize(720, 360)
+chart.show()
+
+for i in range(50):                                 # later: call this from a QTimer
+    chart.append("cpu", i * 0.1, 30 + (i * 7) % 25)
+
+app.exec()
+```
+
+Samples are appended as `(timestamp_seconds, value)`. `NaN` and `±Inf` are dropped,
+timestamps may arrive slightly out of order, and `append` is safe to call from a worker
+thread — only property changes and painting must stay on the GUI thread.
+
+## Widgets
+
+| Widget | What it does | Highlights |
+|---|---|---|
+| `LiveLineChart` | Multi-series streaming line chart | time window, auto/fixed Y range, threshold bands, hover crosshair, envelope downsampling, pause/freeze |
+| `RadialGauge` | Arc or needle gauge | coloured zones, target marker, tweened value, alarm blink, custom formatter |
+| `StatCard` | KPI card | animated value, delta pill with better/worse colouring, sparkline, status dot, clickable |
+| `LiveBarChart` | Vertical / horizontal bars | tweened heights, max highlight, value labels, hover tooltip |
+| `StatusLamp` | Semantic indicator | ok / info / warning / error / offline, optional pulse |
+| `AlarmBadge` | Unacknowledged-alarm pill | blinking, levels, click-to-acknowledge signal |
+| `ChartWidget` | Base class for your own widgets | theme tokens, cached card background, `render_to_image`, scheduler hook-up |
+| `FramelessWindow` | Window shell | self-drawn title bar, DWM shadow, 8-way resize, Win11 Mica / Acrylic backdrop, snap layouts, theme-synced dark title bar |
+| `TitleBar` / `TitleBarButton` | Title bar parts | icon + title + subtitle, caption buttons with hover / press states, works standalone |
+| `Button` / `IconButton` / `Tag` | Form controls | four button kinds, icon buttons, coloured pills — hover, press, focus drawn by hand |
+| `Switch` / `CheckBox` / `RadioButton` | Toggles | animated knobs and ticks, `RadioGroup` keeps a set exclusive |
+| `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
+
+## Window shell
+
+`FramelessWindow` keeps the native `WS_THICKFRAME` (so DWM still draws the shadow and
+handles resizing), answers `WM_NCCALCSIZE` / `WM_NCHITTEST` itself, and paints a title bar
+with the same tokens as the widgets. On Windows 11 it can ask the system for Mica, Mica
+Alt or Acrylic; everywhere else it falls back to the solid theme colour.
+
+```python
+from pulsewidgets import FramelessWindow
+
+window = FramelessWindow(backdrop="mica", title="My app", subtitle="v1.0")
+window.set_content(my_page)
+window.resize(1200, 780)
+window.show()
+```
+
+![Window shell, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/window-light.png)
+
+Details: [`docs/window.md`](docs/window.md).
+
+## Gallery
+
+The gallery ships inside the wheel: `pulse-widgets` (or `python -m pulsewidgets.gallery`)
+opens every widget with live data, a control row and a copy-pasteable snippet.
+
+![Gallery, dark theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gallery-dark.png)
+
+| | |
+|---|---|
+| ![Line chart](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/line-light.png) | ![Gauge](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gauge-light.png) |
+| ![Stat card](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/card-light.png) | ![Bar chart](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/bars-light.png) |
+
+![Form controls](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/controls-light.png)
+
+## Theming
+
+```python
+from pulsewidgets import ThemeManager
+
+theme = ThemeManager.instance()
+theme.set_theme("dark")        # "light" | "dark"
+theme.toggle()
+theme.set_accent("#FF6A00")    # any accent colour
+theme.follow_system()          # follow the OS light/dark setting
+```
+
+Widgets subscribe to `themeChanged`, so custom widgets built on `ChartWidget` inherit the
+same behaviour:
+
+```python
+from pulsewidgets import ChartWidget
+
+class MyTile(ChartWidget):
+    def paint_content(self, painter, rect):
+        painter.fillRect(rect, self.tokens.palette.accent)   # tokens are always current
+```
+
+Tokens cover `palette` (bg / surface / card / text / semantic colours / grid / axis),
+`typography` (display / title / body / caption / value), `motion` (durations) and `shape`
+(radii, spacing, border width). More in [docs/theming.md](docs/theming.md).
+
+## Offscreen export
+
+```python
+image = chart.render_to_image(1200, 480, dpr=2.0)   # 2400 × 960 physical pixels
+image.save("report.png")
+```
+
+Works for every widget, needs no visible window, and is what the test suite uses to verify
+that something was actually painted.
+
+## Performance
+
+Measured with `pytest -m slow` (offscreen raster, 900 × 420, four series × 5 000 points,
+CPython 3.14 / PySide6 6.12 on a laptop):
+
+| Case | Cost |
+|---|---|
+| 4 × 5 000 points, envelope path | ~10 ms per frame |
+| Idle widget, nothing changed | 0 repaints |
+
+The scheduler ticks at 30 fps and only repaints widgets that were marked dirty, so a
+dashboard full of charts costs nothing until data actually arrives.
+
+## Architecture
+
+```
+data    → stdlib only        ring buffer, series, running stats
+core    → QtCore/QtGui only  scales, geometry, tweening, scheduler, paint helpers
+theme   → QtGui + stdlib     semantic tokens, light/dark palettes, ThemeManager
+widgets → QtWidgets          six widgets, all QPainter
+gallery → widgets            demo window shipped in the wheel
+```
+
+Layer boundaries are enforced by a test, so `data` never imports Qt and `core` never
+imports `QtWidgets`.
+
+## Compatibility
+
+Qt 6 only — Qt 5 / PyQt5 are intentionally out of scope. The suite runs on CPython
+3.10–3.13 in CI (offscreen) and is developed on Windows 11 with PySide6 6.12.
+
+## Roadmap
+
+- [ ] Zoom & pan on `LiveLineChart` (wheel + drag)
+- [ ] `Heatmap` and `Histogram` widgets
+- [ ] Windows 11 accent-colour extraction
+- [ ] Qt Designer plugin wrapper (promote-to custom widget)
+
+Ideas and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Development
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"          # Windows
+# source .venv/bin/activate && pip install -e ".[dev]"   # macOS / Linux
+
+python -m pytest -q            # unit + offscreen widget tests
+python -m pytest -q -m slow    # performance smoke tests
+python -m ruff check src tests
+python tools/render_screenshots.py   # regenerate docs/images
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE). The code was written from scratch against the public Fluent
+Design language; it contains no GPL community code and no copied QSS, icons or fonts.

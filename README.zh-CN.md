@@ -1,0 +1,197 @@
+# Pulse-Widgets
+
+**面向 PySide6 的实时看板控件库 —— 流式折线、仪表盘、KPI 卡片、状态灯，全部纯 QPainter 手绘。**
+
+[English](README.md) | 简体中文
+
+[![PyPI](https://img.shields.io/pypi/v/pulse-widgets)](https://pypi.org/project/pulse-widgets/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/pulse-widgets/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+![画廊 · 亮色主题](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gallery-light.png)
+
+```bash
+pip install pulse-widgets
+pulse-widgets        # 或者：python -m pulsewidgets.gallery
+```
+
+---
+
+## 为什么再造一套控件
+
+做监控看板，最后往往是几十个 QSS 文件、一堆位图图标，加上每个控件各写一套换肤逻辑；一到 150% 缩放就错位，客户一说要换品牌色就全盘重来。这套控件反过来做：
+
+- **纯 QPainter 绘制。** 没有一个 QSS 皮肤、没有图片、没有图标字体、没有资源目录。唯一依赖是 `PySide6-Essentials`。
+- **为流式数据而生。** 线程安全的环形缓冲区接收工作线程送来的采样，脏标记调度器把重绘合并到 30 fps；空闲控件重绘次数为 **0**（有测试断言守着）。
+- **密集数据不卡。** 每像素超过两个采样点时，序列自动收敛成 min/max 包络；4 条 5000 点的曲线单帧约 10 ms。
+- **一个主题对象管全局。** `ThemeManager` 发布语义令牌（配色、字号、动效、圆角）。切换明暗或更换强调色，所有控件（包括缓存的卡片背景）立即重绘。
+- **出图不用截图。** `render_to_image(w, h, dpr=2)` 直接给出任意像素密度的干净 PNG，报告、PDF、测试基线都能用。
+- **工业 HMI 语义。** 阈值区间带、分区仪表、目标刻度、告警角标、状态灯 —— 这是产线看板的词汇，不是图表演示的词汇。
+
+## 安装
+
+```bash
+pip install pulse-widgets
+```
+
+- Python 3.10+
+- `PySide6-Essentials >= 6.8`（自动安装）。装完整的 `PySide6` 也可以，代码只用到 `QtCore`、`QtGui`、`QtWidgets`。
+
+## 快速上手
+
+```python
+from PySide6.QtWidgets import QApplication
+from pulsewidgets import LiveLineChart, ThemeManager, Threshold
+
+app = QApplication([])
+ThemeManager.instance().set_theme("dark")
+
+chart = LiveLineChart()
+chart.add_series("cpu", color="#5B8DEF")
+chart.set_window(60)                                # 屏幕上保留多少秒历史
+chart.set_thresholds([Threshold(200, 400, "warning")])
+chart.resize(720, 360)
+chart.show()
+
+for i in range(50):                                 # 实际使用放在 QTimer 里
+    chart.append("cpu", i * 0.1, 30 + (i * 7) % 25)
+
+app.exec()
+```
+
+数据以 `(时间戳秒, 数值)` 追加；`NaN`、`±Inf` 会被丢弃，时间戳轻微乱序也能处理，`append` 可以在工作线程调用 —— 只有属性修改和绘制必须留在 GUI 线程。
+
+## 控件一览
+
+| 控件 | 用途 | 要点 |
+|---|---|---|
+| `LiveLineChart` | 多序列实时折线 | 时间窗口、自动/固定 Y 轴、阈值带、悬停十字线、包络降采样、暂停冻结 |
+| `RadialGauge` | 弧形 / 指针仪表 | 分区配色、目标标记、数值缓动、告警呼吸、自定义格式化 |
+| `StatCard` | KPI 卡片 | 数值缓动、环比胶囊（上升/下降语义配色）、迷你趋势、状态圆点、可点击 |
+| `LiveBarChart` | 竖向 / 横向条形 | 高度缓动、最大值高亮、数值标签、悬停提示 |
+| `StatusLamp` | 状态指示灯 | ok / info / warning / error / offline，可呼吸 |
+| `AlarmBadge` | 未确认告警角标 | 闪烁、等级、点击确认信号 |
+| `ChartWidget` | 自绘控件基类 | 主题令牌、卡片背景缓存、`render_to_image`、自动接入重绘调度 |
+| `FramelessWindow` | 窗口外壳 | 自绘标题栏、DWM 阴影、8 向缩放、Win11 Mica / 亚克力背景、贴靠布局、深色标题栏同步 |
+| `TitleBar` / `TitleBarButton` | 标题栏与三键 | 图标 + 标题 + 副标题，悬停/按下态自绘，可单独使用 |
+| `Button` / `IconButton` / `Tag` | 表单控件 | 四种按钮形态、图标按钮、彩色标签，悬停/按下/焦点全部自绘 |
+| `Switch` / `CheckBox` / `RadioButton` | 开关类 | 拨动与勾选带缓动，`RadioGroup` 负责互斥 |
+| `ProgressBar` / `ProgressRing` | 进度 | 确定进度与不确定动画，环形进度带居中百分比 |
+
+## 窗口外壳
+
+`FramelessWindow` 保留原生 `WS_THICKFRAME`（这样 DWM 才会画阴影、系统才会处理缩放），
+自己在 `WM_NCCALCSIZE` / `WM_NCHITTEST` 里去掉可视边框并接管命中测试，标题栏和控件共用一套
+主题令牌。Windows 11 上可以向系统申请 Mica / Mica Alt / 亚克力材质，其它平台退回纯色背景。
+
+```python
+from pulsewidgets import FramelessWindow
+
+window = FramelessWindow(backdrop="mica", title="我的应用", subtitle="v1.0")
+window.set_content(my_page)
+window.resize(1200, 780)
+window.show()
+```
+
+![窗口外壳 · 亮色](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/window-light.png)
+
+细节见 [`docs/window.md`](docs/window.md)。
+
+## 控件画廊
+
+画廊随 wheel 一起发布：装完直接 `pulse-widgets`（或 `python -m pulsewidgets.gallery`），每个控件都有实时数据、控制条和可直接复制的示例代码。
+
+![画廊 · 暗色主题](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gallery-dark.png)
+
+| | |
+|---|---|
+| ![折线图](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/line-light.png) | ![仪表盘](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/gauge-light.png) |
+| ![统计卡片](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/card-light.png) | ![条形图](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/bars-light.png) |
+
+![表单控件](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/controls-light.png)
+
+## 主题
+
+```python
+from pulsewidgets import ThemeManager
+
+theme = ThemeManager.instance()
+theme.set_theme("dark")        # "light" | "dark"
+theme.toggle()
+theme.set_accent("#FF6A00")    # 任意强调色
+theme.follow_system()          # 跟随系统深浅色
+```
+
+所有控件订阅 `themeChanged`，基于 `ChartWidget` 扩展自己的控件也自动获得同样的能力：
+
+```python
+from pulsewidgets import ChartWidget
+
+class MyTile(ChartWidget):
+    def paint_content(self, painter, rect):
+        painter.fillRect(rect, self.tokens.palette.accent)   # 取到的永远是最新令牌
+```
+
+令牌覆盖 `palette`（背景/表面/卡片/文字/语义色/网格/坐标轴）、`typography`（display/title/body/caption/value）、`motion`（动效时长）与 `shape`（圆角、间距、线宽）。详见 [docs/theming.md](docs/theming.md)。
+
+## 离屏出图
+
+```python
+image = chart.render_to_image(1200, 480, dpr=2.0)   # 物理像素 2400 × 960
+image.save("report.png")
+```
+
+所有控件都支持，不需要窗口可见；测试套件也用它来断言"确实画出了东西"。
+
+## 性能
+
+`pytest -m slow` 的实测（离屏光栅、900 × 420、4 序列 × 5000 点、CPython 3.14 / PySide6 6.12、笔记本）：
+
+| 场景 | 开销 |
+|---|---|
+| 4 × 5000 点，走包络路径 | 约 10 ms/帧 |
+| 控件空闲、数据无变化 | 0 次重绘 |
+
+调度器以 30 fps 心跳，只重绘被标记为脏的控件，所以一屏图表在没数据时几乎不耗 CPU。
+
+## 分层结构
+
+```
+data    → 仅标准库        环形缓冲、序列、滑动统计
+core    → 仅 QtCore/QtGui 刻度、几何、缓动、调度器、绘制辅助
+theme   → QtGui + 标准库  语义令牌、明暗配色、ThemeManager
+widgets → QtWidgets       六个控件，全部 QPainter
+gallery → widgets         随包发布的演示窗口
+```
+
+层间依赖由测试守住：`data` 不导入 Qt，`core` 不导入 `QtWidgets`。
+
+## 兼容性
+
+只支持 Qt 6，Qt 5 / PyQt5 不在范围内。CI 在 CPython 3.10–3.13 上离屏跑全部测试，开发环境为 Windows 11 + PySide6 6.12。
+
+## 路线图
+
+- [ ] `LiveLineChart` 滚轮缩放与拖拽平移
+- [ ] `Heatmap` 与 `Histogram` 控件
+- [ ] 提取 Windows 11 系统强调色
+- [ ] Qt Designer 插件（promote-to 自定义控件）
+
+欢迎提 issue 和 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 开发
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"          # Windows
+# source .venv/bin/activate && pip install -e ".[dev]"   # macOS / Linux
+
+python -m pytest -q            # 单元 + 离屏控件测试
+python -m pytest -q -m slow    # 性能冒烟测试
+python -m ruff check src tests
+python tools/render_screenshots.py   # 重新生成 docs/images
+```
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。代码按公开的 Fluent Design 语言从零实现，不含 GPL 社区代码，也没有拷贝任何 QSS、图标或字体。
