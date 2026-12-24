@@ -170,6 +170,8 @@ gallery → widgets         随包发布的演示窗口
 
 只支持 Qt 6，Qt 5 / PyQt5 不在范围内。CI 在 CPython 3.10–3.13 上离屏跑全部测试，开发环境为 Windows 11 + PySide6 6.12。
 
+主要目标是 Windows：DWM 材质、贴靠布局、缩放循环都是原生实现。macOS 用 `NSVisualEffectView` 做同等材质，需要可选依赖 `pip install "pulse-widgets[mac]"`（即 `pyobjc-framework-Cocoa`）；没装时以及 Linux 上，窗口回退为纯色背景。
+
 ## 路线图
 
 - [ ] `LiveLineChart` 滚轮缩放与拖拽平移

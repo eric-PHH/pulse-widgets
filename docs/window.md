@@ -34,6 +34,30 @@ window.show()
 非 Windows 平台或 `offscreen` 平台上，所有原生调用自动变成 no-op，`backdrop` 退回 `solid`，
 标题栏、缩放逻辑仍然可用（由 `Qt` 侧处理），因此可以在 Linux CI 里跑单元测试。
 
+## macOS
+
+macOS 上没有 DWM，等价的材质是 AppKit 的 `NSVisualEffectView`：一个插在 Qt 内容视图
+**下方**的模糊层，桌面从它下面透出来。这个库在 macOS 上就是这么做的，Qt 侧不需要额外代码。
+
+| Pulse 的 `backdrop` | `NSVisualEffectMaterial` |
+|---|---|
+| `mica` | `UnderWindowBackground`（21） |
+| `mica_alt` | `Sidebar`（7） |
+| `acrylic` | `Popover`（6） |
+| `solid` | 移除视图，回到纯色背景 |
+
+```bash
+pip install "pulse-widgets[mac]"      # 需要 pyobjc-framework-Cocoa
+```
+
+`pyobjc` 是可选依赖：没装的时候 `available()` 为 `False`、`backdrop` 退回 `solid`，
+其余功能不受影响。深浅色会同步到原生窗口外观（`NSAppearanceNameDarkAqua` /
+`NSAppearanceNameAqua`），所以标题栏按钮和系统控件都跟着主题走。
+
+实现在 `pulsewidgets.window.macos`，`available()` / `set_backdrop()` / `set_appearance()` /
+`clear()` 四个函数，全部失败即返回 `False`，不抛异常。Linux 下没有对应的合成器通用接口，
+继续走纯色回退。
+
 ## 主要 API
 
 | 成员 | 说明 |

@@ -194,6 +194,11 @@ imports `QtWidgets`.
 Qt 6 only — Qt 5 / PyQt5 are intentionally out of scope. The suite runs on CPython
 3.10–3.13 in CI (offscreen) and is developed on Windows 11 with PySide6 6.12.
 
+Windows is the primary target: DWM backdrops, snap layouts and the resize loop are all
+native there. macOS gets its own backdrop through `NSVisualEffectView`, installed with
+the optional extra `pip install "pulse-widgets[mac]"` (needs `pyobjc-framework-Cocoa`);
+without it — and on Linux — the window falls back to a painted solid background.
+
 ## Roadmap
 
 - [ ] Zoom & pan on `LiveLineChart` (wheel + drag)

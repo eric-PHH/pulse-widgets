@@ -2,8 +2,11 @@
 
 The window keeps a real ``WS_THICKFRAME`` on Windows so the compositor still
 draws a drop shadow and performs the resize loop, then removes the visible
-frame in ``WM_NCCALCSIZE`` and answers ``WM_NCHITTEST`` itself. On other
-platforms it degrades to a plain frameless window with a painted background.
+frame in ``WM_NCCALCSIZE`` and answers ``WM_NCHITTEST`` itself.
+
+On macOS a translucent window is backed by an ``NSVisualEffectView`` placed
+below the Qt content view, which is the platform's own Mica equivalent. Every
+other platform degrades to a plain frameless window with a painted background.
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
 
 from ..core.paint import qpalette_for
 from ..theme.manager import ThemeManager
-from . import effects
+from . import effects, macos
 from .titlebar import TitleBar
 
 # --- WM_NCHITTEST results ----------------------------------------------------
@@ -217,10 +220,14 @@ class FramelessWindow(QMainWindow):
     def _sync_native_theme(self) -> None:
         if not self._native_applied:
             return
+        dark = self._manager.tokens.name == "dark"
+        if not effects.IS_WINDOWS:
+            if macos.available():
+                macos.set_appearance(self, dark)
+            return
         hwnd = effects.hwnd_of(self)
         if not hwnd:
             return
-        dark = self._manager.tokens.name == "dark"
         effects.set_dark_mode(hwnd, dark)
         palette = self._manager.tokens.palette
         effects.set_caption_colors(hwnd, QColor(palette.bg), QColor(palette.text))
@@ -251,6 +258,9 @@ class FramelessWindow(QMainWindow):
 
     # -- native integration ---------------------------------------------
     def _apply_native(self) -> None:
+        if not effects.IS_WINDOWS:
+            self._apply_mac_backdrop()
+            return
         if not effects.available():
             self._backdrop = "solid"
             self._update_title_bar()
@@ -267,6 +277,23 @@ class FramelessWindow(QMainWindow):
         applied = effects.set_backdrop(hwnd, kind, QColor(palette.bg))
         self._backdrop = kind if applied else "solid"
         self._sync_native_theme()
+        self._update_title_bar()
+
+    def _apply_mac_backdrop(self) -> None:
+        """macOS: ``NSVisualEffectView`` below the Qt content view."""
+        if not macos.available():
+            self._backdrop = "solid"
+            self._update_title_bar()
+            return
+        kind = "mica" if self._backdrop_request == "auto" else self._backdrop_request
+        if kind == "solid":
+            macos.clear(self)
+            self._backdrop = "solid"
+            self._update_title_bar()
+            return
+        dark = self._manager.tokens.name == "dark"
+        applied = macos.set_backdrop(self, kind, dark)
+        self._backdrop = kind if applied else "solid"
         self._update_title_bar()
 
     # -- message handling -----------------------------------------------

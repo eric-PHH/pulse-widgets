@@ -45,6 +45,7 @@ classifiers = [
 dependencies = ["PySide6-Essentials>=6.8"]
 
 [project.optional-dependencies]
+mac = ["pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'"]
 dev = [
     "pytest>=8",
     "pytest-qt>=4.4",
