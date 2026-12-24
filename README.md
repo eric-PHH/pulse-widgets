@@ -83,7 +83,10 @@ thread — only property changes and painting must stay on the GUI thread.
 | `RadialGauge` | Arc or needle gauge | coloured zones, target marker, tweened value, alarm blink, custom formatter |
 | `StatCard` | KPI card | animated value, delta pill with better/worse colouring, sparkline, status dot, clickable |
 | `LiveBarChart` | Vertical / horizontal bars | tweened heights, max highlight, value labels, hover tooltip |
-| `StatusLamp` | Semantic indicator | ok / info / warning / error / offline, optional pulse |
+| `LampChip` | Semantic indicator | ok / info / warning / error / offline, optional pulse |
+| `StatusLamp` / `SignalTower` | Industrial lamps | glow + breathing, `LampState` enum, red/amber/green tower with buzzer |
+| `BarMeter` / `TankGauge` / `DialGauge` | Industrial readouts | threshold ticks, peak hold, limit lines, zone-coloured pointer dial with animated travel |
+| `TrendChart` | Industrial scrolling trend | multiple channels, thresholds, grid, legend |
 | `AlarmBadge` | Unacknowledged-alarm pill | blinking, levels, click-to-acknowledge signal |
 | `ChartWidget` | Base class for your own widgets | theme tokens, cached card background, `render_to_image`, scheduler hook-up |
 | `FramelessWindow` | Window shell | self-drawn title bar, DWM shadow, 8-way resize, Win11 Mica / Acrylic backdrop, snap layouts, theme-synced dark title bar |
@@ -94,8 +97,8 @@ thread — only property changes and painting must stay on the GUI thread.
 | `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` | Text input | native editing (caret, undo, CJK IME), painted frame with focus ring and error state, clear / hold-to-reveal / search buttons hit-tested in-line |
 | `Menu` / `MenuItem` | Popup menu | self-drawn card and rows, submenus, checkable rows, shortcut column, arrow-key nav, screen-edge flip, scroll thumb |
 | `InfoBar` | Message banner | four semantic kinds, hand-drawn glyph disc, optional action and close, slide-in / fade-out, auto-close that pauses on hover, `show_in()` for a stacking toast overlay |
-| `TabView` / `TabItem` | Tabs | self-drawn strip with a sliding accent underline, per-tab close buttons, pinned tabs, keyboard nav, sideways scroll when the tabs overflow, any widget as a page |
-| `NavigationPanel` / `NavItem` | Side navigation | sections that fold, icon and badge per row, accent pill plus a left bar that slides between rows, keyboard nav |
+| `TabView` / `TabEntry` | Tabs | self-drawn strip with a sliding accent underline, per-tab close buttons, pinned tabs, keyboard nav, sideways scroll when the tabs overflow, any widget as a page |
+| `NavigationSidebar` / `NavItem` | Side navigation | sections that fold, icon and badge per row, accent pill plus a left bar that slides between rows, keyboard nav |
 | `Breadcrumb` / `Crumb` | Breadcrumb trail | clickable ancestors, bold current step, `truncate_to()` to go back, middle folds into `…` when narrow |
 | `Pagination` | Pager | 1-based, `‹ ›` arrows, `…` ranges that walk the window, accent pill on the current page, `max_buttons` slots |
 | `ProgressBar` / `ProgressRing` | Progress | determinate and indeterminate, tweened ring with a centred percentage |
@@ -206,6 +209,15 @@ Windows is the primary target: DWM backdrops, snap layouts and the resize loop a
 native there. macOS gets its own backdrop through `NSVisualEffectView`, installed with
 the optional extra `pip install "pulse-widgets[mac]"` (needs `pyobjc-framework-Cocoa`);
 without it — and on Linux — the window falls back to a painted solid background.
+
+### Drop-in names for `pulseui`
+
+`pulseui` is the same author's PyQt5 library (GPL-3.0-or-later). `pulsewidgets.compat`
+exposes the same class, method and signal names — `PushButton`, `PrimaryPushButton`,
+`SwitchButton`, `RoundMenu`, `TabWidget`, `BreadcrumbBar`, `FramelessMainWindow`, `Theme`,
+`setTheme` and friends — so porting is one import line per module. The implementations stay
+independent, and the promise is enforced by `compat/target_api.json` plus
+`tests/test_api_parity.py`. Details and the intentional gaps: [docs/compat.md](docs/compat.md).
 
 ## Roadmap
 

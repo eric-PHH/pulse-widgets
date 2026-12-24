@@ -67,6 +67,12 @@ class Button(ControlWidget):
         self._icon = icon
         self.update()
 
+    def setIcon(self, icon: QIcon | None) -> None:  # noqa: N802 - pulseui naming
+        self.set_icon(icon)
+
+    def icon(self) -> QIcon | None:
+        return self._icon
+
     def set_minimum_width(self, width: int) -> None:
         self._minimum_width = width
         self.updateGeometry()

@@ -7,7 +7,7 @@
 │ gallery   demo window, one page per widget (ships in wheel)   │
 ├──────────────────────────────────────────────────────────────┤
 │ widgets   LiveLineChart · RadialGauge · StatCard ·            │
-│           LiveBarChart · StatusLamp · AlarmBadge              │
+│           LiveBarChart · LampChip · AlarmBadge              │
 │           all QtWidgets + QPainter                            │
 ├──────────────────────────────────────────────────────────────┤
 │ theme     ThemeTokens, palettes, ThemeManager (QtGui + stdlib)│

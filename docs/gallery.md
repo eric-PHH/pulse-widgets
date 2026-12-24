@@ -18,7 +18,7 @@ python -m pulsewidgets.gallery     # module entry point
 | 仪表盘 / RadialGauge | Arc and needle gauges, zone colouring, target marker, two sliders |
 | 统计卡片 / StatCard | Four KPI cards, delta pills, sparklines, status dot switch, click feedback |
 | 条形图 / LiveBarChart | Vertical/horizontal, max highlight, value labels, hover tooltip |
-| 状态与告警 / StatusLamp + AlarmBadge | Five lamps with per-lamp state pickers, alarm badge with count slider and acknowledge |
+| 状态与告警 / LampChip + AlarmBadge | Five lamps with per-lamp state pickers, alarm badge with count slider and acknowledge |
 | 主题令牌 / Theme tokens | Palette chips, typography ladder, accent swatches in the header |
 
 The header holds the light/dark switch and six accent colours; the sidebar switches pages.

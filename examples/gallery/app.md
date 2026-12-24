@@ -6,7 +6,7 @@
 ## 作用
 
 - 演示全部六个控件：`LiveLineChart`、`RadialGauge`、`StatCard`、`LiveBarChart`、
-  `StatusLamp`、`AlarmBadge`，外加一块由它们组成的监控看板
+  `LampChip`、`AlarmBadge`，外加一块由它们组成的监控看板
 - 每个页面都带实时模拟数据、控制条和可直接复制的示例代码
 - 页面隐藏时自动停止数据源，所以切到别的页面不占 CPU
 

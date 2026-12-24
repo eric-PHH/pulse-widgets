@@ -33,11 +33,12 @@ from .. import (
     ComboBox,
     FramelessWindow,
     InfoBar,
+    LampChip,
     LineEdit,
     LiveBarChart,
     LiveLineChart,
     Menu,
-    NavigationPanel,
+    NavigationSidebar,
     Pagination,
     PasswordLineEdit,
     ProgressBar,
@@ -47,7 +48,6 @@ from .. import (
     RadioGroup,
     SearchLineEdit,
     StatCard,
-    StatusLamp,
     Switch,
     TabView,
     Tag,
@@ -434,9 +434,9 @@ bars.set_highlight_max(True)"""
 
 
 class StatusPage(DemoPage):
-    title = "状态灯与告警 StatusLamp / AlarmBadge"
+    title = "状态灯与告警 LampChip / AlarmBadge"
     subtitle = "语义状态色 · 告警呼吸 · 角标闪烁 · 点击确认"
-    snippet = """lamp = StatusLamp()
+    snippet = """lamp = LampChip()
 lamp.set_text("API 网关")
 lamp.set_state("warning")        # ok / info / warning / error / offline
 
@@ -453,12 +453,12 @@ badge.acknowledged.connect(on_ack)"""
         lamps_layout.setSpacing(10)
         labels = ("API 网关", "主数据库", "缓存集群", "消息队列", "边缘节点")
         default_states = ("ok", "warning", "error", "info", "offline")
-        self.lamps: list[StatusLamp] = []
+        self.lamps: list[LampChip] = []
         self.state_combos: list[QComboBox] = []
         for text, state in zip(labels, default_states, strict=True):
             row = QHBoxLayout()
             row.setSpacing(12)
-            lamp = StatusLamp()
+            lamp = LampChip()
             lamp.set_text(text)
             lamp.set_state(state)
             combo = QComboBox()
@@ -706,7 +706,7 @@ class ControlsPage(DemoPage):
     )
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
 from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar, TabView
-from pulsewidgets import NavigationPanel, Breadcrumb, Pagination
+from pulsewidgets import NavigationSidebar, Breadcrumb, Pagination
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -742,7 +742,7 @@ tabs.set_tab_closable(1, False)                  # 单页固定，不给关闭�
 tabs.tabCloseRequested.connect(tabs.remove_tab)  # 关不关由你决定
 tabs.set_current_index(1)                        # 下划线滑动过去
 
-nav = NavigationPanel(surface="card")
+nav = NavigationSidebar(surface="card")
 nav.add_section("采集")
 nav.add_item("监控看板", icon=icon_board)        # QIcon 可选
 nav.add_item("告警记录", badge="3")              # 右侧计数胶囊
@@ -1007,7 +1007,7 @@ bar.set_indeterminate(True)          # 未知进度"""
         left = QVBoxLayout()
         left.setSpacing(10)
         left.addWidget(_label("导航", "sectionTitle"))
-        self.nav_panel = NavigationPanel(surface="card", width=196)
+        self.nav_panel = NavigationSidebar(surface="card", width=196)
         self.nav_panel.add_section("采集")
         self.nav_panel.add_item("监控看板")
         self.nav_panel.add_item("实时折线图", badge="2")

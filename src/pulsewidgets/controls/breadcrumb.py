@@ -81,8 +81,18 @@ class Breadcrumb(ControlWidget):
     def count(self) -> int:
         return len(self._items)
 
-    def item(self, index: int) -> Crumb | None:
-        return self._items[index] if 0 <= index < len(self._items) else None
+    def item(self, index) -> Crumb | None:
+        """Crumb by position, or by route key when handed a non-integer."""
+        if isinstance(index, int):
+            return self._items[index] if 0 <= index < len(self._items) else None
+        return self.item(self.key_index(index))
+
+    def key_index(self, key) -> int:
+        """Position of the crumb whose ``data`` equals ``key`` (-1 when absent)."""
+        for index, crumb in enumerate(self._items):
+            if crumb.data == key:
+                return index
+        return -1
 
     def path(self) -> list[str]:
         return [crumb.text for crumb in self._items]
@@ -92,6 +102,40 @@ class Breadcrumb(ControlWidget):
         if crumb is not None:
             crumb.text = text or ""
             self._refresh()
+
+    # -- pulseui-compatible route-key API -------------------------------
+    # pulseui: ``addItem(routeKey, text)`` / ``setCurrentItem(routeKey)``.
+    def addItem(self, routeKey, text=None) -> int:  # noqa: N802, N803
+        """Append a step. ``(routeKey, text)``; a lone argument is the text."""
+        if text is None:
+            text, key = str(routeKey), routeKey
+        else:
+            key = routeKey
+        return self.add_item(str(text), data=key)
+
+    def itemAt(self, index: int) -> Crumb | None:  # noqa: N802
+        return self.item(index)
+
+    def setItemText(self, routeKey, text: str) -> None:  # noqa: N802, N803
+        self.set_item_text(self.key_index(routeKey), text)
+
+    def currentItem(self) -> Crumb | None:  # noqa: N802
+        return self.item(self._current)
+
+    def setCurrentItem(self, routeKey) -> None:  # noqa: N802, N803
+        if isinstance(routeKey, int):
+            self.set_current_index(routeKey)
+            return
+        self.set_current_index(self.key_index(routeKey))
+
+    def popItem(self) -> None:  # noqa: N802
+        """Drop the last step (pulseui's ``popItem``)."""
+        if not self._items:
+            return
+        self._items.pop()
+        self._current = min(self._current, len(self._items) - 1)
+        self._hover = -1
+        self._refresh()
 
     # -- current --------------------------------------------------------
     def current_index(self) -> int:

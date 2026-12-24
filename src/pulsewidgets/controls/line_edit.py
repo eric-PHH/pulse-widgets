@@ -118,6 +118,13 @@ class LineEdit(QLineEdit):
     def is_error(self) -> bool:
         return self._error
 
+    # -- pulseui-compatible names ---------------------------------------
+    def setError(self, error: bool) -> None:  # noqa: N802
+        self.set_error(error)
+
+    def isError(self) -> bool:  # noqa: N802
+        return self._error
+
     def set_error(self, error: bool) -> None:
         error = bool(error)
         if error == self._error:

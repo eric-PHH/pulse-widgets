@@ -6,11 +6,11 @@ from PySide6.QtGui import QPainter, QPixmap
 
 from pulsewidgets import (
     AlarmBadge,
+    LampChip,
     LiveBarChart,
     LiveLineChart,
     RadialGauge,
     StatCard,
-    StatusLamp,
     Threshold,
     Zone,
 )
@@ -47,7 +47,7 @@ def build_widgets(qtbot):
     bars.set_categories(["a", "b", "c", "d"])
     bars.set_values([120, 300, 180, 260], animate=False)
 
-    lamp = StatusLamp()
+    lamp = LampChip()
     qtbot.addWidget(lamp)
     lamp.set_text("API 网关")
     lamp.set_state("warning")

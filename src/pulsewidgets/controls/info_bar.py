@@ -228,6 +228,63 @@ class InfoBar(ControlWidget):
         bar.start(auto_close_ms)
         return bar
 
+    # -- pulseui-compatible entry points --------------------------------
+    # pulseui spells these ``InfoBar.info(title, content, ...)`` and friends,
+    # taking the parent last. Same behaviour, mapped onto ``show_in``.
+    @classmethod
+    def new(
+        cls,
+        title: str,
+        content: str = "",
+        orient=None,
+        isClosable: bool = True,  # noqa: N803 - pulseui naming
+        duration: int = 4000,
+        position=None,
+        parent: QWidget | None = None,
+    ) -> InfoBar | None:
+        if parent is None:
+            return None
+        auto_close = 0 if duration is None or duration < 0 else int(duration)
+        return cls.show_in(
+            parent,
+            title,
+            content,
+            kind="info",
+            auto_close_ms=auto_close,
+            closable=isClosable,
+        )
+
+    @classmethod
+    def _typed(
+        cls, kind: str, title: str, content: str, isClosable, duration, parent
+    ) -> InfoBar | None:
+        if parent is None:
+            return None
+        auto_close = 0 if duration is None or duration < 0 else int(duration)
+        return cls.show_in(
+            parent, title, content, kind=kind, auto_close_ms=auto_close, closable=isClosable
+        )
+
+    @classmethod
+    def info(cls, title, content="", orient=None, isClosable=True, duration=4000,
+             position=None, parent=None):  # noqa: N802,N803
+        return cls._typed("info", title, content, isClosable, duration, parent)
+
+    @classmethod
+    def success(cls, title, content="", orient=None, isClosable=True, duration=4000,
+                position=None, parent=None):  # noqa: N802,N803
+        return cls._typed("success", title, content, isClosable, duration, parent)
+
+    @classmethod
+    def warning(cls, title, content="", orient=None, isClosable=True, duration=4000,
+                position=None, parent=None):  # noqa: N802,N803
+        return cls._typed("warning", title, content, isClosable, duration, parent)
+
+    @classmethod
+    def error(cls, title, content="", orient=None, isClosable=True, duration=4000,
+              position=None, parent=None):  # noqa: N802,N803
+        return cls._typed("error", title, content, isClosable, duration, parent)
+
     @staticmethod
     def _overlay_bars(parent: QWidget) -> list[InfoBar]:
         bars = [

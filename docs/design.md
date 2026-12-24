@@ -70,7 +70,7 @@ Pulse-Widgets/
 │     ├─ gauge.py                 # RadialGauge
 │     ├─ stat_card.py             # StatCard + Sparkline
 │     ├─ bar_chart.py             # LiveBarChart
-│     └─ status.py                # StatusLamp / AlarmBadge
+│     └─ status.py                # LampChip / AlarmBadge
 │  └─ gallery/                   # 随包发布的画廊（python -m pulsewidgets.gallery）
 │     ├─ app.py                  # 入口
 │     ├─ window.py               # 侧边栏 + 页栈 + 主题/强调色控制
@@ -310,10 +310,10 @@ set_show_values(bool = True)
 - 最大值柱高亮（accent 亮阶）；数值标签显示在柱端
 - 空数据：空状态文案
 
-### 6.5 StatusLamp / AlarmBadge
+### 6.5 LampChip / AlarmBadge
 
 ```python
-StatusLamp: set_state("ok"|"info"|"warning"|"error"|"offline")
+LampChip: set_state("ok"|"info"|"warning"|"error"|"offline")
             set_text(str) / set_compact(bool) / set_pulse(bool)
 AlarmBadge: set_count(int) / set_level(...) / set_blink(bool)
             acknowledged = Signal()    # 点击发出
@@ -334,7 +334,7 @@ AlarmBadge: set_count(int) / set_level(...) / set_blink(bool)
 - 第二行左侧：`LiveLineChart` 三系列（P50/P95/P99 延迟，60s 窗口，阈值 200/400ms）
 - 第二行右侧：`RadialGauge`（CPU 负载，分区 0–60/60–85/85–100）
 - 第三行左侧：`LiveBarChart`（6 个节点 QPS）
-- 第三行右侧：状态区（4 个 `StatusLamp` + 1 个 `AlarmBadge`）
+- 第三行右侧：状态区（4 个 `LampChip` + 1 个 `AlarmBadge`）
 - `simulator.py`：10Hz `QTimer` 生成正弦 + 噪声 + 每 20s 一次突发；数据通过 `chart.append` 注入
 - 顶栏暂停会同时暂停调度器与模拟器，恢复后数据从暂停点继续（不补历史）
 
@@ -388,7 +388,7 @@ AlarmBadge: set_count(int) / set_level(...) / set_blink(bool)
 5. `widgets/base.py`：ChartWidget、静态层缓存、离屏导出、主题订阅
 6. `LiveLineChart` + 悬停/阈值/抽稀 + 离屏测试
 7. `RadialGauge` + `StatCard/Sparkline` + 动画测试
-8. `LiveBarChart` + `StatusLamp/AlarmBadge`
+8. `LiveBarChart` + `LampChip/AlarmBadge`
 9. Demo 看板 + 模拟器；视觉打磨
 10. 性能测试、README、PNG 回归、收尾
 

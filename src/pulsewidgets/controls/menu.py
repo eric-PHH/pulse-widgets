@@ -166,6 +166,13 @@ class Menu(QWidget):
         self.insert_item(len(self._items), item)
         return child
 
+    # -- pulseui-compatible spellings ------------------------------------
+    def addSeparator(self) -> MenuItem:  # noqa: N802
+        return self.add_separator()
+
+    def addMenu(self, title: str, *, enabled: bool = True) -> Menu:  # noqa: N802
+        return self.add_menu(title, enabled=enabled)
+
     def insert_item(self, index: int, item: MenuItem) -> None:
         index = max(0, min(index, len(self._items)))
         self._items.insert(index, item)

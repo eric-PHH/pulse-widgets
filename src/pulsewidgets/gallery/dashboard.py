@@ -10,11 +10,11 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from .. import (
     AlarmBadge,
     ChartWidget,
+    LampChip,
     LiveBarChart,
     LiveLineChart,
     RadialGauge,
     StatCard,
-    StatusLamp,
     Threshold,
     Zone,
 )
@@ -30,10 +30,10 @@ class StatusPanel(ChartWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.lamps = [
-            StatusLamp(),
-            StatusLamp(),
-            StatusLamp(),
-            StatusLamp(),
+            LampChip(),
+            LampChip(),
+            LampChip(),
+            LampChip(),
         ]
         labels = ("API 网关", "主数据库", "缓存集群", "消息队列")
         for lamp, label in zip(self.lamps, labels, strict=True):

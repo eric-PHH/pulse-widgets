@@ -28,7 +28,7 @@ SHADOW_MARGIN = 6
 
 
 @dataclass
-class ComboItem:
+class ComboEntry:
     """One entry: the text shown, an optional payload and an enabled flag."""
 
     text: str
@@ -66,7 +66,7 @@ class ComboBox(ControlWidget):
         max_visible_items: int = 8,
     ) -> None:
         super().__init__(parent)
-        self._items: list[ComboItem] = []
+        self._items: list[ComboEntry] = []
         self._index = -1
         self._placeholder = placeholder
         self._max_visible = max(1, int(max_visible_items))
@@ -94,7 +94,7 @@ class ComboBox(ControlWidget):
     ) -> None:
         index = max(0, min(index, len(self._items)))
         was_empty = not self._items
-        self._items.insert(index, ComboItem(text or "", data, bool(enabled)))
+        self._items.insert(index, ComboEntry(text or "", data, bool(enabled)))
         if was_empty:
             self._index = 0
             self.currentTextChanged.emit(self.currentText())
@@ -156,6 +156,10 @@ class ComboBox(ControlWidget):
 
     def itemData(self, index: int):  # noqa: N802
         return self._items[index].data if 0 <= index < len(self._items) else None
+
+    def item(self, index: int) -> ComboEntry | None:
+        """pulseui's ``ComboBox.item(index)``."""
+        return self._items[index] if 0 <= index < len(self._items) else None
 
     def isItemEnabled(self, index: int) -> bool:  # noqa: N802
         return self._items[index].enabled if 0 <= index < len(self._items) else False
@@ -711,4 +715,4 @@ class _ComboPopup(QWidget):
         super().hideEvent(event)
 
 
-__all__ = ["ComboBox", "ComboItem"]
+__all__ = ["ComboBox", "ComboEntry"]

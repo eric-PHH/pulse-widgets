@@ -9,7 +9,7 @@ internal and may change.
 - [RadialGauge](#radialgauge)
 - [StatCard](#statcard)
 - [LiveBarChart](#livebarchart)
-- [StatusLamp](#statuslamp)
+- [LampChip](#statuslamp)
 - [AlarmBadge](#alarmbadge)
 - [Controls](#controls)
 - [Helpers](#helpers)
@@ -171,7 +171,7 @@ throughput, not for signed deltas.
 
 ---
 
-## StatusLamp
+## LampChip
 
 Small semantic indicator with optional breathing.
 
@@ -194,6 +194,91 @@ Pill showing the number of unacknowledged alarms.
 | `set_show_normal(bool)` | `False` hides the pill entirely when the count is zero |
 | `acknowledged` | Signal emitted on click |
 | `count` | Current count |
+
+---
+
+## Industrial widgets
+
+`pulsewidgets.widgets.industrial` — the shop-floor family, ported from the author's PyQt5
+library so `pulseui` call sites keep working. All of them derive from `IndustrialWidget`, which
+takes the body font from the theme and repaints when the theme changes.
+
+![Industrial widgets](images/industrial-light.png)
+
+`LampState` covers `OFF / IDLE / RUN / OK / WARNING / ERROR`; every setter also accepts the
+plain string. Shared helpers live in `widgets/industrial/base.py`
+(`stateColor`, `asLampState`, `niceStep`, `formatValue`, `drawPen`, `withAlpha`, `mix`,
+`polarPoint`).
+
+### StatusLamp
+
+Round lamp plus one line of text; blinking only animates the glow, the label stays readable.
+
+| Method | Description |
+|---|---|
+| `StatusLamp(text="", state=LampState.OFF, parent=None, lampSize=14, blinking=False)` | |
+| `setText(text)` / `text()` | Label to the right of the lamp |
+| `setState(state)` / `state()` | `LampState` or `"ok"` / `"error"` / … |
+| `setLampSize(px)` / `lampSize()` | Lamp diameter, minimum 6 |
+| `setBlinking(bool)` / `isBlinking()` | Breathing glow while running / warning / error |
+
+### SignalTower
+
+Stacked red / amber / green tower with an optional buzzer body.
+
+| Method | Description |
+|---|---|
+| `setLights(red=False, amber=False, green=False)` / `lights()` | Light states |
+| `setRed(on)` / `setAmber(on)` / `setGreen(on)` | Individual lights |
+| `setBuzzer(on)` / `buzzer()` | Buzzer indicator |
+| `setTowerWidth(px)` / `towerWidth()` | Tower width |
+
+### BarMeter
+
+Horizontal level bar with a peak marker and a threshold tick.
+
+| Method | Description |
+|---|---|
+| `setText(text)` / `setUnit(unit)` | Left label / right unit |
+| `setRange(minimum, maximum)` / `setValue(value, trackPeak=True)` | |
+| `peak()` / `clearPeak()` | Peak-hold marker |
+| `setThreshold(value, color=None)` | Threshold tick |
+| `setBarHeight(px)` / `setPeakVisible(bool)` / `setDecimals(n)` | Geometry and readout |
+
+### TankGauge
+
+Vertical tank with level fill and low/high limit lines.
+
+| Method | Description |
+|---|---|
+| `setTitle(title)` / `setUnit(unit)` | |
+| `setRange(minimum, maximum)` / `setValue(value)` / `value()` | |
+| `setLimits(low, high)` / `limits()` | Dashed limit lines |
+| `setFillColor(color)` / `setDecimals(n)` | |
+
+### DialGauge
+
+Pointer dial with coloured zones, animated travel and a centred readout.
+
+| Method | Description |
+|---|---|
+| `setTitle(title)` / `setUnit(unit)` | |
+| `setRange(minimum, maximum)` / `setValue(value, animate=True)` / `value()` | |
+| `setDisplayValue(value)` / `getDisplayValue()` | Override the big number without moving the pointer |
+| `setThresholds(thresholds)` / `setAnimated(bool)` | Zone colouring / animation |
+
+### TrendChart
+
+Multi-channel scrolling trend with thresholds, grid and legend.
+
+| Method | Description |
+|---|---|
+| `setChannels(names, colors=None)` / `channels()` | Channel list |
+| `append(value, channel=0, timestamp=None)` / `appendMany(*values, timestamp=None)` | Feed samples |
+| `latest(channel=0)` / `clear()` | Last sample / reset |
+| `setWindow(seconds)` / `setYRange(min, max)` | Visible span / fixed Y range |
+| `setThresholds([(value, color, label), ...])` | Horizontal lines; bare numbers are accepted |
+| `setGridVisible(bool)` | |
 
 ---
 
@@ -255,7 +340,7 @@ combo.activated.connect(on_pick)
 
 | Member | Description |
 |---|---|
-| `ComboBox(items=None, placeholder="", max_visible_items=8)` | Constructor; items are `str` or `ComboItem` |
+| `ComboBox(items=None, placeholder="", max_visible_items=8)` | Constructor; items are `str` or `ComboEntry` |
 | `addItem` / `addItems` / `insertItem` / `removeItem` / `clear` / `count` | Item list |
 | `currentIndex` / `setCurrentIndex(i)` | `-1` clears the field |
 | `currentText` / `setCurrentText` / `currentData` | Current values |
@@ -263,7 +348,7 @@ combo.activated.connect(on_pick)
 | `setItemEnabled` / `isItemEnabled` | Disabled rows are skipped by the keyboard |
 | `currentIndexChanged` / `activated` / `textActivated` | Any change / user picks / user picks, by text |
 
-`ComboItem(text, data=None, enabled=True)` is the row type returned by the lookups.
+`ComboEntry(text, data=None, enabled=True)` is the row type returned by the lookups.
 
 ### LineEdit, PasswordLineEdit, SearchLineEdit
 
@@ -438,16 +523,16 @@ Qt spellings are available too: `addTab`, `insertTab`, `removeTab`, `tabText`,
   tabs overflow.
 - Pages live in a `QStackedWidget`, so each one keeps its own state while hidden.
 
-### NavigationPanel
+### NavigationSidebar
 
 Side navigation built from rows: section headers that fold, items that can carry
 an icon and a badge, and a selection highlight (accent pill plus a left-hand bar)
 that animates vertically instead of jumping.
 
 ```python
-from pulsewidgets import NavigationPanel
+from pulsewidgets import NavigationSidebar
 
-nav = NavigationPanel(surface="card", width=196)   # surface: "bg", "card" or a hex
+nav = NavigationSidebar(surface="card", width=196)   # surface: "bg", "card" or a hex
 nav.add_section("采集")
 nav.add_item("监控看板", icon=board_icon)          # any QIcon, or none
 nav.add_item("告警记录", badge="3")                # count pill on the right
@@ -459,7 +544,7 @@ nav.itemActivated.connect(open_page)
 
 | Member | Description |
 |---|---|
-| `NavigationPanel(surface="bg", width=208)` | Build one; `surface` is what it paints behind the rows |
+| `NavigationSidebar(surface="bg", width=208)` | Build one; `surface` is what it paints behind the rows |
 | `add_section(title, foldable=True)` / `add_item(text, icon=None, data=None, badge="", enabled=True)` | Append rows; both return the row index |
 | `count()` / `row(i)` / `row_text(i)` / `is_section(i)` / `set_row_text(i, text)` | Read and edit rows |
 | `set_badge(i, text)` / `set_row_enabled(i, bool)` | Badge and enabled state |

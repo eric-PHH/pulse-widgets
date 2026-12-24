@@ -15,7 +15,7 @@ _STATES = ("ok", "info", "warning", "error", "offline")
 _LEVELS = ("info", "success", "warning", "error", "offline", "normal")
 
 
-class StatusLamp(QWidget):
+class LampChip(QWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self._state = "ok"
@@ -218,4 +218,4 @@ class AlarmBadge(QWidget):
         super().closeEvent(event)
 
 
-__all__ = ["AlarmBadge", "StatusLamp"]
+__all__ = ["AlarmBadge", "LampChip"]

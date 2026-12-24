@@ -1,7 +1,7 @@
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QImage, QPainter, QPixmap
 
-from pulsewidgets.widgets.status import AlarmBadge, StatusLamp
+from pulsewidgets.widgets.status import AlarmBadge, LampChip
 
 
 def render_widget(widget, width: int, height: int) -> QImage:
@@ -25,7 +25,7 @@ def distinct_colors(image, step: int = 4) -> int:
 
 
 def test_lamp_renders_states(qtbot):
-    lamp = StatusLamp()
+    lamp = LampChip()
     qtbot.addWidget(lamp)
     for state in ("ok", "info", "warning", "error", "offline"):
         lamp.set_state(state)
@@ -33,7 +33,7 @@ def test_lamp_renders_states(qtbot):
 
 
 def test_lamp_text_changes_size_hint(qtbot):
-    lamp = StatusLamp()
+    lamp = LampChip()
     qtbot.addWidget(lamp)
     narrow = lamp.sizeHint().width()
     lamp.set_text("主数据库连接池")
@@ -69,12 +69,12 @@ def test_badge_acknowledged_signal(qtbot):
 def test_public_exports_import():
     from pulsewidgets import (
         AlarmBadge,
+        LampChip,
         LiveBarChart,
         LiveLineChart,
         RadialGauge,
         StatCard,
-        StatusLamp,
     )
 
     assert LiveLineChart and RadialGauge and StatCard and LiveBarChart
-    assert StatusLamp and AlarmBadge
+    assert LampChip and AlarmBadge

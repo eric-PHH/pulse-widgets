@@ -42,14 +42,14 @@ All notable changes to this project are documented here. The format follows
   `start()` slides it in, `close()` fades it out, `auto_close_ms` counts down only while the
   pointer is away; `show_in(parent, …)` mounts it as a top-centred overlay that follows
   parent resizes and stacks newer bars below the visible ones.
-- `TabView` / `TabItem` — tab strip plus page area without `QTabWidget`: the active label
+- `TabView` / `TabEntry` — tab strip plus page area without `QTabWidget`: the active label
   takes the accent colour and an underline slides to it in 160 ms. Close buttons per tab
   or for the whole strip (shown on the active or hovered tab only, and
   `tabCloseRequested` leaves the removal to you), pinned tabs, disabled tabs skipped by
   keyboard navigation, `document_mode` for evenly shared widths, and sideways scrolling
   when the tabs overflow. Pages are plain widgets in a `QStackedWidget`, so each keeps
   its state while hidden.
-- `NavigationPanel` / `NavItem` — side navigation of section headers and items: sections
+- `NavigationSidebar` / `NavItem` — side navigation of section headers and items: sections
   fold down to their header height (their rows stop taking space and stop being hit),
   items take an optional `QIcon` and a badge pill, and the selection is an accent pill
   with a left bar that slides to the new row in 150 ms. Keyboard: `Up`/`Down` walk the
@@ -64,8 +64,23 @@ All notable changes to this project are documented here. The format follows
   the current page. Folds to `max_buttons` slots (first and last always shown), clicking a
   `…` walks the window, arrows grey out at the ends, `pageChanged(page)` on any change,
   arrow keys / `Home` / `End` from the keyboard.
-- `NavigationPanel(surface=...)` also takes `"none"`, which paints no background at all so
+- `NavigationSidebar(surface=...)` also takes `"none"`, which paints no background at all so
   the panel can sit on a container the theme does not own.
+- Industrial widgets (`pulsewidgets.widgets.industrial`), ported from the author's PyQt5
+  library with the same signatures: `StatusLamp` (glow, `LampState`, blinking),
+  `SignalTower`, `BarMeter`, `TankGauge`, `DialGauge`, `TrendChart`, on a shared
+  `IndustrialWidget` base that follows the theme font and repaints on theme change.
+- `pulsewidgets.compat` — the `pulseui` name map: `PushButton`, `PrimaryPushButton`,
+  `TransparentPushButton`, `ToolButton`, `TransparentToolButton`, `SwitchButton`,
+  `RoundMenu`, `TabWidget`, `BreadcrumbBar`, `FramelessMainWindow`, `Theme` and
+  `setTheme` / `theme` / `toggleTheme` / `isDarkTheme`. `compat/target_api.json` records the
+  promise and `tests/test_api_parity.py` enforces it; `tools/api_parity.py --scan` compares
+  the table against a `pulseui` checkout.
+- pulseui spellings on the existing widgets: `InfoBar.info/success/warning/error/new`,
+  `LineEdit.setError/isError`, `ProgressBar.setVal/getVal/pause/resume/error/setError/isError`,
+  `StatusLamp.setText/state/lampSize/blinking`, `Breadcrumb.addItem/setCurrentItem/popItem`,
+  `TabView.addPage/currentWidget/setMovable`, `ComboBox.item`, `Menu.addSeparator/addMenu`,
+  `Button.setIcon/icon`.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
@@ -89,12 +104,16 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- The gallery sidebar is now the library's own `NavigationPanel` (grouped into 实时监控 /
+- The gallery sidebar is now the library's own `NavigationSidebar` (grouped into 实时监控 /
   图表 / 外壳与控件) instead of a `QListWidget`, so the gallery is a real consumer of the
   navigation it ships. The `QListWidget#nav` rules are gone from the shell stylesheet.
 - The gallery header carries a `Breadcrumb` too (`Pulse Widgets › 外壳与控件 › 基础控件`),
   fed from the same section table the sidebar uses; the section crumb jumps to that
   section's first page.
+- Renamed to keep the `pulseui` names free for the compatibility layer: the small inline
+  indicator is `LampChip` (was `StatusLamp`, which now means the industrial lamp), the
+  navigation panel is `NavigationSidebar`, the tab row type is `TabEntry` and the combo row
+  type is `ComboEntry`.
 
 ## [0.1.0] — 2026-12-24
 

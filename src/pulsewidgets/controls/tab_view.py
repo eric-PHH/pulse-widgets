@@ -29,7 +29,7 @@ INDICATOR_HEIGHT = 2.5
 
 
 @dataclass
-class TabItem:
+class TabEntry:
     """One tab: the label, the page it shows and its flags."""
 
     text: str
@@ -60,7 +60,7 @@ class TabView(QWidget):
         document_mode: bool = False,
     ) -> None:
         super().__init__(parent)
-        self._tabs: list[TabItem] = []
+        self._tabs: list[TabEntry] = []
         self._index = -1
         self._closable = bool(closable)
         self._document_mode = bool(document_mode)
@@ -95,7 +95,7 @@ class TabView(QWidget):
     ) -> int:
         index = max(0, min(index, len(self._tabs)))
         page = widget if widget is not None else QWidget()
-        item = TabItem(text or "", page, closable, True, data)
+        item = TabEntry(text or "", page, closable, True, data)
         current = self._tabs[self._index] if self._index >= 0 else None
 
         self._tabs.insert(index, item)
@@ -147,7 +147,7 @@ class TabView(QWidget):
     def count(self) -> int:
         return len(self._tabs)
 
-    def tabs(self) -> list[TabItem]:
+    def tabs(self) -> list[TabEntry]:
         return list(self._tabs)
 
     # -- per-tab accessors ----------------------------------------------
@@ -238,6 +238,37 @@ class TabView(QWidget):
         self._strip.updateGeometry()
         self._strip.update()
 
+    # -- pulseui-compatible names ---------------------------------------
+    # This package spells tabs ``add_tab(text, widget)``; pulseui's TabWidget
+    # spells them ``addTab(widget, label)`` and carries a route key instead of
+    # a data payload. ``addTab`` / ``insertTab`` accept either order, and
+    # ``addPage`` is the unambiguous pulseui entry point.
+    def addTab(self, first, second=None, icon=None, routeKey=None) -> int:  # noqa: N802, N803
+        if isinstance(first, QWidget):
+            return self.add_tab(str(second or ""), first, data=routeKey)
+        return self.add_tab(str(first or ""), second, data=routeKey)
+
+    def addPage(self, widget, label="", icon=None, routeKey=None) -> int:  # noqa: N802, N803
+        return self.add_tab(str(label or ""), widget, data=routeKey)
+
+    def insertTab(self, index, first, second=None, icon=None, routeKey=None) -> int:  # noqa: N802, N803
+        if isinstance(first, QWidget):
+            return self.insert_tab(index, str(second or ""), first, data=routeKey)
+        return self.insert_tab(index, str(first or ""), second, data=routeKey)
+
+    def currentWidget(self):  # noqa: N802
+        return self.current_widget()
+
+    def set_moveable(self, movable: bool) -> None:
+        """Tabs stay where they are put; the flag is kept so pulseui code runs."""
+        self._movable = bool(movable)
+
+    def setMovable(self, movable: bool) -> None:  # noqa: N802
+        self.set_moveable(movable)
+
+    def isMovable(self) -> bool:  # noqa: N802
+        return getattr(self, "_movable", False)
+
     def _set_index(self, index: int, *, animate: bool = True) -> None:
         if index != -1 and not (0 <= index < len(self._tabs)):
             return
@@ -269,7 +300,7 @@ class TabView(QWidget):
                 self._set_index(index)
                 return
 
-    def _find(self, item: TabItem | None) -> int:
+    def _find(self, item: TabEntry | None) -> int:
         if item is None:
             return -1
         for index, candidate in enumerate(self._tabs):
@@ -278,8 +309,6 @@ class TabView(QWidget):
         return -1
 
     # -- Qt spellings ----------------------------------------------------
-    addTab = add_tab
-    insertTab = insert_tab
     removeTab = remove_tab
     tabText = tab_text
     setTabText = set_tab_text
@@ -632,4 +661,4 @@ class _TabStrip(ControlWidget):
         super().resizeEvent(event)
 
 
-__all__ = ["TabItem", "TabView"]
+__all__ = ["TabEntry", "TabView"]

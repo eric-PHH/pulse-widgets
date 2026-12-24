@@ -1,6 +1,6 @@
 """Gallery shell: sidebar navigation, per-page demos, theme controls.
 
-The sidebar is the library's own ``NavigationPanel`` rather than a ``QListWidget``
+The sidebar is the library's own ``NavigationSidebar`` rather than a ``QListWidget``
 — the gallery is the first consumer of every control it shows.
 """
 
@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 
 from .. import __version__
 from ..controls.breadcrumb import Breadcrumb
-from ..controls.navigation import NavigationPanel
+from ..controls.navigation import NavigationSidebar
 from ..theme.manager import ThemeManager
 from .pages import (
     BarChartPage,
@@ -108,7 +108,7 @@ class GalleryWindow(QMainWindow):
         column.addWidget(meta)
         column.addSpacing(14)
 
-        self.nav = NavigationPanel(surface="none", width=204)
+        self.nav = NavigationSidebar(surface="none", width=204)
         for caption, indices in SECTIONS:
             self.nav.add_section(caption)
             for index in indices:

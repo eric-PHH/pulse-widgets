@@ -22,6 +22,9 @@ class ProgressBar(ControlWidget):
         self._value = max(0, min(value, self._maximum))
         self._indeterminate = False
         self._phase = 0.0
+        self._paused = False
+        self._error = False
+        self._use_ani = True
         self._timer = QTimer(self)
         self._timer.setInterval(16)
         self._timer.timeout.connect(self._tick)
@@ -59,7 +62,48 @@ class ProgressBar(ControlWidget):
     def is_indeterminate(self) -> bool:
         return self._indeterminate
 
+    # -- pulseui-compatible names ---------------------------------------
+    def setVal(self, value: int) -> None:  # noqa: N802
+        self.setValue(value)
+
+    def getVal(self) -> int:  # noqa: N802
+        return self._value
+
+    def setUseAni(self, enabled: bool) -> None:  # noqa: N802
+        """Accepted for API parity; the bar has no smoothing to switch off."""
+        self._use_ani = bool(enabled)
+
+    def isUseAni(self) -> bool:  # noqa: N802
+        return self._use_ani
+
+    def pause(self) -> None:
+        self._paused = True
+        self._timer.stop()
+
+    def resume(self) -> None:
+        self._paused = False
+        if self._indeterminate:
+            self._timer.start()
+
+    def setPaused(self, paused: bool) -> None:  # noqa: N802
+        self.pause() if paused else self.resume()
+
+    def isPaused(self) -> bool:  # noqa: N802
+        return self._paused
+
+    def setError(self, error: bool) -> None:  # noqa: N802
+        self._error = bool(error)
+        self.update()
+
+    def isError(self) -> bool:  # noqa: N802
+        return self._error
+
+    def error(self) -> None:
+        self.setError(True)
+
     def _tick(self) -> None:
+        if self._paused:
+            return
         self._phase = (self._phase + 0.02) % 1.0
         self.update()
 
@@ -74,7 +118,7 @@ class ProgressBar(ControlWidget):
         painter.setBrush(with_alpha(palette.text, 26))
         painter.drawRoundedRect(rect, radius, radius)
 
-        accent = QColor(palette.accent)
+        accent = QColor(palette.error if self._error else palette.accent)
         if self._indeterminate:
             span = rect.width() * 0.32
             travel = rect.width() * 1.32 - span

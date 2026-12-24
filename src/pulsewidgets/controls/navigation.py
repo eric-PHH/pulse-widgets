@@ -45,7 +45,7 @@ class NavItem:
     folded: bool = False
 
 
-class NavigationPanel(ControlWidget):
+class NavigationSidebar(ControlWidget):
     """Vertical navigation with sections, badges and a sliding highlight."""
 
     currentChanged = Signal(int)
@@ -519,4 +519,4 @@ class NavigationPanel(ControlWidget):
         super().keyPressEvent(event)
 
 
-__all__ = ["NavItem", "NavigationPanel"]
+__all__ = ["NavItem", "NavigationSidebar"]

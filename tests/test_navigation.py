@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QWidget
 from pulsewidgets.controls.navigation import (
     ITEM_HEIGHT,
     SECTION_HEIGHT,
-    NavigationPanel,
+    NavigationSidebar,
 )
 from pulsewidgets.theme.manager import ThemeManager
 
@@ -31,7 +31,7 @@ def key(widget, code):
 
 
 def make_panel(qtbot, **kwargs):
-    panel = NavigationPanel(**kwargs)
+    panel = NavigationSidebar(**kwargs)
     qtbot.addWidget(panel)
     panel.add_section("采集")
     panel.add_item("监控看板")
@@ -54,7 +54,7 @@ class TestStructure:
         assert panel.row(99) is None
 
     def test_add_item_returns_the_row(self, qtbot):
-        panel = NavigationPanel()
+        panel = NavigationSidebar()
         qtbot.addWidget(panel)
         assert panel.add_section("组") == 0
         assert panel.add_item("项") == 1
@@ -115,7 +115,7 @@ class TestSelection:
         assert panel.current_row() == 1
 
     def test_current_data(self, qtbot):
-        panel = NavigationPanel()
+        panel = NavigationSidebar()
         qtbot.addWidget(panel)
         panel.add_item("A", data={"key": "a"})
         panel.set_current_row(0)
@@ -138,7 +138,7 @@ class TestFolding:
         assert seen == [(4, True), (4, False)]
 
     def test_non_foldable_section_ignores_the_toggle(self, qtbot):
-        panel = NavigationPanel()
+        panel = NavigationSidebar()
         qtbot.addWidget(panel)
         row = panel.add_section("固定", foldable=False)
         panel.add_item("A")
@@ -255,7 +255,7 @@ class TestRendering:
                 assert image.pixelColor(4, 4).alpha() == 255
 
     def test_surface_none_leaves_the_parent_showing(self, qtbot):
-        panel = NavigationPanel(surface="none")
+        panel = NavigationSidebar(surface="none")
         qtbot.addWidget(panel)
         panel.add_item("A")
         panel.set_current_row(0, animate=False)
@@ -268,14 +268,14 @@ class TestRendering:
         assert corner.alpha() == 0
 
     def test_surface_defaults_and_accessor(self, qtbot):
-        panel = NavigationPanel(surface="card")
+        panel = NavigationSidebar(surface="card")
         qtbot.addWidget(panel)
         assert panel.surface() == "card"
         panel.set_surface("bg")
         assert panel.surface() == "bg"
 
     def test_icon_items_paint(self, qtbot):
-        panel = NavigationPanel()
+        panel = NavigationSidebar()
         qtbot.addWidget(panel)
         panel.add_item("带图标", icon=QIcon())
         panel.add_item("无图标")
@@ -290,7 +290,7 @@ class TestRendering:
     def test_parent_child_setup(self, qtbot):
         host = QWidget()
         qtbot.addWidget(host)
-        panel = NavigationPanel(host)
+        panel = NavigationSidebar(host)
         panel.add_item("A")
         assert panel.parent() is host
         assert panel.current_row() == -1

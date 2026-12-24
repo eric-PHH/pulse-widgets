@@ -69,7 +69,10 @@ app.exec()
 | `RadialGauge` | 弧形 / 指针仪表 | 分区配色、目标标记、数值缓动、告警呼吸、自定义格式化 |
 | `StatCard` | KPI 卡片 | 数值缓动、环比胶囊（上升/下降语义配色）、迷你趋势、状态圆点、可点击 |
 | `LiveBarChart` | 竖向 / 横向条形 | 高度缓动、最大值高亮、数值标签、悬停提示 |
-| `StatusLamp` | 状态指示灯 | ok / info / warning / error / offline，可呼吸 |
+| `LampChip` | 状态指示灯 | ok / info / warning / error / offline，可呼吸 |
+| `StatusLamp` / `SignalTower` | 工业信号灯 | 光晕 + 呼吸，`LampState` 枚举，红/黄/绿三色塔与蜂鸣器 |
+| `BarMeter` / `TankGauge` / `DialGauge` | 工业数显 | 阈值刻度、峰值保持、上下限虚线、分区着色指针表带缓动 |
+| `TrendChart` | 工业趋势图 | 多通道、阈值线、网格、图例 |
 | `AlarmBadge` | 未确认告警角标 | 闪烁、等级、点击确认信号 |
 | `ChartWidget` | 自绘控件基类 | 主题令牌、卡片背景缓存、`render_to_image`、自动接入重绘调度 |
 | `FramelessWindow` | 窗口外壳 | 自绘标题栏、DWM 阴影、8 向缩放、Win11 Mica / 亚克力背景、贴靠布局、深色标题栏同步 |
@@ -80,8 +83,8 @@ app.exec()
 | `LineEdit` / `PasswordLineEdit` / `SearchLineEdit` | 输入框 | 编辑内核保留原生 QLineEdit（光标、撤销、中文输入法），边框与焦点环、错误态自绘，清除 / 按住显示 / 搜索按钮在框内命中测试 |
 | `Menu` / `MenuItem` | 弹出菜单 | 自绘卡片与行，支持子菜单、勾选项、快捷键列、方向键导航、贴边翻转、超长滚动 |
 | `InfoBar` | 消息条 | 四种语义状态、自绘图标字形、可选操作与关闭，滑入淡出、悬停暂停自动关闭，`show_in()` 可做顶部堆叠浮层 |
-| `TabView` / `TabItem` | 页签 | 自绘页签条，强调色下划线滑动切换，单页可固定不给关闭按钮，方向键导航，溢出时横向滚动，页签内容可以是任意控件 |
-| `NavigationPanel` / `NavItem` | 侧边导航 | 分组可折叠，行可带图标与计数胶囊，选中态是强调色胶囊 + 左侧竖条并纵向滑动，支持方向键 |
+| `TabView` / `TabEntry` | 页签 | 自绘页签条，强调色下划线滑动切换，单页可固定不给关闭按钮，方向键导航，溢出时横向滚动，页签内容可以是任意控件 |
+| `NavigationSidebar` / `NavItem` | 侧边导航 | 分组可折叠，行可带图标与计数胶囊，选中态是强调色胶囊 + 左侧竖条并纵向滑动，支持方向键 |
 | `Breadcrumb` / `Crumb` | 面包屑 | 上级可点、当前加粗，`truncate_to()` 回退一级，宽度不够时中段折成 `…` |
 | `Pagination` | 分页 | 1 起页，`‹ ›` 箭头，`…` 点击按窗口步进，当前页强调色胶囊，`max_buttons` 控槽位 |
 | `ProgressBar` / `ProgressRing` | 进度 | 确定进度与不确定动画，环形进度带居中百分比 |
@@ -179,6 +182,10 @@ gallery → widgets         随包发布的演示窗口
 只支持 Qt 6，Qt 5 / PyQt5 不在范围内。CI 在 CPython 3.10–3.13 上离屏跑全部测试，开发环境为 Windows 11 + PySide6 6.12。
 
 主要目标是 Windows：DWM 材质、贴靠布局、缩放循环都是原生实现。macOS 用 `NSVisualEffectView` 做同等材质，需要可选依赖 `pip install "pulse-widgets[mac]"`（即 `pyobjc-framework-Cocoa`）；没装时以及 Linux 上，窗口回退为纯色背景。
+
+### 与 `pulseui` 同名可平替
+
+`pulseui` 是同一作者的 PyQt5 版本（GPL-3.0-or-later）。`pulsewidgets.compat` 提供同一套类名、方法名与信号名 —— `PushButton`、`PrimaryPushButton`、`SwitchButton`、`RoundMenu`、`TabWidget`、`BreadcrumbBar`、`FramelessMainWindow`、`Theme`、`setTheme` 等 —— 迁移时每个模块只改一行 import，实现仍是各自的。承诺由 `compat/target_api.json` 加 `tests/test_api_parity.py` 机器校验，对照表与明确不做的部分见 [docs/compat.md](docs/compat.md)。
 
 ## 路线图
 

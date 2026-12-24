@@ -1,0 +1,75 @@
+{
+  "comment": "Names this package promises to expose with pulseui's spelling. tests/test_api_parity.py enforces it.",
+  "version": "1",
+  "functions": ["setTheme", "theme", "toggleTheme", "isDarkTheme"],
+  "enums": {
+    "Theme": ["LIGHT", "DARK", "AUTO"]
+  },
+  "classes": {
+    "PushButton": ["setText", "text", "click", "setIcon", "icon"],
+    "PrimaryPushButton": ["setText", "text", "click"],
+    "TransparentPushButton": ["setText", "text", "click"],
+    "ToolButton": ["setIcon", "icon"],
+    "TransparentToolButton": ["setIcon", "icon"],
+    "SwitchButton": ["isChecked", "setChecked", "toggleChecked"],
+    "CheckBox": ["isChecked", "setChecked", "text", "setText"],
+    "RadioButton": ["isChecked", "setChecked", "text", "setText"],
+    "ComboBox": [
+      "addItem",
+      "addItems",
+      "clear",
+      "count",
+      "item",
+      "currentIndex",
+      "currentText",
+      "setCurrentIndex",
+      "setPlaceholderText"
+    ],
+    "LineEdit": ["text", "setText", "setError", "isError", "setClearButtonEnabled"],
+    "SearchLineEdit": ["search", "text", "setText"],
+    "PasswordLineEdit": ["text", "setText"],
+    "InfoBar": ["info", "success", "warning", "error", "new", "title", "content", "close"],
+    "ProgressBar": ["setVal", "getVal", "pause", "resume", "error", "setError", "isError"],
+    "ProgressRing": ["setValue", "value"],
+    "BreadcrumbBar": [
+      "addItem",
+      "setCurrentItem",
+      "currentItem",
+      "item",
+      "itemAt",
+      "popItem",
+      "count"
+    ],
+    "TabWidget": [
+      "addPage",
+      "addTab",
+      "insertTab",
+      "removeTab",
+      "widget",
+      "currentWidget",
+      "currentIndex",
+      "setCurrentIndex",
+      "tabText",
+      "setTabText",
+      "count",
+      "clear"
+    ],
+    "RoundMenu": ["addAction", "addSeparator", "addMenu", "exec", "clear", "count"],
+    "FramelessMainWindow": ["set_title", "set_content"],
+    "StatusLamp": [
+      "text",
+      "setText",
+      "state",
+      "setState",
+      "lampSize",
+      "setLampSize",
+      "isBlinking",
+      "setBlinking"
+    ],
+    "SignalTower": ["lights", "setLights", "buzzer", "setBuzzer"],
+    "BarMeter": ["setRange", "setValue", "value", "peak", "clearPeak"],
+    "TankGauge": ["setRange", "setValue", "value", "setLimits", "limits"],
+    "DialGauge": ["setRange", "setValue", "value", "getDisplayValue", "setDisplayValue"],
+    "TrendChart": ["setChannels", "append", "appendMany", "latest", "setYRange", "yRange", "clear"]
+  }
+}

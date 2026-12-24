@@ -96,7 +96,7 @@ def test_gallery_theme_toggle_repaints_shell(qtbot):
     manager.toggle()
     window.close()
 
-def test_sidebar_is_the_navigation_panel(qtbot):
+def test_sidebar_is_the_navigation_sidebar(qtbot):
     window = GalleryWindow()
     qtbot.addWidget(window)
     window.resize(1200, 800)
