@@ -187,6 +187,16 @@ class ComboBox(ControlWidget):
         return self.itemData(self._index)
 
     def setCurrentIndex(self, index: int) -> None:  # noqa: N802
+        if index == -1:
+            # Matches QComboBox: -1 clears the selection and shows the placeholder.
+            if self._index == -1:
+                return
+            old_text = self.currentText()
+            self._index = -1
+            self._emit_text_if_changed(old_text)
+            self.currentIndexChanged.emit(-1)
+            self.update()
+            return
         if not 0 <= index < len(self._items) or index == self._index:
             return
         old_text = self.currentText()

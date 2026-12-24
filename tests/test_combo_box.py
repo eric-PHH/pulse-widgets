@@ -70,6 +70,17 @@ class TestItems:
         combo.setCurrentText("不存在的机种")
         assert combo.currentIndex() == 0
 
+    def test_minus_one_clears_the_selection(self, combo):
+        seen = []
+        combo.currentIndexChanged.connect(seen.append)
+        combo.setCurrentIndex(-1)
+        assert combo.currentIndex() == -1
+        assert combo.currentText() == ""
+        assert combo.display_text() == "请选择机种"
+        assert seen == [-1]
+        combo.setCurrentIndex(-1)  # already cleared, no second signal
+        assert seen == [-1]
+
 
 class TestSelectionSignals:
     def test_index_change_emits_once(self, combo):
