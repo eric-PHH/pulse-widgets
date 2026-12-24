@@ -15,6 +15,7 @@ theme.set_theme("dark")        # "light" | "dark"; ValueError on anything else
 theme.toggle()                 # back and forth
 theme.set_accent("#FF6A00")    # any colour; None restores the palette default
 theme.follow_system()          # pick light/dark from QGuiApplication.styleHints()
+theme.follow_system_accent()   # adopt the OS accent colour (Windows)
 ```
 
 Every change emits `themeChanged(tokens)`. `ChartWidget` handles it by dropping its cached
@@ -48,6 +49,35 @@ tokens.shape         # Shape   — radius_control, radius_card, spacing_*, borde
 
 `set_accent()` rewrites `accent`, `accent_hover` (lighter 15 %) and `accent_pressed`
 (darker 15 %) together, so a custom brand colour still has hover and pressed states.
+
+## Following the system accent
+
+```python
+from pulsewidgets import ThemeManager, system_accent
+
+system_accent()                      # QColor('#0078d4'), or None off Windows
+ThemeManager.instance().follow_system_accent()
+```
+
+On Windows the colour is read from `HKCU\…\Explorer\Accent\AccentColorMenu` — the value
+the Settings app itself writes — with `HKCU\…\DWM\AccentColor` and
+`DwmGetColorizationColor()` as fallbacks. Registry accents are stored as `0xAABBGGRR`;
+the alpha byte is a blend leftover and is dropped, because an accent is only ever used
+as an opaque tint here.
+
+`follow_system_accent()` returns `True` when it applied a colour and `False` when the
+platform exposes none (macOS, Linux, offscreen Qt) or the lookup failed, in which case
+the current accent is left alone. Check the return value if you want to fall back to a
+brand colour:
+
+```python
+if not theme.follow_system_accent():
+    theme.set_accent("#FF6A00")
+```
+
+The accent is read live, not cached, so a user changing it in Settings and re-triggering
+the call picks up the new value. There is no automatic watcher — call it on startup, and
+again when your own settings page is re-opened.
 
 ### Typography
 

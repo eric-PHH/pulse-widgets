@@ -174,7 +174,7 @@ gallery → widgets         随包发布的演示窗口
 
 - [ ] `LiveLineChart` 滚轮缩放与拖拽平移
 - [ ] `Heatmap` 与 `Histogram` 控件
-- [ ] 提取 Windows 11 系统强调色
+- [x] 提取 Windows 11 系统强调色（`ThemeManager.follow_system_accent()`）
 - [ ] Qt Designer 插件（promote-to 自定义控件）
 
 欢迎提 issue 和 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md)。

@@ -50,6 +50,23 @@ class ThemeManager(QObject):
         self._tokens = self._base.with_accent(self._accent) if self._accent else self._base
         self.themeChanged.emit(self._tokens)
 
+    def follow_system_accent(self, enabled: bool = True) -> bool:
+        """Take the accent colour from the OS.
+
+        Returns ``True`` when a colour was applied, ``False`` when the platform
+        does not expose one (macOS, Linux, offscreen Qt) or the lookup failed —
+        in which case the current accent is left untouched.
+        """
+        if not enabled:
+            return False
+        from .system import system_accent
+
+        color = system_accent()
+        if color is None or not color.isValid():
+            return False
+        self.set_accent(color)
+        return True
+
     def follow_system(self, enabled: bool = True) -> None:
         if not enabled:
             return

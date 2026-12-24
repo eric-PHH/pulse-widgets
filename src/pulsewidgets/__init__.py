@@ -12,7 +12,7 @@ from .controls import (
     Switch,
     Tag,
 )
-from .theme import ThemeManager
+from .theme import ThemeManager, system_accent, system_accent_hex
 from .widgets import (
     AlarmBadge,
     ChartWidget,
@@ -55,4 +55,6 @@ __all__ = [
     "TitleBarButton",
     "Zone",
     "__version__",
+    "system_accent",
+    "system_accent_hex",
 ]

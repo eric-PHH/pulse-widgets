@@ -198,7 +198,7 @@ Qt 6 only — Qt 5 / PyQt5 are intentionally out of scope. The suite runs on CPy
 
 - [ ] Zoom & pan on `LiveLineChart` (wheel + drag)
 - [ ] `Heatmap` and `Histogram` widgets
-- [ ] Windows 11 accent-colour extraction
+- [x] Windows 11 accent-colour extraction (`ThemeManager.follow_system_accent()`)
 - [ ] Qt Designer plugin wrapper (promote-to custom widget)
 
 Ideas and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
