@@ -393,6 +393,51 @@ bar.start()          # slide-in animation; optional, the row is visible anyway
   yellow, error pink) so it never washes out.
 - Width follows the text up to `MAX_WIDTH` (520 px); past that the detail line elides.
 
+### TabView
+
+A tab strip over a page area, both drawn and laid out without `QTabWidget`: the
+active label takes the accent colour, an underline slides to it with a 160 ms
+ease, and any `QWidget` you already have can be a page.
+
+```python
+from pulsewidgets import TabView
+
+tabs = TabView(closable=True)
+tabs.add_tab("监控看板", dashboard)          # any QWidget
+tabs.add_tab("告警记录", alarm_table)
+tabs.set_tab_closable(1, False)              # pin this one: no close button
+tabs.tabCloseRequested.connect(tabs.remove_tab)   # closing stays your call
+tabs.set_current_index(1)                    # the underline slides across
+```
+
+| Member | Description |
+|---|---|
+| `TabView(closable=False, document_mode=False)` | Build one; `closable` is the default for every tab |
+| `add_tab(text, widget=None, closable=None, data=None)` / `insert_tab(index, …)` | Add a page (an empty `QWidget` is created when you pass none) |
+| `remove_tab(index)` / `clear()` | Drop a page; the widget is unparented and deleted |
+| `count()` / `tabs()` / `widget(index)` / `widgets()` / `index_of(widget)` | Read the list back |
+| `tab_text` / `set_tab_text` / `tab_data` / `set_tab_data` | Per-tab content |
+| `set_tab_enabled(index, bool)` | Grey out a tab and keep it unselectable |
+| `set_tab_closable(index, bool)` / `set_tabs_closable(bool)` | Close buttons per tab or for the strip |
+| `current_index()` / `set_current_index(index, animate=True)` / `set_current_widget(widget)` | Selection |
+| `activate_next()` / `activate_previous()` | Step, skipping disabled tabs |
+| `set_document_mode(bool)` | Share the strip width evenly between tabs |
+| `currentChanged(int)` / `tabCloseRequested(int)` / `tabAdded(int)` / `tabRemoved(int)` | Signals |
+
+Qt spellings are available too: `addTab`, `insertTab`, `removeTab`, `tabText`,
+`setTabText`, `setTabEnabled`, `setTabsClosable`, `currentIndex`,
+`setCurrentIndex`, `indexOf`, `setDocumentMode`.
+
+**Behaviour notes**
+
+- The close button only appears on the active or hovered tab, so a resting strip
+  stays quiet; `tabCloseRequested` fires and the page stays put until you remove it.
+- Middle-click on a closable tab sends the same request; on a pinned tab it does nothing.
+- Arrow keys, `Home` / `End` walk the strip; selecting a tab that has scrolled out
+  of view brings it back, and the mouse wheel scrolls the strip sideways when the
+  tabs overflow.
+- Pages live in a `QStackedWidget`, so each one keeps its own state while hidden.
+
 ### ProgressBar, ProgressRing
 
 | Member | Description |

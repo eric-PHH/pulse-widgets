@@ -18,6 +18,8 @@ from .controls import (
     RadioGroup,
     SearchLineEdit,
     Switch,
+    TabItem,
+    TabView,
     Tag,
 )
 from .theme import ThemeManager, system_accent, system_accent_hex
@@ -64,6 +66,8 @@ __all__ = [
     "StatCard",
     "StatusLamp",
     "Switch",
+    "TabItem",
+    "TabView",
     "Tag",
     "ThemeManager",
     "Threshold",

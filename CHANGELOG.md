@@ -42,6 +42,13 @@ All notable changes to this project are documented here. The format follows
   `start()` slides it in, `close()` fades it out, `auto_close_ms` counts down only while the
   pointer is away; `show_in(parent, …)` mounts it as a top-centred overlay that follows
   parent resizes and stacks newer bars below the visible ones.
+- `TabView` / `TabItem` — tab strip plus page area without `QTabWidget`: the active label
+  takes the accent colour and an underline slides to it in 160 ms. Close buttons per tab
+  or for the whole strip (shown on the active or hovered tab only, and
+  `tabCloseRequested` leaves the removal to you), pinned tabs, disabled tabs skipped by
+  keyboard navigation, `document_mode` for evenly shared widths, and sideways scrolling
+  when the tabs overflow. Pages are plain widgets in a `QStackedWidget`, so each keeps
+  its state while hidden.
 
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a

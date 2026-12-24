@@ -46,6 +46,7 @@ from .. import (
     StatCard,
     StatusLamp,
     Switch,
+    TabView,
     Tag,
     Threshold,
     Zone,
@@ -697,10 +698,11 @@ window.show()"""
 class ControlsPage(DemoPage):
     title = "基础控件 Buttons & Inputs"
     subtitle = (
-        "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单 / 消息条 / 进度 · 全部自绘"
+        "按钮 / 标签 / 开关 / 勾选 / 单选 / 下拉框 / 输入框 / 菜单"
+        " / 消息条 / 页签 / 进度 · 全部自绘"
     )
     snippet = """from pulsewidgets import Button, Switch, CheckBox, ComboBox, ProgressBar
-from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar
+from pulsewidgets import LineEdit, PasswordLineEdit, SearchLineEdit, Menu, InfoBar, TabView
 
 save = Button("保存", kind="primary")
 save.clicked.connect(do_save)
@@ -728,6 +730,13 @@ menu.popup_at_widget(button)            # 或 menu.exec(pos) 阻塞取结果
 
 InfoBar.show_in(window, "设备掉线", "COM9 无响应，已自动重连",
                 kind="error", action="重试", on_action=reconnect)
+
+tabs = TabView(closable=True)
+tabs.add_tab("监控看板", dashboard_page)          # 页签内容是任意 QWidget
+tabs.add_tab("告警记录", alarm_page)
+tabs.set_tab_closable(1, False)                  # 单页固定，不给关闭按钮
+tabs.tabCloseRequested.connect(tabs.remove_tab)  # 关不关由你决定
+tabs.set_current_index(1)                        # 下划线滑动过去
 
 bar = ProgressBar(value=42)          # 0-100
 bar.set_indeterminate(True)          # 未知进度"""
@@ -939,6 +948,38 @@ bar.set_indeterminate(True)          # 未知进度"""
         )
         self.body.addWidget(info_card)
 
+        tabs_card = QFrame()
+        tabs = QVBoxLayout(tabs_card)
+        tabs.setContentsMargins(16, 14, 16, 14)
+        tabs.setSpacing(10)
+        tabs.addWidget(_label("页签", "sectionTitle"))
+        self.tabs = TabView(closable=True)
+        self.tabs.setFixedHeight(96)
+        for name, detail in (
+            ("监控看板", "顶部页签自绘 · 下划线跟随主题强调色"),
+            ("告警记录", "这一页固定，不显示关闭按钮"),
+            ("采集配置", "悬停出现的关闭 X 只发出请求，删不删由调用方定"),
+        ):
+            self.tabs.add_tab(name, self._tab_page(detail))
+        self.tabs.set_tab_closable(1, False)
+        self.tabs.tabCloseRequested.connect(self._close_tab)
+        tabs.addWidget(self.tabs)
+
+        tab_row = QHBoxLayout()
+        tab_row.setSpacing(10)
+        add_tab = Button("新增页签", kind="secondary")
+        add_tab.clicked.connect(self._add_tab)
+        close_tab = Button("关闭当前", kind="subtle")
+        close_tab.clicked.connect(lambda: self._close_tab(self.tabs.current_index()))
+        tab_row.addWidget(add_tab)
+        tab_row.addWidget(close_tab)
+        self.tab_state = _label("左右方向键切页，滚轮横向滚动溢出页签", "hint")
+        tab_row.addWidget(self.tab_state)
+        tab_row.addStretch(1)
+        tabs.addLayout(tab_row)
+        self._tab_counter = 3
+        self.body.addWidget(tabs_card)
+
         progress_card = QFrame()
         progress = QHBoxLayout(progress_card)
         progress.setContentsMargins(16, 14, 16, 14)
@@ -994,6 +1035,29 @@ bar.set_indeterminate(True)          # 未知进度"""
             ),
             auto_close_ms=4000,
         )
+
+    def _tab_page(self, detail: str) -> QWidget:
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(16, 14, 16, 14)
+        layout.addWidget(_label(detail, "hint"))
+        layout.addStretch(1)
+        return page
+
+    def _add_tab(self) -> None:
+        self._tab_counter += 1
+        page = self._tab_page("新增的页签会自动选中")
+        index = self.tabs.add_tab(f"临时页 {self._tab_counter}", page)
+        self.tabs.set_current_index(index)
+        self.tab_state.setText(f"已新增「{self.tabs.tab_text(index)}」")
+
+    def _close_tab(self, index: int) -> None:
+        if index < 0:
+            self.tab_state.setText("没有可关闭的页签")
+            return
+        name = self.tabs.tab_text(index)
+        self.tabs.remove_tab(index)
+        self.tab_state.setText(f"已关闭「{name}」")
 
     def _validate_name(self) -> None:
         empty = not self.name_edit.text().strip()
