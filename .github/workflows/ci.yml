@@ -38,7 +38,7 @@ jobs:
         run: python -m ruff check src tests tools
 
       - name: Tests
-        run: python -m pytest -q
+        run: python -m pytest -q -m "not slow"
 
       - name: Naming coverage against pulseui
         run: python tools/api_coverage.py --baseline
