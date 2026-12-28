@@ -70,7 +70,7 @@ tokens.shape         # Shape   — radius_control, radius_card, spacing_*, borde
 ```python
 from pulsewidgets import ThemeManager, system_accent
 
-system_accent()                      # QColor('#0078d4'), or None off Windows
+system_accent()                      # QColor('#0078d4') on stock Windows, or None elsewhere
 ThemeManager.instance().follow_system_accent()
 ```
 

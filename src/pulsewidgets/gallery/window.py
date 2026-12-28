@@ -40,7 +40,7 @@ from .pages import (
 )
 from .style import shell_qss
 
-ACCENTS = ("#0078D4", "#5B8DEF", "#00B294", "#8B5CF6", "#FF6A00", "#C42B1C")
+ACCENTS = ("#009FAA", "#0078D4", "#5B8DEF", "#00B294", "#8B5CF6", "#FF6A00", "#C42B1C")
 
 # Sidebar sections, in the order they appear: (caption, page indices).
 SECTIONS = (

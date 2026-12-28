@@ -195,7 +195,7 @@ UI 线程：RepaintScheduler 33ms 合并 → widget.update()
 | border | `rgba(0,0,0,0.08)` | `rgba(255,255,255,0.08)` |
 | text | `#1A1A1A` | `#FFFFFF` |
 | text_secondary | `#5C5C5C` | `#A6A6A6` |
-| accent | `#0078D4` | `#60CDFF` |
+| accent | `#009FAA` | `#29F1FF` |
 | success | `#0F7B0F` | `#6CCB5F` |
 | warning | `#9D5D00` | `#FCE100` |
 | error | `#C42B1C` | `#FF99A4` |
@@ -204,8 +204,8 @@ UI 线程：RepaintScheduler 33ms 合并 → widget.update()
 
 系列色板（8 色，亮暗分别校准）：
 
-- Light：`#0078D4 #D83B01 #107C10 #6B3FA0 #00838F #C42B1C #8A6D00 #B04A8C`
-- Dark：`#4CC2FF #FF8C5A #6CCB5F #C08BFF #3CC7D0 #FF99A4 #FCE100 #FF8AD0`
+- Light：`#009FAA #D83B01 #107C10 #6B3FA0 #00838F #C42B1C #8A6D00 #B04A8C`
+- Dark：`#29F1FF #FF8C5A #6CCB5F #C08BFF #3CC7D0 #FF99A4 #FCE100 #FF8AD0`
 
 对比度：正文与背景、次级文字与卡片背景均满足 WCAG AA（≥4.5:1）；由测试断言。
 

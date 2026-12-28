@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-28
+
 ### Added
 
 - **pulseui spellings on the package root.** `from pulsewidgets import PushButton,
@@ -152,6 +154,13 @@ All notable changes to this project are documented here. The format follows
   indicator is `LampChip` (was `StatusLamp`, which now means the industrial lamp), the
   navigation panel is `NavigationSidebar`, the tab row type is `TabEntry` and the combo row
   type is `ComboEntry`.
+- **Default accent now matches `pulseui`:** `#009FAA` in the light theme, `#29F1FF` in the
+  dark one, with hover/pressed derived exactly the way pulseui derives them (`#00B7C3` /
+  `#008A94`, `#4FF3FF` / `#24D2DE`). `series[0]` follows suit, so a chart drawn with the
+  stock palette looks the same in both libraries — moving a project over changes the
+  package name and nothing else, colours included. `system_accent()` is unaffected: it
+  still reports the accent Windows is actually using, and `follow_system_accent()` still
+  overrides the default on purpose.
 
 ## [0.1.0] — 2026-12-24
 
@@ -183,5 +192,6 @@ First public release.
 - Packaging: PEP 621 metadata, PEP 561 `py.typed`, MIT license, GitHub Actions CI and
   trusted-publishing release workflow.
 
-[Unreleased]: https://github.com/eric-PHH/pulse-widgets/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/eric-PHH/pulse-widgets/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.2.0
 [0.1.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.1.0
