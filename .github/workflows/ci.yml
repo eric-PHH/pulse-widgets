@@ -35,10 +35,13 @@ jobs:
           python -m pip install -e ".[dev]"
 
       - name: Lint
-        run: python -m ruff check src tests
+        run: python -m ruff check src tests tools
 
       - name: Tests
         run: python -m pytest -q
+
+      - name: Naming coverage against pulseui
+        run: python tools/api_coverage.py --baseline
 
       - name: Performance guards
         run: python -m pytest -q -m slow

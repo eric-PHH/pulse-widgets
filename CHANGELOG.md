@@ -8,6 +8,24 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **pulseui spellings on the package root.** `from pulsewidgets import PushButton,
+  PrimaryPushButton, TransparentPushButton, ToolButton, TransparentToolButton, SwitchButton,
+  RoundMenu, TabWidget, BreadcrumbBar, FramelessMainWindow, Theme, setTheme, toggleTheme,
+  isDarkTheme, themeColor, setThemeColor` now all work, so moving from the PyQt5 sibling is a
+  one-word change in the import line — no call-site edits. Guaranteed by
+  `tests/test_naming_compat.py` and `tests/test_api_coverage.py`.
+- **`themeColor()` / `setThemeColor(color)`** and `save=` / `lazy=` keyword arguments on
+  `setTheme` / `toggleTheme`, matching `pulseui`'s signatures (both keyword arguments are
+  accepted and ignored: this package keeps no on-disk config).
+- **`src/pulsewidgets/theme/tokens.json` + `theme/spec.py`** — palette, series, radius,
+  spacing, typography and motion now live in one JSON file that the theme is built from.
+  `tests/test_token_spec.py` fails if a constant drifts from the file, and its `cross_lib`
+  block keeps `success` / `warning` / `error` byte-identical with pulseui's
+  `PulseSystemColor`.
+- **Coverage gate against pulseui** — `compat/pulseui_surface.json` (frozen copy of
+  `pulseui`'s `docs/api_snapshot.json`), `compat/coverage_baseline.json` and
+  `tools/api_coverage.py` (`--missing`, `--sync`, `--baseline`, `--json`). Current numbers:
+  36/291 class names, 5/21 module-level functions, 289/390 methods on shared classes.
 - `system_accent()` / `system_accent_hex()` — the accent colour Windows is currently
   using, read from `Explorer\Accent\AccentColorMenu` with the DWM registry value and
   `DwmGetColorizationColor()` as fallbacks. `None` on every other platform, no extra
@@ -118,6 +136,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `Theme` members now carry pulseui's values — `Theme.LIGHT.value == "Light"` instead of
+  `"light"`, so serialised themes and `pulseui`'s own enum compare equal.
+  `setTheme("dark")` / `setTheme(Theme.DARK)` behave exactly as before.
+- `tests/conftest.py` now guarantees a `QApplication` before any test runs; running
+  `tests/test_compat.py` on its own used to abort the process when a widget was built
+  without one.
 - The gallery sidebar is now the library's own `NavigationSidebar` (grouped into 实时监控 /
   图表 / 外壳与控件) instead of a `QListWidget`, so the gallery is a real consumer of the
   navigation it ships. The `QListWidget#nav` rules are gone from the shell stylesheet.

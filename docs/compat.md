@@ -13,28 +13,39 @@ tree.
 # before
 from pulseui import PushButton, PrimaryPushButton, SwitchButton, setTheme, Theme
 
-# after — one import line per module
-from pulsewidgets.compat import PushButton, PrimaryPushButton, SwitchButton, setTheme, Theme
+# after — the package name changes, nothing else does
+from pulsewidgets import PushButton, PrimaryPushButton, SwitchButton, setTheme, Theme
 ```
 
-The promise is machine-checked. `compat/target_api.json` lists every name and method this
-package guarantees, and `tests/test_api_parity.py` fails the build when one of them disappears.
-To see how the table relates to the PyQt5 tree:
+`pulseui` owns the naming; this package mirrors it, including enum *values*
+(`Theme.LIGHT == "Light"`, not `"light"`) and the `save=` / `lazy=` keyword arguments that
+`setTheme` / `toggleTheme` accept there.
+
+The promise is machine-checked twice:
+
+- `compat/target_api.json` lists every name and method this package guarantees, and
+  `tests/test_api_parity.py` fails the build when one of them disappears.
+- `tests/test_api_coverage.py` asserts those names import **from the package root**, and
+  that coverage against the full `pulseui` surface never regresses
+  (`compat/coverage_baseline.json`).
 
 ```
-python tools/api_parity.py --scan ../pulseui
+python tools/api_coverage.py                    # coverage report
+python tools/api_coverage.py --missing          # every pulseui name we do not serve yet
+python tools/api_coverage.py --sync ../docs/api_snapshot.json    # refresh the frozen surface
+python tools/api_parity.py --scan ../pulseui                     # AST-level comparison
 ```
 
 ## Name map
 
 | `pulseui` | here | notes |
 |---|---|---|
-| `PushButton` | `compat.PushButton` | `Button` with `kind="secondary"` |
-| `PrimaryPushButton` | `compat.PrimaryPushButton` | `kind="primary"` |
-| `TransparentPushButton` | `compat.TransparentPushButton` | `kind="subtle"` |
-| `ToolButton` | `compat.ToolButton` | `IconButton` |
-| `TransparentToolButton` | `compat.TransparentToolButton` | `IconButton` |
-| `SwitchButton` | `compat.SwitchButton` | `checkedChanged` mirrors `toggled` |
+| `PushButton` | `PushButton` | `Button` with `kind="secondary"` |
+| `PrimaryPushButton` | `PrimaryPushButton` | `kind="primary"` |
+| `TransparentPushButton` | `TransparentPushButton` | `kind="subtle"` |
+| `ToolButton` | `ToolButton` | `IconButton` |
+| `TransparentToolButton` | `TransparentToolButton` | `IconButton` |
+| `SwitchButton` | `SwitchButton` | `checkedChanged` mirrors `toggled` |
 | `CheckBox` / `RadioButton` | same names | `isChecked` / `setChecked` / `text` / `setText` |
 | `ComboBox` | same name | `addItem(text, data, enabled)`, `item(index)` returns a `ComboEntry` |
 | `LineEdit` | same name | `setError` / `isError` alias `set_error` / `is_error` |
@@ -42,11 +53,12 @@ python tools/api_parity.py --scan ../pulseui
 | `InfoBar` | same name | `info` / `success` / `warning` / `error` / `new` map onto `show_in` |
 | `ProgressBar` | same name | `setVal` / `getVal` / `pause` / `resume` / `error` added |
 | `ProgressRing` | same name | `setValue` / `value` |
-| `RoundMenu` | `compat.RoundMenu` | `Menu`; `addAction` / `addSeparator` / `addMenu` / `exec` |
-| `TabWidget` | `compat.TabWidget` | `TabView`; `addPage(widget, label, icon, routeKey)` |
-| `BreadcrumbBar` | `compat.BreadcrumbBar` | `Breadcrumb`; `addItem(routeKey, text)`, `setCurrentItem` |
-| `FramelessMainWindow` | `compat.FramelessMainWindow` | `FramelessWindow` |
-| `Theme`, `setTheme`, `theme`, `toggleTheme`, `isDarkTheme` | `compat` | thin layer over `ThemeManager` |
+| `RoundMenu` | `RoundMenu` | `Menu`; `addAction` / `addSeparator` / `addMenu` / `exec` |
+| `TabWidget` | `TabWidget` | `TabView`; `addPage(widget, label, icon, routeKey)` |
+| `BreadcrumbBar` | `BreadcrumbBar` | `Breadcrumb`; `addItem(routeKey, text)`, `setCurrentItem` |
+| `FramelessMainWindow` | `FramelessMainWindow` | `FramelessWindow`; exported flat by `pulseui` since 0.3.2 |
+| `Theme`, `setTheme`, `theme`, `toggleTheme`, `isDarkTheme` | same names | thin layer over `ThemeManager`; `save=` / `lazy=` accepted and ignored |
+| `themeColor`, `setThemeColor` | same names | `QColor` accent getter/setter over `ThemeManager.set_accent` |
 | `StatusLamp`, `SignalTower`, `BarMeter`, `TankGauge`, `DialGauge`, `TrendChart` | `pulsewidgets.widgets.industrial` | same signatures, same `LampState` enum |
 | `CardWidget` / `SimpleCardWidget` / `HeaderCardWidget` | same names | `setClickEnabled` / `setBorderRadius` / `setShadowEnabled` / `title` |
 | `InfoBadge` | same name | `make` / `info` / `success` / `attension` / `warning` / `error` / `custom`, `attach_to` |

@@ -18,6 +18,21 @@ pulse-widgets        # or: python -m pulsewidgets.gallery
 
 ---
 
+## Same names, different license
+
+`pulseui` (`pulse-ui-pyqt`) is the author's PyQt5 sibling: same class names, same method
+names, same `Theme` values — GPL-3.0-or-later because PyQt5 is. This package is the MIT /
+PySide6 twin, drawn independently (no code, QSS or icons copied from the GPL tree).
+
+```python
+from pulseui import PushButton, PrimaryPushButton, SwitchButton, setTheme, themeColor
+from pulsewidgets import PushButton, PrimaryPushButton, SwitchButton, setTheme, themeColor
+```
+
+Changing the package name is the whole migration. `pulseui` owns the naming (`docs/naming.md`
+in the sibling repository); this package mirrors it, and CI enforces both the promise
+(`compat/target_api.json`) and coverage (`tools/api_coverage.py --baseline`).
+
 ## Why another widget library?
 
 Most Qt dashboard code ends up as a pile of QSS files, pixmap icons and per-widget theme

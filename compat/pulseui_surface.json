@@ -1,0 +1,6125 @@
+{
+  "schema": 1,
+  "package": "pulseui",
+  "version": "0.3.2",
+  "modules": 131,
+  "root_names": [
+    "AMTimePicker",
+    "AcrylicBrush",
+    "AcrylicCheckableMenu",
+    "AcrylicCheckableSystemTrayMenu",
+    "AcrylicComboBox",
+    "AcrylicComboBoxSettingCard",
+    "AcrylicEditableComboBox",
+    "AcrylicFlyout",
+    "AcrylicFlyoutView",
+    "AcrylicFlyoutViewBase",
+    "AcrylicLineEdit",
+    "AcrylicLineEditBase",
+    "AcrylicLineEditMenu",
+    "AcrylicMenu",
+    "AcrylicSearchLineEdit",
+    "AcrylicSystemTrayMenu",
+    "AcrylicToolTip",
+    "AcrylicToolTipFilter",
+    "AcrylicWidget",
+    "Action",
+    "AdaptiveFlowLayout",
+    "AvatarWidget",
+    "BarMeter",
+    "BodyLabel",
+    "BoolValidator",
+    "BreadcrumbBar",
+    "BreadcrumbItem",
+    "CHANNEL_COLORS",
+    "CalendarPicker",
+    "CaptionLabel",
+    "CardGroupWidget",
+    "CardWidget",
+    "CheckBox",
+    "CheckableMenu",
+    "CheckableSystemTrayMenu",
+    "ClickableSlider",
+    "ColorConfigItem",
+    "ColorDialog",
+    "ColorPickerButton",
+    "ColorSerializer",
+    "ColorSettingCard",
+    "ColorValidator",
+    "ComboBox",
+    "ComboBoxSettingCard",
+    "CommandBar",
+    "CommandBarView",
+    "CommandButton",
+    "CompactDateEdit",
+    "CompactDateTimeEdit",
+    "CompactDoubleSpinBox",
+    "CompactSpinBox",
+    "CompactTimeEdit",
+    "ConfigItem",
+    "ConfigSerializer",
+    "ConfigValidator",
+    "CustomColorSettingCard",
+    "CustomStyleSheet",
+    "CycleListWidget",
+    "DWMMenu",
+    "DateEdit",
+    "DatePicker",
+    "DatePickerBase",
+    "DateTimeEdit",
+    "DialGauge",
+    "Dialog",
+    "DisplayLabel",
+    "DotInfoBadge",
+    "DoubleSpinBox",
+    "DrillInTransitionStackedWidget",
+    "DropDownPushButton",
+    "DropDownToolButton",
+    "EditableComboBox",
+    "EditableModelComboBox",
+    "ElevatedCardWidget",
+    "EntranceTransitionStackedWidget",
+    "EnumSerializer",
+    "ExpandGroupSettingCard",
+    "ExpandLayout",
+    "ExpandSettingCard",
+    "FastCalendarPicker",
+    "FlipImageDelegate",
+    "FlipView",
+    "FlowLayout",
+    "Flyout",
+    "FlyoutAnimationManager",
+    "FlyoutAnimationType",
+    "FlyoutView",
+    "FlyoutViewBase",
+    "FolderListDialog",
+    "FolderListSettingCard",
+    "FolderListValidator",
+    "FolderValidator",
+    "FramelessDialog",
+    "FramelessMainWindow",
+    "FramelessWindow",
+    "GroupHeaderCardWidget",
+    "HeaderCardWidget",
+    "HollowHandleStyle",
+    "HorizontalFlipView",
+    "HorizontalPipsPager",
+    "HorizontalSeparator",
+    "HyperlinkButton",
+    "HyperlinkCard",
+    "HyperlinkLabel",
+    "Icon",
+    "IconInfoBadge",
+    "IconWidget",
+    "ImageLabel",
+    "IndeterminateProgressBar",
+    "IndeterminateProgressRing",
+    "IndicatorMenuItemDelegate",
+    "IndicatorPosition",
+    "IndustrialWidget",
+    "InfoBadge",
+    "InfoBadgeManager",
+    "InfoBadgePosition",
+    "InfoBar",
+    "InfoBarIcon",
+    "InfoBarManager",
+    "InfoBarPosition",
+    "InfoLevel",
+    "LampState",
+    "LargeTitleLabel",
+    "LineEdit",
+    "LineEditButton",
+    "LineEditMenu",
+    "ListItemDelegate",
+    "ListView",
+    "ListWidget",
+    "MSPulseTitleBar",
+    "MSPulseWindow",
+    "MaskDialogBase",
+    "MediaPlayBarButton",
+    "MediaPlayer",
+    "MediaPlayerBase",
+    "MenuAnimationManager",
+    "MenuAnimationType",
+    "MenuIndicatorType",
+    "MenuItemDelegate",
+    "MessageBox",
+    "MessageBoxBase",
+    "MessageDialog",
+    "ModelComboBox",
+    "NavigationAvatarWidget",
+    "NavigationBar",
+    "NavigationBarPushButton",
+    "NavigationDisplayMode",
+    "NavigationInterface",
+    "NavigationItemHeader",
+    "NavigationItemPosition",
+    "NavigationPanel",
+    "NavigationPushButton",
+    "NavigationSeparator",
+    "NavigationToolButton",
+    "NavigationTreeWidget",
+    "NavigationTreeWidgetBase",
+    "NavigationUserCard",
+    "NavigationWidget",
+    "OpacityAniStackedWidget",
+    "OptionsConfigItem",
+    "OptionsSettingCard",
+    "OptionsValidator",
+    "PasswordLineEdit",
+    "PickerBase",
+    "PickerColumnFormatter",
+    "PickerPanel",
+    "PillPushButton",
+    "PillToolButton",
+    "PipsPager",
+    "PipsScrollButtonDisplayMode",
+    "Pivot",
+    "PivotItem",
+    "PixmapLabel",
+    "PlainTextEdit",
+    "PopUpAniStackedWidget",
+    "PopupTeachingTip",
+    "PrimaryDropDownPushButton",
+    "PrimaryDropDownToolButton",
+    "PrimaryPushButton",
+    "PrimaryPushSettingCard",
+    "PrimarySplitPushButton",
+    "PrimarySplitToolButton",
+    "PrimaryToolButton",
+    "ProgressBar",
+    "ProgressRing",
+    "PulseBackgroundTheme",
+    "PulseFontIconBase",
+    "PulseIcon",
+    "PulseIconBase",
+    "PulseLabelBase",
+    "PulseStyleSheet",
+    "PulseSystemColor",
+    "PulseThemeColor",
+    "PulseTitleBar",
+    "PulseTitleBarButton",
+    "PulseTranslator",
+    "PulseWidget",
+    "PulseWidgetTitleBar",
+    "PulseWindow",
+    "PushButton",
+    "PushSettingCard",
+    "QConfig",
+    "RadioButton",
+    "RangeConfigItem",
+    "RangeSettingCard",
+    "RangeValidator",
+    "RoundMenu",
+    "Router",
+    "STATE_COLORS",
+    "STATE_LABELS",
+    "ScrollArea",
+    "ScrollBar",
+    "ScrollBarHandleDisplayMode",
+    "SearchLineEdit",
+    "SegmentedItem",
+    "SegmentedToggleToolItem",
+    "SegmentedToggleToolWidget",
+    "SegmentedToolItem",
+    "SegmentedToolWidget",
+    "SegmentedWidget",
+    "SettingCard",
+    "SettingCardGroup",
+    "ShortcutMenuItemDelegate",
+    "SignalTower",
+    "SimpleCardWidget",
+    "SimpleExpandGroupSettingCard",
+    "SimpleMediaPlayBar",
+    "SingleDirectionScrollArea",
+    "Slider",
+    "SmoothMode",
+    "SmoothScroll",
+    "SmoothScrollArea",
+    "SmoothScrollBar",
+    "SmoothScrollDelegate",
+    "SpinBox",
+    "SplashScreen",
+    "SplitPulseWindow",
+    "SplitPushButton",
+    "SplitTitleBar",
+    "SplitToolButton",
+    "SplitWidgetBase",
+    "StandardMediaPlayBar",
+    "StateToolTip",
+    "StatusLamp",
+    "StrongBodyLabel",
+    "StyleSheetBase",
+    "StyleSheetCompose",
+    "StyleSheetFile",
+    "SubtitleLabel",
+    "SwitchButton",
+    "SwitchSettingCard",
+    "SystemThemeListener",
+    "SystemTrayMenu",
+    "TabBar",
+    "TabCloseButtonDisplayMode",
+    "TabItem",
+    "TabWidget",
+    "TableItemDelegate",
+    "TableView",
+    "TableWidget",
+    "TankGauge",
+    "TeachingTip",
+    "TeachingTipTailPosition",
+    "TeachingTipView",
+    "TextBrowser",
+    "TextEdit",
+    "TextWrap",
+    "Theme",
+    "ThemeColor",
+    "TimeEdit",
+    "TimePicker",
+    "TitleLabel",
+    "ToggleButton",
+    "TogglePushButton",
+    "ToggleToolButton",
+    "ToolButton",
+    "ToolTip",
+    "ToolTipFilter",
+    "ToolTipPosition",
+    "TransitionStackedWidget",
+    "TransparentDropDownPushButton",
+    "TransparentDropDownToolButton",
+    "TransparentPushButton",
+    "TransparentTogglePushButton",
+    "TransparentToggleToolButton",
+    "TransparentToolButton",
+    "TreeItemDelegate",
+    "TreeView",
+    "TreeWidget",
+    "TrendChart",
+    "VBoxLayout",
+    "VerticalFlipView",
+    "VerticalPipsPager",
+    "VerticalSeparator",
+    "VideoWidget",
+    "ZhDatePicker",
+    "applyThemeColor",
+    "drawIcon",
+    "drawSvgIcon",
+    "fontFamilies",
+    "fontStyleSheet",
+    "getFont",
+    "getIconColor",
+    "getStyleSheet",
+    "isDarkTheme",
+    "isDarkThemeMode",
+    "qconfig",
+    "qrouter",
+    "renderQss",
+    "resource",
+    "setCustomStyleSheet",
+    "setFont",
+    "setFontFamilies",
+    "setStyleSheet",
+    "setTheme",
+    "setThemeColor",
+    "stateColor",
+    "theme",
+    "themeColor",
+    "toggleTheme",
+    "writeSvg"
+  ],
+  "root_classes": [
+    "AMTimePicker",
+    "AcrylicBrush",
+    "AcrylicCheckableMenu",
+    "AcrylicCheckableSystemTrayMenu",
+    "AcrylicComboBox",
+    "AcrylicComboBoxSettingCard",
+    "AcrylicEditableComboBox",
+    "AcrylicFlyout",
+    "AcrylicFlyoutView",
+    "AcrylicFlyoutViewBase",
+    "AcrylicLineEdit",
+    "AcrylicLineEditBase",
+    "AcrylicLineEditMenu",
+    "AcrylicMenu",
+    "AcrylicSearchLineEdit",
+    "AcrylicSystemTrayMenu",
+    "AcrylicToolTip",
+    "AcrylicToolTipFilter",
+    "AcrylicWidget",
+    "Action",
+    "AdaptiveFlowLayout",
+    "AvatarWidget",
+    "BarMeter",
+    "BodyLabel",
+    "BoolValidator",
+    "BreadcrumbBar",
+    "BreadcrumbItem",
+    "CalendarPicker",
+    "CaptionLabel",
+    "CardGroupWidget",
+    "CardWidget",
+    "CheckBox",
+    "CheckableMenu",
+    "CheckableSystemTrayMenu",
+    "ClickableSlider",
+    "ColorConfigItem",
+    "ColorDialog",
+    "ColorPickerButton",
+    "ColorSerializer",
+    "ColorSettingCard",
+    "ColorValidator",
+    "ComboBox",
+    "ComboBoxSettingCard",
+    "CommandBar",
+    "CommandBarView",
+    "CommandButton",
+    "CompactDateEdit",
+    "CompactDateTimeEdit",
+    "CompactDoubleSpinBox",
+    "CompactSpinBox",
+    "CompactTimeEdit",
+    "ConfigItem",
+    "ConfigSerializer",
+    "ConfigValidator",
+    "CustomColorSettingCard",
+    "CustomStyleSheet",
+    "CycleListWidget",
+    "DWMMenu",
+    "DateEdit",
+    "DatePicker",
+    "DatePickerBase",
+    "DateTimeEdit",
+    "DialGauge",
+    "Dialog",
+    "DisplayLabel",
+    "DotInfoBadge",
+    "DoubleSpinBox",
+    "DrillInTransitionStackedWidget",
+    "DropDownPushButton",
+    "DropDownToolButton",
+    "EditableComboBox",
+    "EditableModelComboBox",
+    "ElevatedCardWidget",
+    "EntranceTransitionStackedWidget",
+    "EnumSerializer",
+    "ExpandGroupSettingCard",
+    "ExpandLayout",
+    "ExpandSettingCard",
+    "FastCalendarPicker",
+    "FlipImageDelegate",
+    "FlipView",
+    "FlowLayout",
+    "Flyout",
+    "FlyoutAnimationManager",
+    "FlyoutAnimationType",
+    "FlyoutView",
+    "FlyoutViewBase",
+    "FolderListDialog",
+    "FolderListSettingCard",
+    "FolderListValidator",
+    "FolderValidator",
+    "FramelessDialog",
+    "FramelessMainWindow",
+    "GroupHeaderCardWidget",
+    "HeaderCardWidget",
+    "HollowHandleStyle",
+    "HorizontalFlipView",
+    "HorizontalPipsPager",
+    "HorizontalSeparator",
+    "HyperlinkButton",
+    "HyperlinkCard",
+    "HyperlinkLabel",
+    "Icon",
+    "IconInfoBadge",
+    "IconWidget",
+    "ImageLabel",
+    "IndeterminateProgressBar",
+    "IndeterminateProgressRing",
+    "IndicatorMenuItemDelegate",
+    "IndicatorPosition",
+    "IndustrialWidget",
+    "InfoBadge",
+    "InfoBadgeManager",
+    "InfoBadgePosition",
+    "InfoBar",
+    "InfoBarIcon",
+    "InfoBarManager",
+    "InfoBarPosition",
+    "InfoLevel",
+    "LampState",
+    "LargeTitleLabel",
+    "LineEdit",
+    "LineEditButton",
+    "LineEditMenu",
+    "ListItemDelegate",
+    "ListView",
+    "ListWidget",
+    "MSPulseTitleBar",
+    "MSPulseWindow",
+    "MaskDialogBase",
+    "MediaPlayBarButton",
+    "MediaPlayer",
+    "MediaPlayerBase",
+    "MenuAnimationManager",
+    "MenuAnimationType",
+    "MenuIndicatorType",
+    "MenuItemDelegate",
+    "MessageBox",
+    "MessageBoxBase",
+    "MessageDialog",
+    "ModelComboBox",
+    "NavigationAvatarWidget",
+    "NavigationBar",
+    "NavigationBarPushButton",
+    "NavigationDisplayMode",
+    "NavigationInterface",
+    "NavigationItemHeader",
+    "NavigationItemPosition",
+    "NavigationPanel",
+    "NavigationPushButton",
+    "NavigationSeparator",
+    "NavigationToolButton",
+    "NavigationTreeWidget",
+    "NavigationTreeWidgetBase",
+    "NavigationUserCard",
+    "NavigationWidget",
+    "OpacityAniStackedWidget",
+    "OptionsConfigItem",
+    "OptionsSettingCard",
+    "OptionsValidator",
+    "PasswordLineEdit",
+    "PickerBase",
+    "PickerColumnFormatter",
+    "PickerPanel",
+    "PillPushButton",
+    "PillToolButton",
+    "PipsPager",
+    "PipsScrollButtonDisplayMode",
+    "Pivot",
+    "PivotItem",
+    "PixmapLabel",
+    "PlainTextEdit",
+    "PopUpAniStackedWidget",
+    "PopupTeachingTip",
+    "PrimaryDropDownPushButton",
+    "PrimaryDropDownToolButton",
+    "PrimaryPushButton",
+    "PrimaryPushSettingCard",
+    "PrimarySplitPushButton",
+    "PrimarySplitToolButton",
+    "PrimaryToolButton",
+    "ProgressBar",
+    "ProgressRing",
+    "PulseBackgroundTheme",
+    "PulseFontIconBase",
+    "PulseIcon",
+    "PulseIconBase",
+    "PulseLabelBase",
+    "PulseStyleSheet",
+    "PulseSystemColor",
+    "PulseThemeColor",
+    "PulseTitleBar",
+    "PulseTitleBarButton",
+    "PulseTranslator",
+    "PulseWidget",
+    "PulseWidgetTitleBar",
+    "PulseWindow",
+    "PushButton",
+    "PushSettingCard",
+    "QConfig",
+    "RadioButton",
+    "RangeConfigItem",
+    "RangeSettingCard",
+    "RangeValidator",
+    "RoundMenu",
+    "Router",
+    "ScrollArea",
+    "ScrollBar",
+    "ScrollBarHandleDisplayMode",
+    "SearchLineEdit",
+    "SegmentedItem",
+    "SegmentedToggleToolItem",
+    "SegmentedToggleToolWidget",
+    "SegmentedToolItem",
+    "SegmentedToolWidget",
+    "SegmentedWidget",
+    "SettingCard",
+    "SettingCardGroup",
+    "ShortcutMenuItemDelegate",
+    "SignalTower",
+    "SimpleCardWidget",
+    "SimpleExpandGroupSettingCard",
+    "SimpleMediaPlayBar",
+    "SingleDirectionScrollArea",
+    "Slider",
+    "SmoothMode",
+    "SmoothScroll",
+    "SmoothScrollArea",
+    "SmoothScrollBar",
+    "SmoothScrollDelegate",
+    "SpinBox",
+    "SplashScreen",
+    "SplitPulseWindow",
+    "SplitPushButton",
+    "SplitTitleBar",
+    "SplitToolButton",
+    "SplitWidgetBase",
+    "StandardMediaPlayBar",
+    "StateToolTip",
+    "StatusLamp",
+    "StrongBodyLabel",
+    "StyleSheetBase",
+    "StyleSheetCompose",
+    "StyleSheetFile",
+    "SubtitleLabel",
+    "SwitchButton",
+    "SwitchSettingCard",
+    "SystemThemeListener",
+    "SystemTrayMenu",
+    "TabBar",
+    "TabCloseButtonDisplayMode",
+    "TabItem",
+    "TabWidget",
+    "TableItemDelegate",
+    "TableView",
+    "TableWidget",
+    "TankGauge",
+    "TeachingTip",
+    "TeachingTipTailPosition",
+    "TeachingTipView",
+    "TextBrowser",
+    "TextEdit",
+    "TextWrap",
+    "Theme",
+    "ThemeColor",
+    "TimeEdit",
+    "TimePicker",
+    "TitleLabel",
+    "ToggleButton",
+    "ToggleToolButton",
+    "ToolButton",
+    "ToolTip",
+    "ToolTipFilter",
+    "ToolTipPosition",
+    "TransitionStackedWidget",
+    "TransparentDropDownPushButton",
+    "TransparentDropDownToolButton",
+    "TransparentPushButton",
+    "TransparentTogglePushButton",
+    "TransparentToggleToolButton",
+    "TransparentToolButton",
+    "TreeItemDelegate",
+    "TreeView",
+    "TreeWidget",
+    "TrendChart",
+    "VBoxLayout",
+    "VerticalFlipView",
+    "VerticalPipsPager",
+    "VerticalSeparator",
+    "VideoWidget",
+    "ZhDatePicker"
+  ],
+  "root_functions": [
+    "applyThemeColor",
+    "drawIcon",
+    "drawSvgIcon",
+    "fontFamilies",
+    "fontStyleSheet",
+    "getFont",
+    "getIconColor",
+    "getStyleSheet",
+    "isDarkTheme",
+    "isDarkThemeMode",
+    "renderQss",
+    "setCustomStyleSheet",
+    "setFont",
+    "setFontFamilies",
+    "setStyleSheet",
+    "setTheme",
+    "setThemeColor",
+    "stateColor",
+    "theme",
+    "themeColor",
+    "toggleTheme",
+    "writeSvg"
+  ],
+  "classes": {
+    "ACCENT_POLICY": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "ACCENT_STATE": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": [
+        "ACCENT_DISABLED",
+        "ACCENT_ENABLE_ACRYLICBLURBEHIND",
+        "ACCENT_ENABLE_BLURBEHIND",
+        "ACCENT_ENABLE_GRADIENT",
+        "ACCENT_ENABLE_HOSTBACKDROP",
+        "ACCENT_ENABLE_TRANSPARENTGRADIENT",
+        "ACCENT_INVALID_STATE"
+      ]
+    },
+    "AMHourFormatter": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "encode"
+      ]
+    },
+    "AMPMFormatter": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "encode"
+      ]
+    },
+    "AMTimePicker": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "getTime",
+        "isSecondVisible",
+        "panelInitialValue",
+        "secondVisible",
+        "setSecondVisible",
+        "setTime",
+        "time"
+      ]
+    },
+    "APPBARDATA": {
+      "module": "window/frameless/utils/win32_utils.py",
+      "methods": []
+    },
+    "AcrylicBrush": {
+      "module": "widgets/feedback/acrylic/acrylic_label.py",
+      "methods": [
+        "grabImage",
+        "isAvailable",
+        "paint",
+        "setBlurPicSize",
+        "setBlurRadius",
+        "setClipPath",
+        "setImage",
+        "setLuminosityColor",
+        "setTintColor",
+        "textureImage"
+      ]
+    },
+    "AcrylicCheckableMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": []
+    },
+    "AcrylicCheckableSystemTrayMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "showEvent"
+      ]
+    },
+    "AcrylicComboBox": {
+      "module": "widgets/feedback/acrylic/acrylic_combo_box.py",
+      "methods": []
+    },
+    "AcrylicComboBoxMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_combo_box.py",
+      "methods": []
+    },
+    "AcrylicComboBoxSettingCard": {
+      "module": "widgets/feedback/acrylic/acrylic_combo_box.py",
+      "methods": [
+        "setValue"
+      ]
+    },
+    "AcrylicComboMenuActionListWidget": {
+      "module": "widgets/feedback/acrylic/acrylic_combo_box.py",
+      "methods": []
+    },
+    "AcrylicCompleterMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "setItems"
+      ]
+    },
+    "AcrylicCompleterMenuActionListWidget": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "clipPath"
+      ]
+    },
+    "AcrylicEditableComboBox": {
+      "module": "widgets/feedback/acrylic/acrylic_combo_box.py",
+      "methods": []
+    },
+    "AcrylicFlyout": {
+      "module": "widgets/feedback/acrylic/acrylic_flyout.py",
+      "methods": [
+        "create",
+        "exec"
+      ]
+    },
+    "AcrylicFlyoutView": {
+      "module": "widgets/feedback/acrylic/acrylic_flyout.py",
+      "methods": [
+        "acrylicClipPath",
+        "paintEvent"
+      ]
+    },
+    "AcrylicFlyoutViewBase": {
+      "module": "widgets/feedback/acrylic/acrylic_flyout.py",
+      "methods": [
+        "acrylicClipPath",
+        "paintEvent"
+      ]
+    },
+    "AcrylicLabel": {
+      "module": "widgets/feedback/acrylic/acrylic_label.py",
+      "methods": [
+        "resizeEvent",
+        "setImage",
+        "setTintColor"
+      ]
+    },
+    "AcrylicLineEdit": {
+      "module": "widgets/feedback/acrylic/acrylic_line_edit.py",
+      "methods": []
+    },
+    "AcrylicLineEditBase": {
+      "module": "widgets/feedback/acrylic/acrylic_line_edit.py",
+      "methods": [
+        "contextMenuEvent",
+        "setCompleter"
+      ]
+    },
+    "AcrylicLineEditMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": []
+    },
+    "AcrylicMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": []
+    },
+    "AcrylicMenuActionListWidget": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "addItem",
+        "clipPath",
+        "createPlaceholderItem",
+        "paintEvent",
+        "setItemHeight"
+      ]
+    },
+    "AcrylicMenuBase": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "exec",
+        "setUpMenu"
+      ]
+    },
+    "AcrylicSearchLineEdit": {
+      "module": "widgets/feedback/acrylic/acrylic_line_edit.py",
+      "methods": []
+    },
+    "AcrylicSystemTrayMenu": {
+      "module": "widgets/feedback/acrylic/acrylic_menu.py",
+      "methods": [
+        "showEvent"
+      ]
+    },
+    "AcrylicTextureLabel": {
+      "module": "widgets/feedback/acrylic/acrylic_label.py",
+      "methods": [
+        "paintEvent",
+        "setTintColor"
+      ]
+    },
+    "AcrylicToolTip": {
+      "module": "widgets/feedback/acrylic/acrylic_tool_tip.py",
+      "methods": [
+        "showEvent"
+      ]
+    },
+    "AcrylicToolTipContainer": {
+      "module": "widgets/feedback/acrylic/acrylic_tool_tip.py",
+      "methods": [
+        "acrylicClipPath"
+      ]
+    },
+    "AcrylicToolTipFilter": {
+      "module": "widgets/feedback/acrylic/acrylic_tool_tip.py",
+      "methods": []
+    },
+    "AcrylicWidget": {
+      "module": "widgets/feedback/acrylic/acrylic_widget.py",
+      "methods": [
+        "acrylicClipPath",
+        "paintEvent"
+      ]
+    },
+    "AcrylicWindow": {
+      "module": "window/frameless/mac/__init__.py",
+      "methods": [
+        "closeEvent",
+        "event",
+        "nativeEvent",
+        "updateFrameless"
+      ]
+    },
+    "Action": {
+      "module": "icons/icon.py",
+      "methods": [
+        "icon",
+        "setIcon"
+      ]
+    },
+    "AdaptiveFlowLayout": {
+      "module": "widgets/container/layout/flow_layout.py",
+      "methods": [
+        "setWidgetMaximumWidth",
+        "setWidgetMinimumWidth",
+        "widgetMaximumWidth",
+        "widgetMinimumWidth"
+      ]
+    },
+    "AdaptiveSmoothScrollEngine": {
+      "module": "anim/smooth_scroll.py",
+      "methods": [
+        "setSmoothMode",
+        "wheelEvent"
+      ]
+    },
+    "AddFolderCard": {
+      "module": "widgets/feedback/dialog_box/folder_list_dialog.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "AngleObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "angle",
+        "getValue",
+        "setValue"
+      ]
+    },
+    "AnimationBase": {
+      "module": "anim/animation.py",
+      "methods": [
+        "eventFilter"
+      ]
+    },
+    "ArrowButton": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "paintEvent",
+        "setDarkColor",
+        "setLightColor",
+        "setOpacity"
+      ]
+    },
+    "AvatarWidget": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getRadius",
+        "paintEvent",
+        "radius",
+        "setBackgroundColor",
+        "setImage",
+        "setRadius"
+      ]
+    },
+    "BackgroundAnimationWidget": {
+      "module": "anim/animation.py",
+      "methods": [
+        "backgroundColor",
+        "enterEvent",
+        "eventFilter",
+        "focusInEvent",
+        "getBackgroundColor",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "setBackgroundColor"
+      ]
+    },
+    "BackgroundColorObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "backgroundColor"
+      ]
+    },
+    "BarMeter": {
+      "module": "widgets/industrial/bar_meter.py",
+      "methods": [
+        "barHeight",
+        "clearPeak",
+        "decimals",
+        "isPeakVisible",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "paintEvent",
+        "peak",
+        "setBarHeight",
+        "setDecimals",
+        "setPeakVisible",
+        "setRange",
+        "setText",
+        "setThreshold",
+        "setUnit",
+        "setValue",
+        "sizeHint",
+        "text",
+        "threshold",
+        "unit",
+        "value"
+      ]
+    },
+    "BlurCoverThread": {
+      "module": "widgets/feedback/acrylic/acrylic_label.py",
+      "methods": [
+        "blur",
+        "blurFinished",
+        "run"
+      ]
+    },
+    "BodyLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "BoolValidator": {
+      "module": "core/config.py",
+      "methods": []
+    },
+    "BottomInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "BottomLeftInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "BottomLeftInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "BottomLeftTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw"
+      ]
+    },
+    "BottomLeftToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "BottomRightInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "BottomRightInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "BottomRightTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw"
+      ]
+    },
+    "BottomRightToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "BottomTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "doLayout",
+        "draw"
+      ]
+    },
+    "BottomToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "BreadcrumbBar": {
+      "module": "widgets/nav/breadcrumb.py",
+      "methods": [
+        "addItem",
+        "clear",
+        "count",
+        "currentIndex",
+        "currentIndexChanged",
+        "currentItem",
+        "currentItemChanged",
+        "getSpacing",
+        "isElideVisible",
+        "item",
+        "itemAt",
+        "popItem",
+        "resizeEvent",
+        "setCurrentIndex",
+        "setCurrentItem",
+        "setFont",
+        "setItemText",
+        "setSpacing",
+        "spacing",
+        "updateGeometry"
+      ]
+    },
+    "BreadcrumbItem": {
+      "module": "widgets/nav/breadcrumb.py",
+      "methods": [
+        "isRoot",
+        "paintEvent",
+        "setFont",
+        "setSelected",
+        "setSpacing",
+        "setText"
+      ]
+    },
+    "BreadcrumbWidget": {
+      "module": "widgets/nav/breadcrumb.py",
+      "methods": [
+        "clicked",
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent"
+      ]
+    },
+    "BrightnessSlider": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "colorChanged",
+        "setColor"
+      ]
+    },
+    "CalendarPicker": {
+      "module": "widgets/datetime/calendar_picker.py",
+      "methods": [
+        "date",
+        "dateChanged",
+        "dateFormat",
+        "getDate",
+        "getDateFormat",
+        "isRestEnabled",
+        "paintEvent",
+        "reset",
+        "setDate",
+        "setDateFormat",
+        "setResetEnabled"
+      ]
+    },
+    "CalendarView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "dateChanged",
+        "exec",
+        "isRestEnabled",
+        "resetted",
+        "setDate",
+        "setResetEnabled",
+        "setShadowEffect"
+      ]
+    },
+    "CalendarViewBase": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageDate",
+        "isResetEnabled",
+        "itemClicked",
+        "resetted",
+        "setDate",
+        "setResetEnabled",
+        "setScrollView",
+        "setTitle",
+        "titleClicked"
+      ]
+    },
+    "CaptionLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "CardGroupWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "addWidget",
+        "content",
+        "icon",
+        "isSeparatorVisible",
+        "setContent",
+        "setIcon",
+        "setIconSize",
+        "setSeparatorVisible",
+        "setTitle",
+        "title"
+      ]
+    },
+    "CardSeparator": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "CardWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "borderRadius",
+        "clicked",
+        "getBorderRadius",
+        "isClickEnabled",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setBorderRadius",
+        "setClickEnabled"
+      ]
+    },
+    "CharType": {
+      "module": "core/auto_wrap.py",
+      "methods": [
+        "ASIAN",
+        "LATIN",
+        "SPACE"
+      ]
+    },
+    "CheckBox": {
+      "module": "widgets/basic/check_box.py",
+      "methods": [
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setCheckedColor",
+        "setTextColor"
+      ]
+    },
+    "CheckBoxIcon": {
+      "module": "widgets/basic/check_box.py",
+      "methods": [
+        "ACCEPT",
+        "PARTIAL_ACCEPT",
+        "path"
+      ]
+    },
+    "CheckBoxState": {
+      "module": "widgets/basic/check_box.py",
+      "methods": [
+        "CHECKED",
+        "CHECKED_DISABLED",
+        "CHECKED_HOVER",
+        "CHECKED_PRESSED",
+        "DISABLED",
+        "HOVER",
+        "NORMAL",
+        "PRESSED"
+      ]
+    },
+    "CheckIndicatorMenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": []
+    },
+    "CheckableMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": []
+    },
+    "CheckableMenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "paint"
+      ]
+    },
+    "CheckableSystemTrayMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "sizeHint"
+      ]
+    },
+    "ClickableSlider": {
+      "module": "widgets/basic/slider.py",
+      "methods": [
+        "clicked",
+        "mousePressEvent"
+      ]
+    },
+    "ClickableWindow": {
+      "module": "widgets/feedback/dialog_box/folder_list_dialog.py",
+      "methods": [
+        "clicked",
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "CloseButton": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": []
+    },
+    "ColorCard": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "paintEvent",
+        "setColor"
+      ]
+    },
+    "ColorConfigItem": {
+      "module": "core/config.py",
+      "methods": []
+    },
+    "ColorDialog": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "colorChanged",
+        "setColor",
+        "showEvent",
+        "updateStyle"
+      ]
+    },
+    "ColorLineEdit": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "valueChanged"
+      ]
+    },
+    "ColorPickerButton": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "colorChanged",
+        "paintEvent",
+        "setColor"
+      ]
+    },
+    "ColorSerializer": {
+      "module": "core/config.py",
+      "methods": [
+        "deserialize",
+        "serialize"
+      ]
+    },
+    "ColorSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "colorChanged",
+        "setValue"
+      ]
+    },
+    "ColorValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "ColoredPulseIcon": {
+      "module": "icons/icon.py",
+      "methods": [
+        "path",
+        "render"
+      ]
+    },
+    "ComboBox": {
+      "module": "widgets/basic/combo_box.py",
+      "methods": [
+        "activated",
+        "currentIndexChanged",
+        "currentTextChanged",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setCurrentIndex",
+        "setPlaceholderText",
+        "textActivated"
+      ]
+    },
+    "ComboBoxBase": {
+      "module": "widgets/basic/combo_box.py",
+      "methods": [
+        "activated",
+        "addItem",
+        "addItems",
+        "clear",
+        "count",
+        "currentData",
+        "currentIndex",
+        "currentIndexChanged",
+        "currentText",
+        "currentTextChanged",
+        "eventFilter",
+        "findData",
+        "findText",
+        "insertItem",
+        "insertItems",
+        "itemData",
+        "itemIcon",
+        "itemText",
+        "maxVisibleItems",
+        "removeItem",
+        "setCurrentIndex",
+        "setCurrentText",
+        "setItemData",
+        "setItemEnabled",
+        "setItemIcon",
+        "setItemText",
+        "setMaxVisibleItems",
+        "setText",
+        "textActivated"
+      ]
+    },
+    "ComboBoxMenu": {
+      "module": "widgets/basic/combo_box.py",
+      "methods": [
+        "exec"
+      ]
+    },
+    "ComboBoxSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "setValue"
+      ]
+    },
+    "ComboItem": {
+      "module": "widgets/basic/combo_box.py",
+      "methods": [
+        "icon"
+      ]
+    },
+    "CommandBar": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "addAction",
+        "addActions",
+        "addHiddenAction",
+        "addHiddenActions",
+        "addSeparator",
+        "addWidget",
+        "commandButtons",
+        "iconSize",
+        "insertAction",
+        "insertSeparator",
+        "isButtonTight",
+        "isMenuDropDown",
+        "minimumSizeHint",
+        "removeAction",
+        "removeHiddenAction",
+        "removeWidget",
+        "resizeEvent",
+        "resizeToSuitableWidth",
+        "setButtonTight",
+        "setFont",
+        "setIconSize",
+        "setMenuDropDown",
+        "setSpaing",
+        "setToolButtonStyle",
+        "spacing",
+        "suitableWidth",
+        "toolButtonStyle",
+        "updateGeometry"
+      ]
+    },
+    "CommandBarView": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "actions",
+        "addAction",
+        "addActions",
+        "addHiddenAction",
+        "addHiddenActions",
+        "addSeparator",
+        "addWidget",
+        "iconSize",
+        "insertAction",
+        "insertSeparator",
+        "isButtonTight",
+        "paintEvent",
+        "removeAction",
+        "removeHiddenAction",
+        "removeWidget",
+        "resizeToSuitableWidth",
+        "setButtonTight",
+        "setFont",
+        "setIconSize",
+        "setMenuDropDown",
+        "setMenuVisible",
+        "setSpaing",
+        "setToolButtonStyle",
+        "spacing",
+        "suitableWidth",
+        "toolButtonStyle"
+      ]
+    },
+    "CommandButton": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "action",
+        "isIconOnly",
+        "isTight",
+        "paintEvent",
+        "setAction",
+        "setText",
+        "setTight",
+        "sizeHint",
+        "text"
+      ]
+    },
+    "CommandMenu": {
+      "module": "widgets/container/command_bar.py",
+      "methods": []
+    },
+    "CommandSeparator": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "CommandToolTipFilter": {
+      "module": "widgets/container/command_bar.py",
+      "methods": []
+    },
+    "CommandViewBar": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "isMenuDropDown",
+        "setMenuDropDown"
+      ]
+    },
+    "CommandViewMenu": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "setDropDown"
+      ]
+    },
+    "CompactDateEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "CompactDateTimeEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "CompactDoubleSpinBox": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "CompactSpinBox": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "CompactSpinBoxBase": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "focusInEvent",
+        "setAccelerated",
+        "setSymbolVisible"
+      ]
+    },
+    "CompactSpinButton": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "CompactTimeEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "CompleterMenu": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "activated",
+        "eventFilter",
+        "indexActivated",
+        "popup",
+        "setCompletion",
+        "setItems"
+      ]
+    },
+    "ConfigItem": {
+      "module": "core/config.py",
+      "methods": [
+        "deserializeFrom",
+        "key",
+        "serialize",
+        "value",
+        "valueChanged"
+      ]
+    },
+    "ConfigSerializer": {
+      "module": "core/config.py",
+      "methods": [
+        "deserialize",
+        "serialize"
+      ]
+    },
+    "ConfigValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "CustomColorSettingCard": {
+      "module": "widgets/settings/custom_color_setting_card.py",
+      "methods": [
+        "colorChanged"
+      ]
+    },
+    "CustomMenuStyle": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "pixelMetric"
+      ]
+    },
+    "CustomStyleSheet": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "DARK_QSS_KEY",
+        "LIGHT_QSS_KEY",
+        "content",
+        "darkStyleSheet",
+        "lightStyleSheet",
+        "path",
+        "setCustomStyleSheet",
+        "setDarkStyleSheet",
+        "setLightStyleSheet",
+        "widget"
+      ]
+    },
+    "CustomStyleSheetWatcher": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "eventFilter"
+      ]
+    },
+    "CycleListWidget": {
+      "module": "widgets/basic/cycle_list_widget.py",
+      "methods": [
+        "currentIndex",
+        "currentItem",
+        "currentItemChanged",
+        "enterEvent",
+        "eventFilter",
+        "leaveEvent",
+        "resizeEvent",
+        "scrollDown",
+        "scrollToItem",
+        "scrollUp",
+        "setCurrentIndex",
+        "setItems",
+        "setScrollButtonRepeatEnabled",
+        "setSelectedItem",
+        "wheelEvent"
+      ]
+    },
+    "DWMMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "event"
+      ]
+    },
+    "DWMNCRENDERINGPOLICY": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": [
+        "DWMNCRP_DISABLED",
+        "DWMNCRP_ENABLED",
+        "DWMNCRP_LAS",
+        "DWMNCRP_USEWINDOWSTYLE"
+      ]
+    },
+    "DWMWINDOWATTRIBUTE": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": [
+        "DWMWA_ALLOW_NCPAINT",
+        "DWMWA_BORDER_COLOR",
+        "DWMWA_CAPTION_BUTTON_BOUNDS",
+        "DWMWA_CAPTION_COLOR",
+        "DWMWA_CLOAK",
+        "DWMWA_CLOAKED",
+        "DWMWA_DISALLOW_PEEK",
+        "DWMWA_EXCLUDED_FROM_PEEK",
+        "DWMWA_EXTENDED_FRAME_BOUNDS",
+        "DWMWA_FLIP3D_POLICY",
+        "DWMWA_FORCE_ICONIC_REPRESENTATION",
+        "DWMWA_FREEZE_REPRESENTATION",
+        "DWMWA_HAS_ICONIC_BITMAP",
+        "DWMWA_LAST",
+        "DWMWA_NCRENDERING_ENABLED",
+        "DWMWA_NCRENDERING_POLICY",
+        "DWMWA_NONCLIENT_RTL_LAYOUT",
+        "DWMWA_PASSIVE_UPDATE_MODE",
+        "DWMWA_SYSTEMBACKDROP_TYPE",
+        "DWMWA_TEXT_COLOR",
+        "DWMWA_TRANSITIONS_FORCEDISABLED",
+        "DWMWA_USE_HOSTBACKDROPBRUSH",
+        "DWMWA_USE_IMMERSIVE_DARK_MODE",
+        "DWMWA_VISIBLE_FRAME_BORDER_THICKNESS",
+        "DWMWA_WINDOW_CORNER_PREFERENCE"
+      ]
+    },
+    "DWM_BLURBEHIND": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "DateEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "DatePicker": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "MM_DD_YYYY",
+        "YYYY_MM_DD",
+        "date",
+        "getDate",
+        "panelInitialValue",
+        "setDate",
+        "setDateFormat",
+        "setMonthTight"
+      ]
+    },
+    "DatePickerBase": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "dateChanged",
+        "dayFormatter",
+        "getDate",
+        "monthFormatter",
+        "reset",
+        "setDate",
+        "setDayFormatter",
+        "setMonthFormatter",
+        "setYearFormatter",
+        "yearFormatter"
+      ]
+    },
+    "DateTimeEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "DayCalendarView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageDate",
+        "scrollToDate"
+      ]
+    },
+    "DayScrollItemDelegate": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": []
+    },
+    "DayScrollView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "gridSize",
+        "mouseReleaseEvent",
+        "scrollToDate",
+        "scrollToPage",
+        "setDate"
+      ]
+    },
+    "DesktopInfoBarView": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "DialGauge": {
+      "module": "widgets/industrial/dial_gauge.py",
+      "methods": [
+        "decimals",
+        "displayValue",
+        "getDisplayValue",
+        "isAnimated",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "paintEvent",
+        "setAnimated",
+        "setDecimals",
+        "setDisplayValue",
+        "setRange",
+        "setThresholds",
+        "setTitle",
+        "setUnit",
+        "setValue",
+        "sizeHint",
+        "thresholds",
+        "title",
+        "unit",
+        "value"
+      ]
+    },
+    "Dialog": {
+      "module": "widgets/feedback/dialog_box/dialog.py",
+      "methods": [
+        "cancelSignal",
+        "setTitleBarVisible",
+        "yesSignal"
+      ]
+    },
+    "DigitFormatter": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "decode"
+      ]
+    },
+    "DirtyStyleSheetWatcher": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "eventFilter"
+      ]
+    },
+    "DisplayLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "DominantColor": {
+      "module": "core/image_utils.py",
+      "methods": [
+        "colorfulness",
+        "getDominantColor",
+        "hsv2rgb",
+        "rgb2hsv"
+      ]
+    },
+    "DotInfoBadge": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "attension",
+        "custom",
+        "error",
+        "info",
+        "make",
+        "paintEvent",
+        "success",
+        "warning"
+      ]
+    },
+    "DoubleSpinBox": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "DrillInTransitionStackedWidget": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": []
+    },
+    "DropDownButtonBase": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "menu",
+        "paintEvent",
+        "setMenu"
+      ]
+    },
+    "DropDownFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "DropDownMenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "availableViewSize",
+        "exec"
+      ]
+    },
+    "DropDownPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "DropDownToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "DropShadowAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "eventFilter",
+        "setBlurRadius",
+        "setColor",
+        "setHoverColor",
+        "setNormalColor",
+        "setOffset"
+      ]
+    },
+    "DummyFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "DummyMenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "exec"
+      ]
+    },
+    "EditLayer": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "eventFilter",
+        "paintEvent"
+      ]
+    },
+    "EditMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "createActions",
+        "exec"
+      ]
+    },
+    "EditableComboBox": {
+      "module": "widgets/basic/combo_box.py",
+      "methods": [
+        "activated",
+        "clear",
+        "currentIndexChanged",
+        "currentText",
+        "currentTextChanged",
+        "setCompleterMenu",
+        "setCurrentIndex",
+        "setPlaceholderText",
+        "textActivated"
+      ]
+    },
+    "EditableModelComboBox": {
+      "module": "widgets/basic/model_combo_box.py",
+      "methods": [
+        "activated",
+        "clear",
+        "currentIndexChanged",
+        "currentText",
+        "currentTextChanged",
+        "setCompleterMenu",
+        "setCurrentIndex",
+        "setPlaceholderText",
+        "textActivated"
+      ]
+    },
+    "ElevatedCardWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent"
+      ]
+    },
+    "ElideButton": {
+      "module": "widgets/nav/breadcrumb.py",
+      "methods": [
+        "clearState",
+        "paintEvent"
+      ]
+    },
+    "EntranceTransitionStackedWidget": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": []
+    },
+    "EnumSerializer": {
+      "module": "core/config.py",
+      "methods": [
+        "deserialize",
+        "serialize"
+      ]
+    },
+    "ExpandBorderWidget": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "eventFilter",
+        "paintEvent"
+      ]
+    },
+    "ExpandButton": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "angle",
+        "enterEvent",
+        "getAngle",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setAngle",
+        "setExpand",
+        "setHover",
+        "setPressed"
+      ]
+    },
+    "ExpandGroupSettingCard": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "addGroup",
+        "addGroupWidget",
+        "removeGroupWidget"
+      ]
+    },
+    "ExpandLayout": {
+      "module": "widgets/container/layout/expand_layout.py",
+      "methods": [
+        "addItem",
+        "addWidget",
+        "count",
+        "eventFilter",
+        "expandingDirections",
+        "hasHeightForWidth",
+        "heightForWidth",
+        "itemAt",
+        "minimumSize",
+        "setGeometry",
+        "sizeHint",
+        "takeAt"
+      ]
+    },
+    "ExpandSettingCard": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "addWidget",
+        "resizeEvent",
+        "setExpand",
+        "setValue",
+        "toggleExpand",
+        "wheelEvent"
+      ]
+    },
+    "FadeInDropDownMenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "availableViewSize",
+        "exec"
+      ]
+    },
+    "FadeInFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "FadeInOutAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "speedToDuration"
+      ]
+    },
+    "FadeInPullUpMenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "availableViewSize",
+        "exec"
+      ]
+    },
+    "FastCalendarPicker": {
+      "module": "widgets/datetime/calendar_picker.py",
+      "methods": [
+        "setFlyoutAnimationType"
+      ]
+    },
+    "FastCalendarView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "dateChanged",
+        "isRestEnabled",
+        "paintEvent",
+        "resetted",
+        "setDate",
+        "setResetEnabled"
+      ]
+    },
+    "FastDayCalendarView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "currentPageDate",
+        "scrollToDate"
+      ]
+    },
+    "FastDayScrollItemDelegate": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": []
+    },
+    "FastDayScrollView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "gridSize",
+        "mouseReleaseEvent",
+        "pageCount",
+        "scrollToDate",
+        "setDate"
+      ]
+    },
+    "FastDismissAnimation": {
+      "module": "anim/animation.py",
+      "methods": []
+    },
+    "FastInvokeAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "curve",
+        "speedToDuration"
+      ]
+    },
+    "FastMonthCalendarView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "currentPageDate"
+      ]
+    },
+    "FastMonthScrollView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "pageCount",
+        "scrollToDate"
+      ]
+    },
+    "FastScrollItemDelegate": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "setCurrentDate",
+        "setSelectedDate"
+      ]
+    },
+    "FastScrollViewBase": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "pageChanged",
+        "pageCount",
+        "pageSize",
+        "scrollToPage",
+        "wheelEvent"
+      ]
+    },
+    "FastYearCalendarView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": []
+    },
+    "FastYearScrollItemDelegate": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": []
+    },
+    "FastYearScrollView": {
+      "module": "widgets/datetime/fast_calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "scrollToDate"
+      ]
+    },
+    "FixedStepSmoothScrollEngine": {
+      "module": "anim/smooth_scroll.py",
+      "methods": [
+        "wheelEvent"
+      ]
+    },
+    "FlipImageDelegate": {
+      "module": "widgets/basic/flip_view.py",
+      "methods": [
+        "itemSize",
+        "paint",
+        "setBorderRadius"
+      ]
+    },
+    "FlipView": {
+      "module": "widgets/basic/flip_view.py",
+      "methods": [
+        "addImage",
+        "addImages",
+        "aspectRatioMode",
+        "borderRadius",
+        "currentIndex",
+        "currentIndexChanged",
+        "enterEvent",
+        "getAspectRatioMode",
+        "getBorderRadius",
+        "getItemSize",
+        "image",
+        "isHorizontal",
+        "itemImage",
+        "itemSize",
+        "leaveEvent",
+        "resizeEvent",
+        "scrollNext",
+        "scrollPrevious",
+        "scrollToIndex",
+        "setAspectRatioMode",
+        "setBorderRadius",
+        "setCurrentIndex",
+        "setItemImage",
+        "setItemSize",
+        "showEvent",
+        "wheelEvent"
+      ]
+    },
+    "FlowLayout": {
+      "module": "widgets/container/layout/flow_layout.py",
+      "methods": [
+        "addItem",
+        "addWidget",
+        "count",
+        "eventFilter",
+        "expandingDirections",
+        "hasHeightForWidth",
+        "heightForWidth",
+        "horizontalSpacing",
+        "insertItem",
+        "insertWidget",
+        "itemAt",
+        "minimumSize",
+        "removeAllWidgets",
+        "removeWidget",
+        "setAnimation",
+        "setGeometry",
+        "setHorizontalSpacing",
+        "setVerticalSpacing",
+        "sizeHint",
+        "takeAllWidgets",
+        "takeAt",
+        "verticalSpacing"
+      ]
+    },
+    "Flyout": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "closeEvent",
+        "closed",
+        "create",
+        "eventFilter",
+        "exec",
+        "fadeOut",
+        "make",
+        "setShadowEffect",
+        "showEvent"
+      ]
+    },
+    "FlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "make",
+        "managers",
+        "position",
+        "register"
+      ]
+    },
+    "FlyoutAnimationType": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "DROP_DOWN",
+        "FADE_IN",
+        "NONE",
+        "PULL_UP",
+        "SLIDE_LEFT",
+        "SLIDE_RIGHT"
+      ]
+    },
+    "FlyoutView": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "addWidget",
+        "closed",
+        "showEvent"
+      ]
+    },
+    "FlyoutViewBase": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "addWidget",
+        "backgroundColor",
+        "borderColor",
+        "paintEvent"
+      ]
+    },
+    "FolderCard": {
+      "module": "widgets/feedback/dialog_box/folder_list_dialog.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "FolderItem": {
+      "module": "widgets/settings/folder_list_setting_card.py",
+      "methods": [
+        "removed"
+      ]
+    },
+    "FolderListDialog": {
+      "module": "widgets/feedback/dialog_box/folder_list_dialog.py",
+      "methods": [
+        "folderChanged"
+      ]
+    },
+    "FolderListSettingCard": {
+      "module": "widgets/settings/folder_list_setting_card.py",
+      "methods": [
+        "folderChanged"
+      ]
+    },
+    "FolderListValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "FolderValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "FontIconEngine": {
+      "module": "icons/icon.py",
+      "methods": [
+        "clone",
+        "paint",
+        "pixmap"
+      ]
+    },
+    "FramelessDialog": {
+      "module": "window/frameless/__init__.py",
+      "methods": []
+    },
+    "FramelessMainWindow": {
+      "module": "window/frameless/__init__.py",
+      "methods": []
+    },
+    "FramelessWebEngineView": {
+      "module": "window/frameless/webengine/__init__.py",
+      "methods": []
+    },
+    "GraphicsVideoItem": {
+      "module": "widgets/media/video_widget.py",
+      "methods": [
+        "paint"
+      ]
+    },
+    "GroupHeaderCardWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "addGroup",
+        "groupCount"
+      ]
+    },
+    "GroupSeparator": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "GroupWidget": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "setContent",
+        "setIcon",
+        "setIconSize",
+        "setTitle"
+      ]
+    },
+    "HeaderCardWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "getTitle",
+        "setTitle",
+        "title"
+      ]
+    },
+    "HeaderSettingCard": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": [
+        "addWidget",
+        "eventFilter",
+        "paintEvent"
+      ]
+    },
+    "HexColorLineEdit": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "setColor"
+      ]
+    },
+    "HollowHandleStyle": {
+      "module": "widgets/basic/slider.py",
+      "methods": [
+        "drawComplexControl",
+        "subControlRect"
+      ]
+    },
+    "HorizontalFlipView": {
+      "module": "widgets/basic/flip_view.py",
+      "methods": []
+    },
+    "HorizontalPipsPager": {
+      "module": "widgets/basic/pips_pager.py",
+      "methods": []
+    },
+    "HorizontalSeparator": {
+      "module": "widgets/basic/separator.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "HuePanel": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "colorChanged",
+        "hue",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "paintEvent",
+        "saturation",
+        "setColor",
+        "setPickerPosition"
+      ]
+    },
+    "HyperlinkButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "getUrl",
+        "setUrl",
+        "url"
+      ]
+    },
+    "HyperlinkCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": []
+    },
+    "HyperlinkLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getUrl",
+        "isUnderlineVisible",
+        "setUnderlineVisible",
+        "setUrl",
+        "underlineVisible",
+        "url"
+      ]
+    },
+    "Icon": {
+      "module": "icons/icon.py",
+      "methods": []
+    },
+    "IconInfoBadge": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "attension",
+        "custom",
+        "error",
+        "icon",
+        "iconSize",
+        "info",
+        "make",
+        "paintEvent",
+        "setIcon",
+        "setIconSize",
+        "success",
+        "warning"
+      ]
+    },
+    "IconSlideAnimation": {
+      "module": "widgets/nav/navigation_bar.py",
+      "methods": [
+        "getOffset",
+        "offset",
+        "setOffset",
+        "slideDown",
+        "slideUp"
+      ]
+    },
+    "IconWidget": {
+      "module": "widgets/basic/icon_widget.py",
+      "methods": [
+        "getIcon",
+        "icon",
+        "paintEvent",
+        "setIcon"
+      ]
+    },
+    "ImageLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "bottomLeftRadius",
+        "bottomRightRadius",
+        "clicked",
+        "isNull",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "pixmap",
+        "scaledToHeight",
+        "scaledToWidth",
+        "setBorderRadius",
+        "setImage",
+        "setMovie",
+        "setPixmap",
+        "setScaledSize",
+        "topLeftRadius",
+        "topRightRadius"
+      ]
+    },
+    "ImagePosition": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "BOTTOM",
+        "LEFT",
+        "RIGHT",
+        "TOP"
+      ]
+    },
+    "IndeterminateProgressBar": {
+      "module": "widgets/basic/progress_bar.py",
+      "methods": [
+        "barColor",
+        "darkBarColor",
+        "error",
+        "isError",
+        "isPaused",
+        "isStarted",
+        "lightBarColor",
+        "longPos",
+        "paintEvent",
+        "pause",
+        "resume",
+        "setCustomBarColor",
+        "setError",
+        "setPaused",
+        "shortPos",
+        "start",
+        "stop"
+      ]
+    },
+    "IndeterminateProgressRing": {
+      "module": "widgets/basic/progress_ring.py",
+      "methods": [
+        "darkBarColor",
+        "getStrokeWidth",
+        "lightBarColor",
+        "paintEvent",
+        "setCustomBackgroundColor",
+        "setCustomBarColor",
+        "setStrokeWidth",
+        "spanAngle",
+        "start",
+        "startAngle",
+        "stop",
+        "strokeWidth"
+      ]
+    },
+    "Indicator": {
+      "module": "widgets/basic/switch_button.py",
+      "methods": [
+        "checkedChanged",
+        "getSliderX",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setCheckedColor",
+        "setDown",
+        "setHover",
+        "setSliderX",
+        "sliderX",
+        "toggle"
+      ]
+    },
+    "IndicatorMenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "paint"
+      ]
+    },
+    "IndicatorPosition": {
+      "module": "widgets/basic/switch_button.py",
+      "methods": [
+        "LEFT",
+        "RIGHT"
+      ]
+    },
+    "IndustrialWidget": {
+      "module": "widgets/industrial/base.py",
+      "methods": []
+    },
+    "InfoBadge": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "attension",
+        "custom",
+        "error",
+        "info",
+        "make",
+        "paintEvent",
+        "setCustomBackgroundColor",
+        "setLevel",
+        "setProperty",
+        "success",
+        "warning"
+      ]
+    },
+    "InfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "eventFilter",
+        "make",
+        "managers",
+        "position",
+        "register"
+      ]
+    },
+    "InfoBadgePosition": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "BOTTOM_LEFT",
+        "BOTTOM_RIGHT",
+        "LEFT",
+        "NAVIGATION_ITEM",
+        "RIGHT",
+        "TOP_LEFT",
+        "TOP_RIGHT"
+      ]
+    },
+    "InfoBar": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": [
+        "addWidget",
+        "closeEvent",
+        "closedSignal",
+        "desktopView",
+        "error",
+        "eventFilter",
+        "info",
+        "new",
+        "paintEvent",
+        "setCustomBackgroundColor",
+        "showEvent",
+        "success",
+        "warning"
+      ]
+    },
+    "InfoBarIcon": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": [
+        "ERROR",
+        "INFORMATION",
+        "SUCCESS",
+        "WARNING",
+        "path"
+      ]
+    },
+    "InfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": [
+        "add",
+        "eventFilter",
+        "make",
+        "managers",
+        "register",
+        "remove"
+      ]
+    },
+    "InfoBarPosition": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": [
+        "BOTTOM",
+        "BOTTOM_LEFT",
+        "BOTTOM_RIGHT",
+        "NONE",
+        "TOP",
+        "TOP_LEFT",
+        "TOP_RIGHT"
+      ]
+    },
+    "InfoIconWidget": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "InfoLevel": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "ATTENTION",
+        "ERROR",
+        "INFOAMTION",
+        "SUCCESS",
+        "WARNING"
+      ]
+    },
+    "InlineSpinBoxBase": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "setAccelerated",
+        "setSymbolVisible"
+      ]
+    },
+    "ItemMaskWidget": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "paintEvent",
+        "setCustomBackgroundColor"
+      ]
+    },
+    "ItemViewToolTip": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "adjustPos"
+      ]
+    },
+    "ItemViewToolTipDelegate": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "eventFilter",
+        "helpEvent",
+        "setText",
+        "setToolTipDuration",
+        "showToolTip"
+      ]
+    },
+    "ItemViewToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "make"
+      ]
+    },
+    "ItemViewToolTipType": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "LIST",
+        "TABLE"
+      ]
+    },
+    "LabelContextMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "exec",
+        "label"
+      ]
+    },
+    "LampState": {
+      "module": "widgets/industrial/base.py",
+      "methods": [
+        "ERROR",
+        "IDLE",
+        "OFF",
+        "OK",
+        "RUN",
+        "WARNING",
+        "color",
+        "label"
+      ]
+    },
+    "LargeTitleLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "LeftBottomTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "LeftInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "LeftTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "doLayout",
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "LeftToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "LeftTopTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "LineEdit": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "addAction",
+        "addActions",
+        "completer",
+        "contextMenuEvent",
+        "focusInEvent",
+        "focusOutEvent",
+        "focusedBorderColor",
+        "isClearButtonEnabled",
+        "isError",
+        "paintEvent",
+        "setClearButtonEnabled",
+        "setCompleter",
+        "setCompleterMenu",
+        "setCustomFocusedBorderColor",
+        "setError"
+      ]
+    },
+    "LineEditButton": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "action",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setAction",
+        "setIcon"
+      ]
+    },
+    "LineEditMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": []
+    },
+    "LinuxFramelessWindow": {
+      "module": "window/frameless/linux/__init__.py",
+      "methods": [
+        "BORDER_WIDTH",
+        "eventFilter",
+        "isSystemButtonVisible",
+        "refreshBackgroundBlurEffect",
+        "resizeEvent",
+        "setResizeEnabled",
+        "setStayOnTop",
+        "setSystemTitleBarButtonVisible",
+        "setTitleBar",
+        "systemTitleBarRect",
+        "toggleStayOnTop",
+        "updateFrameless"
+      ]
+    },
+    "LinuxMoveResize": {
+      "module": "window/frameless/utils/linux_utils.py",
+      "methods": [
+        "moveResizeAtom",
+        "sendButtonReleaseEvent",
+        "starSystemResize",
+        "startSystemMove",
+        "startSystemMoveResize"
+      ]
+    },
+    "LinuxScreenCaptureFilter": {
+      "module": "window/frameless/utils/linux_utils.py",
+      "methods": [
+        "eventFilter",
+        "setScreenCaptureEnabled"
+      ]
+    },
+    "LinuxWindowEffect": {
+      "module": "window/frameless/linux/window_effect.py",
+      "methods": [
+        "addMenuShadowEffect",
+        "addShadowEffect",
+        "addWindowAnimation",
+        "disableBlurBehindWindow",
+        "disableMaximizeButton",
+        "enableBlurBehindWindow",
+        "removeBackgroundEffect",
+        "removeBorderAccentColor",
+        "removeMenuShadowEffect",
+        "removeShadowEffect",
+        "removeWindowAnimation",
+        "setAcrylicEffect",
+        "setAeroEffect",
+        "setBorderAccentColor",
+        "setMicaEffect",
+        "setTransparentEffect"
+      ]
+    },
+    "ListBase": {
+      "module": "widgets/container/list_view.py",
+      "methods": [
+        "clearSelection",
+        "keyPressEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "resizeEvent",
+        "setCheckedColor",
+        "setCurrentIndex",
+        "setItemDelegate",
+        "updateSelectedRows"
+      ]
+    },
+    "ListItemDelegate": {
+      "module": "widgets/container/list_view.py",
+      "methods": []
+    },
+    "ListView": {
+      "module": "widgets/container/list_view.py",
+      "methods": [
+        "isSelectRightClickedRow",
+        "selectRightClickedRow",
+        "setSelectRightClickedRow"
+      ]
+    },
+    "ListWidget": {
+      "module": "widgets/container/list_view.py",
+      "methods": [
+        "isSelectRightClickedRow",
+        "selectRightClickedRow",
+        "setCurrentItem",
+        "setCurrentRow",
+        "setSelectRightClickedRow"
+      ]
+    },
+    "MARGINS": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "MINMAXINFO": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "MSPulseTitleBar": {
+      "module": "window/main_window.py",
+      "methods": []
+    },
+    "MSPulseWindow": {
+      "module": "window/main_window.py",
+      "methods": [
+        "addSubInterface",
+        "removeInterface"
+      ]
+    },
+    "MacFramelessWindow": {
+      "module": "window/frameless/mac/__init__.py",
+      "methods": [
+        "changeEvent",
+        "isSystemButtonVisible",
+        "paintEvent",
+        "refreshBackgroundBlurEffect",
+        "resizeEvent",
+        "setResizeEnabled",
+        "setStayOnTop",
+        "setSystemTitleBarButtonVisible",
+        "setTitleBar",
+        "showEvent",
+        "systemTitleBarRect",
+        "toggleStayOnTop",
+        "updateFrameless"
+      ]
+    },
+    "MacMoveResize": {
+      "module": "window/frameless/utils/mac_utils.py",
+      "methods": [
+        "starSystemResize",
+        "startSystemMove"
+      ]
+    },
+    "MacScreenCaptureFilter": {
+      "module": "window/frameless/utils/mac_utils.py",
+      "methods": [
+        "eventFilter",
+        "setScreenCaptureEnabled"
+      ]
+    },
+    "MacWindowEffect": {
+      "module": "window/frameless/mac/window_effect.py",
+      "methods": [
+        "addMenuShadowEffect",
+        "addShadowEffect",
+        "addWindowAnimation",
+        "disableBlurBehindWindow",
+        "disableMaximizeButton",
+        "enableBlurBehindWindow",
+        "removeBackgroundEffect",
+        "removeBorderAccentColor",
+        "removeMenuShadowEffect",
+        "removeShadowEffect",
+        "removeWindowAnimation",
+        "setAcrylicEffect",
+        "setAeroEffect",
+        "setBorderAccentColor",
+        "setMicaEffect",
+        "setTransparentEffect"
+      ]
+    },
+    "MaskDialogBase": {
+      "module": "widgets/feedback/dialog_box/mask_dialog_base.py",
+      "methods": [
+        "done",
+        "eventFilter",
+        "isClosableOnMaskClicked",
+        "isDraggable",
+        "resizeEvent",
+        "setClosableOnMaskClicked",
+        "setDraggable",
+        "setMaskColor",
+        "setShadowEffect",
+        "showEvent"
+      ]
+    },
+    "MaximizeButton": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": [
+        "paintEvent",
+        "setMaxState"
+      ]
+    },
+    "MediaPlayBarBase": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "fadeIn",
+        "fadeOut",
+        "paintEvent",
+        "pause",
+        "play",
+        "setMediaPlayer",
+        "setPosition",
+        "setVolume",
+        "stop",
+        "togglePlayState"
+      ]
+    },
+    "MediaPlayBarButton": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": []
+    },
+    "MediaPlayer": {
+      "module": "widgets/media/media_player.py",
+      "methods": [
+        "isPlaying",
+        "setSource",
+        "source",
+        "sourceChanged"
+      ]
+    },
+    "MediaPlayerBase": {
+      "module": "widgets/media/media_player.py",
+      "methods": [
+        "duration",
+        "durationChanged",
+        "isPlaying",
+        "mediaStatus",
+        "mediaStatusChanged",
+        "mutedChanged",
+        "pause",
+        "play",
+        "playbackRate",
+        "playbackRateChanged",
+        "playbackState",
+        "position",
+        "positionChanged",
+        "setMuted",
+        "setPlaybackRate",
+        "setPosition",
+        "setSource",
+        "setVideoOutput",
+        "setVolume",
+        "source",
+        "sourceChanged",
+        "stop",
+        "videoOutput",
+        "volume",
+        "volumeChanged"
+      ]
+    },
+    "MenuActionListWidget": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "addItem",
+        "adjustSize",
+        "heightForAnimation",
+        "insertItem",
+        "itemsHeight",
+        "maxVisibleItems",
+        "setItemHeight",
+        "setMaxVisibleItems",
+        "takeItem"
+      ]
+    },
+    "MenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "availableViewSize",
+        "exec",
+        "make",
+        "managers",
+        "register"
+      ]
+    },
+    "MenuAnimationType": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "DROP_DOWN",
+        "FADE_IN_DROP_DOWN",
+        "FADE_IN_PULL_UP",
+        "NONE",
+        "PULL_UP"
+      ]
+    },
+    "MenuIndicatorType": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "CHECK",
+        "RADIO"
+      ]
+    },
+    "MenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "helpEvent",
+        "paint"
+      ]
+    },
+    "MessageBox": {
+      "module": "widgets/feedback/dialog_box/dialog.py",
+      "methods": [
+        "cancelSignal",
+        "eventFilter",
+        "yesSignal"
+      ]
+    },
+    "MessageBoxBase": {
+      "module": "widgets/feedback/dialog_box/message_box_base.py",
+      "methods": [
+        "hideCancelButton",
+        "hideYesButton",
+        "validate"
+      ]
+    },
+    "MessageDialog": {
+      "module": "widgets/feedback/dialog_box/message_dialog.py",
+      "methods": [
+        "cancelSignal",
+        "yesSignal"
+      ]
+    },
+    "MinimizeButton": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "MiniuteFormatter": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "encode"
+      ]
+    },
+    "ModelComboBox": {
+      "module": "widgets/basic/model_combo_box.py",
+      "methods": [
+        "activated",
+        "clear",
+        "currentIndexChanged",
+        "currentTextChanged",
+        "isIconVisible",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setCurrentIndex",
+        "setIconVisible",
+        "setItemIcon",
+        "setPlaceholderText",
+        "textActivated"
+      ]
+    },
+    "ModelComboBoxBase": {
+      "module": "widgets/basic/model_combo_box.py",
+      "methods": [
+        "activated",
+        "addItem",
+        "addItems",
+        "clear",
+        "count",
+        "currentData",
+        "currentIndex",
+        "currentIndexChanged",
+        "currentText",
+        "currentTextChanged",
+        "eventFilter",
+        "findData",
+        "findText",
+        "insertItem",
+        "insertItems",
+        "itemData",
+        "itemIcon",
+        "itemText",
+        "maxVisibleItems",
+        "model",
+        "removeItem",
+        "setCurrentIndex",
+        "setCurrentText",
+        "setItemData",
+        "setItemIcon",
+        "setItemText",
+        "setMaxVisibleItems",
+        "setModel",
+        "setText",
+        "textActivated"
+      ]
+    },
+    "MonthCalendarView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageDate"
+      ]
+    },
+    "MonthFormatter": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "decode",
+        "encode"
+      ]
+    },
+    "MonthScrollView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "scrollToDate"
+      ]
+    },
+    "MoreActionsButton": {
+      "module": "widgets/container/command_bar.py",
+      "methods": [
+        "clearState",
+        "sizeHint"
+      ]
+    },
+    "NCCALCSIZE_PARAMS": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "NavigationAvatarWidget": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "paintEvent",
+        "setAvatar",
+        "setName"
+      ]
+    },
+    "NavigationBar": {
+      "module": "widgets/nav/navigation_bar.py",
+      "methods": [
+        "addItem",
+        "addWidget",
+        "buttons",
+        "currentItem",
+        "insertItem",
+        "insertWidget",
+        "isIndicatorAnimationEnabled",
+        "isSelectedTextVisible",
+        "removeWidget",
+        "setCurrentItem",
+        "setFont",
+        "setIndicatorAnimationEnabled",
+        "setSelectedColor",
+        "setSelectedTextVisible",
+        "widget"
+      ]
+    },
+    "NavigationBarPushButton": {
+      "module": "widgets/nav/navigation_bar.py",
+      "methods": [
+        "indicatorRect",
+        "paintEvent",
+        "selectedIcon",
+        "setSelected",
+        "setSelectedColor",
+        "setSelectedIcon",
+        "setSelectedTextVisible"
+      ]
+    },
+    "NavigationDisplayMode": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": [
+        "COMPACT",
+        "EXPAND",
+        "MENU",
+        "MINIMAL"
+      ]
+    },
+    "NavigationFlyoutMenu": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "expanded",
+        "visibleTreeNodes"
+      ]
+    },
+    "NavigationIndicator": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "aniFinished",
+        "paintEvent",
+        "setIndicatorColor",
+        "startAnimation",
+        "stopAnimation"
+      ]
+    },
+    "NavigationInterface": {
+      "module": "widgets/nav/navigation_interface.py",
+      "methods": [
+        "addItem",
+        "addItemHeader",
+        "addSeparator",
+        "addUserCard",
+        "addWidget",
+        "displayModeChanged",
+        "eventFilter",
+        "expand",
+        "insertItem",
+        "insertItemHeader",
+        "insertSeparator",
+        "insertWidget",
+        "isAcrylicEnabled",
+        "isIndicatorAnimationEnabled",
+        "isUpdateIndicatorPosOnCollapseFinished",
+        "removeWidget",
+        "resizeEvent",
+        "setAcrylicEnabled",
+        "setCollapsible",
+        "setCurrentItem",
+        "setExpandWidth",
+        "setIndicatorAnimationEnabled",
+        "setMenuButtonVisible",
+        "setMinimumExpandWidth",
+        "setReturnButtonVisible",
+        "setUpdateIndicatorPosOnCollapseFinished",
+        "toggle",
+        "widget"
+      ]
+    },
+    "NavigationItem": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": []
+    },
+    "NavigationItemHeader": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setCompacted",
+        "setText",
+        "text"
+      ]
+    },
+    "NavigationItemInfoBadgeManager": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "eventFilter",
+        "position"
+      ]
+    },
+    "NavigationItemLayout": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": [
+        "setGeometry"
+      ]
+    },
+    "NavigationItemPosition": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": [
+        "BOTTOM",
+        "SCROLL",
+        "TOP"
+      ]
+    },
+    "NavigationPanel": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": [
+        "addItem",
+        "addItemHeader",
+        "addSeparator",
+        "addWidget",
+        "collapse",
+        "currentItem",
+        "displayModeChanged",
+        "eventFilter",
+        "expand",
+        "insertItem",
+        "insertItemHeader",
+        "insertSeparator",
+        "insertWidget",
+        "isAcrylicEnabled",
+        "isCollapsed",
+        "isIndicatorAnimationEnabled",
+        "isUpdateIndicatorPosOnCollapseFinished",
+        "layoutMinHeight",
+        "paintEvent",
+        "removeWidget",
+        "setAcrylicEnabled",
+        "setCollapsible",
+        "setCurrentItem",
+        "setExpandWidth",
+        "setIndicatorAnimationEnabled",
+        "setMenuButtonVisible",
+        "setMinimumExpandWidth",
+        "setReturnButtonVisible",
+        "setUpdateIndicatorPosOnCollapseFinished",
+        "toggle",
+        "widget"
+      ]
+    },
+    "NavigationPushButton": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "icon",
+        "paintEvent",
+        "setIcon",
+        "setText",
+        "text"
+      ]
+    },
+    "NavigationSeparator": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "paintEvent",
+        "setCompacted"
+      ]
+    },
+    "NavigationToolButton": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "setCompacted"
+      ]
+    },
+    "NavigationToolTipFilter": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": []
+    },
+    "NavigationTreeItem": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "arrowAngle",
+        "getArrowAngle",
+        "itemClicked",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setArrowAngle",
+        "setExpanded",
+        "treeWidget"
+      ]
+    },
+    "NavigationTreeWidget": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "addChild",
+        "childItems",
+        "clone",
+        "expanded",
+        "icon",
+        "insertChild",
+        "isLeaf",
+        "isRoot",
+        "mouseReleaseEvent",
+        "removeChild",
+        "restoreExpandState",
+        "saveExpandState",
+        "setAboutSelected",
+        "setCompacted",
+        "setDarkTextColor",
+        "setExpanded",
+        "setFont",
+        "setIcon",
+        "setIndicatorColor",
+        "setLightTextColor",
+        "setRememberExpandState",
+        "setSelected",
+        "setText",
+        "setTextColor",
+        "suitableWidth",
+        "text",
+        "textColor"
+      ]
+    },
+    "NavigationTreeWidgetBase": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "addChild",
+        "childItems",
+        "insertChild",
+        "isLeaf",
+        "isRoot",
+        "removeChild",
+        "restoreExpandState",
+        "saveExpandState",
+        "setExpanded",
+        "setRememberExpandState"
+      ]
+    },
+    "NavigationUserCard": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "paintEvent",
+        "setAnimationDuration",
+        "setAvatarBackgroundColor",
+        "setAvatarIcon",
+        "setCompacted",
+        "setSubtitle",
+        "setSubtitleFontSize",
+        "setTitle",
+        "setTitleFontSize",
+        "subtitle",
+        "subtitleColor",
+        "textOpacity",
+        "title"
+      ]
+    },
+    "NavigationWidget": {
+      "module": "widgets/nav/navigation_widget.py",
+      "methods": [
+        "EXPAND_WIDTH",
+        "click",
+        "clicked",
+        "enterEvent",
+        "indicatorRect",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "selectedChanged",
+        "setAboutSelected",
+        "setCompacted",
+        "setDarkTextColor",
+        "setIndicatorColor",
+        "setLightTextColor",
+        "setSelected",
+        "setTextColor",
+        "textColor"
+      ]
+    },
+    "OpacityAniStackedWidget": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": [
+        "addWidget",
+        "setCurrentIndex",
+        "setCurrentWidget"
+      ]
+    },
+    "OpacityLineEdit": {
+      "module": "widgets/feedback/dialog_box/color_dialog.py",
+      "methods": [
+        "showEvent"
+      ]
+    },
+    "OpacityObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "getValue",
+        "opacity",
+        "setValue"
+      ]
+    },
+    "OptionsConfigItem": {
+      "module": "core/config.py",
+      "methods": [
+        "options"
+      ]
+    },
+    "OptionsSettingCard": {
+      "module": "widgets/settings/options_setting_card.py",
+      "methods": [
+        "optionChanged",
+        "setValue"
+      ]
+    },
+    "OptionsValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "PWINDOWPOS": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "PasswordLineEdit": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "eventFilter",
+        "inputMethodQuery",
+        "isPasswordVisible",
+        "passwordVisible",
+        "setClearButtonEnabled",
+        "setPasswordVisible",
+        "setViewPasswordButtonVisible"
+      ]
+    },
+    "PickerBase": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "addColumn",
+        "clearColumns",
+        "decodeValue",
+        "encodeValue",
+        "enterEvent",
+        "initialValue",
+        "isRestEnabled",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "panelInitialValue",
+        "reset",
+        "setColumn",
+        "setColumnAlignment",
+        "setColumnFormatter",
+        "setColumnInitialValue",
+        "setColumnItems",
+        "setColumnTight",
+        "setColumnValue",
+        "setColumnVisible",
+        "setColumnWidth",
+        "setResetEnabled",
+        "setScrollButtonRepeatEnabled",
+        "setSelectedBackgroundColor",
+        "value"
+      ]
+    },
+    "PickerColumnButton": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "align",
+        "formatter",
+        "items",
+        "name",
+        "setAlignment",
+        "setFormatter",
+        "setItems",
+        "setName",
+        "setValue",
+        "value"
+      ]
+    },
+    "PickerColumnFormatter": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "decode",
+        "encode"
+      ]
+    },
+    "PickerPanel": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": [
+        "addColumn",
+        "column",
+        "columnValue",
+        "columnValueChanged",
+        "confirmed",
+        "exec",
+        "isResetEnabled",
+        "resetted",
+        "resizeEvent",
+        "setColumnValue",
+        "setResetEnabled",
+        "setScrollButtonRepeatEnabled",
+        "setSelectedBackgroundColor",
+        "setShadowEffect",
+        "setValue",
+        "value"
+      ]
+    },
+    "PickerToolButton": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": []
+    },
+    "PillButtonBase": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "PillPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "PillToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "PipsDelegate": {
+      "module": "widgets/basic/pips_pager.py",
+      "methods": [
+        "paint",
+        "setHoveredRow",
+        "setPressedRow"
+      ]
+    },
+    "PipsPager": {
+      "module": "widgets/basic/pips_pager.py",
+      "methods": [
+        "adjustSize",
+        "currentIndex",
+        "currentIndexChanged",
+        "enterEvent",
+        "getPageNumber",
+        "getVisibleNumber",
+        "isHorizontal",
+        "isNextButtonVisible",
+        "isPreviousButtonVisible",
+        "leaveEvent",
+        "mouseReleaseEvent",
+        "pageNumber",
+        "resizeEvent",
+        "scrollNext",
+        "scrollPrevious",
+        "scrollToItem",
+        "setCurrentIndex",
+        "setNextButtonDisplayMode",
+        "setPageNumber",
+        "setPreviousButtonDisplayMode",
+        "setVisibleNumber",
+        "visibleNumber",
+        "wheelEvent"
+      ]
+    },
+    "PipsScrollButtonDisplayMode": {
+      "module": "widgets/basic/pips_pager.py",
+      "methods": [
+        "ALWAYS",
+        "NEVER",
+        "ON_HOVER"
+      ]
+    },
+    "Pivot": {
+      "module": "widgets/nav/pivot.py",
+      "methods": [
+        "addItem",
+        "addWidget",
+        "clear",
+        "currentIndicatorGeometry",
+        "currentItem",
+        "currentItemChanged",
+        "currentRouteKey",
+        "indicatorLength",
+        "insertItem",
+        "insertWidget",
+        "paintEvent",
+        "removeWidget",
+        "resizeEvent",
+        "setCurrentItem",
+        "setIndicatorColor",
+        "setIndicatorLength",
+        "setItemFontSize",
+        "setItemText",
+        "showEvent",
+        "widget"
+      ]
+    },
+    "PivotItem": {
+      "module": "widgets/nav/pivot.py",
+      "methods": [
+        "itemClicked",
+        "setSelected"
+      ]
+    },
+    "PixmapLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "paintEvent",
+        "pixmap",
+        "setPixmap"
+      ]
+    },
+    "PlainTextEdit": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "contextMenuEvent"
+      ]
+    },
+    "PlayButton": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "setPlay"
+      ]
+    },
+    "PointToPointAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "curve"
+      ]
+    },
+    "PopUpAniInfo": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": []
+    },
+    "PopUpAniStackedWidget": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": [
+        "addWidget",
+        "aniFinished",
+        "aniStart",
+        "removeWidget",
+        "setAnimationEnabled",
+        "setCurrentIndex",
+        "setCurrentWidget"
+      ]
+    },
+    "PopupTeachingTip": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": []
+    },
+    "PositionObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "getValue",
+        "position",
+        "setValue"
+      ]
+    },
+    "PrimaryDropDownButtonBase": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "PrimaryDropDownPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "PrimaryDropDownToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "PrimaryPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "PrimaryPushSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": []
+    },
+    "PrimarySplitDropButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "PrimarySplitPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "PrimarySplitToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "PrimaryToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "ProgressBar": {
+      "module": "widgets/basic/progress_bar.py",
+      "methods": [
+        "barColor",
+        "darkBarColor",
+        "error",
+        "getVal",
+        "isError",
+        "isPaused",
+        "isUseAni",
+        "lightBarColor",
+        "paintEvent",
+        "pause",
+        "resume",
+        "setCustomBackgroundColor",
+        "setCustomBarColor",
+        "setError",
+        "setPaused",
+        "setUseAni",
+        "setVal",
+        "useAni",
+        "val",
+        "valText"
+      ]
+    },
+    "ProgressRing": {
+      "module": "widgets/basic/progress_ring.py",
+      "methods": [
+        "getStrokeWidth",
+        "paintEvent",
+        "setStrokeWidth",
+        "strokeWidth"
+      ]
+    },
+    "PullUpFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "PullUpMenuAnimationManager": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "availableViewSize",
+        "exec"
+      ]
+    },
+    "PulseAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "animations",
+        "create",
+        "createBezierCurve",
+        "curve",
+        "register",
+        "setSpeed",
+        "setValue",
+        "speedToDuration",
+        "startAnimation",
+        "value"
+      ]
+    },
+    "PulseAnimationProperObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "create",
+        "getValue",
+        "objects",
+        "register",
+        "setValue"
+      ]
+    },
+    "PulseAnimationProperty": {
+      "module": "anim/animation.py",
+      "methods": [
+        "ANGLE",
+        "OPACITY",
+        "POSITION",
+        "SCALE"
+      ]
+    },
+    "PulseAnimationSpeed": {
+      "module": "anim/animation.py",
+      "methods": [
+        "FAST",
+        "MEDIUM",
+        "SLOW"
+      ]
+    },
+    "PulseAnimationType": {
+      "module": "anim/animation.py",
+      "methods": [
+        "FADE_IN_OUT",
+        "FAST_DISMISS",
+        "FAST_INVOKE",
+        "POINT_TO_POINT",
+        "SOFT_DISMISS",
+        "STRONG_INVOKE"
+      ]
+    },
+    "PulseBackgroundTheme": {
+      "module": "window/main_window.py",
+      "methods": [
+        "DEFAULT",
+        "DEFAULT_BLUE"
+      ]
+    },
+    "PulseFontIconBase": {
+      "module": "icons/icon.py",
+      "methods": [
+        "bold",
+        "colored",
+        "fontFamily",
+        "fontId",
+        "fromName",
+        "icon",
+        "iconNameMapPath",
+        "loadFont",
+        "loadIconNames",
+        "render"
+      ]
+    },
+    "PulseIcon": {
+      "module": "icons/icon.py",
+      "methods": [
+        "ACCEPT",
+        "ACCEPT_MEDIUM",
+        "ADD",
+        "ADD_TO",
+        "AIRPLANE",
+        "ALBUM",
+        "ALIGNMENT",
+        "ANTENNA",
+        "APPLICATION",
+        "ARROW_DOWN",
+        "ASTERISK",
+        "BACKGROUND_FILL",
+        "BACK_TO_WINDOW",
+        "BARCODE",
+        "BASKETBALL",
+        "BEARING",
+        "BLUETOOTH",
+        "BOOK_SHELF",
+        "BRIGHTNESS",
+        "BROOM",
+        "BRUSH",
+        "BUS",
+        "CAFE",
+        "CALENDAR",
+        "CALORIES",
+        "CAMERA",
+        "CANCEL",
+        "CANCEL_MEDIUM",
+        "CAR",
+        "CARE_DOWN_SOLID",
+        "CARE_LEFT_SOLID",
+        "CARE_RIGHT_SOLID",
+        "CARE_UP_SOLID",
+        "CERTIFICATE",
+        "CHAT",
+        "CHECKBOX",
+        "CHEVRON_DOWN_MED",
+        "CHEVRON_RIGHT",
+        "CHEVRON_RIGHT_MED",
+        "CLEAR_SELECTION",
+        "CLIPPING_TOOL",
+        "CLOSE",
+        "CLOUD",
+        "CLOUD_DOWNLOAD",
+        "CODE",
+        "COMMAND_PROMPT",
+        "COMPLETED",
+        "CONNECT",
+        "CONSTRACT",
+        "CONVEYOR",
+        "COPY",
+        "CUT",
+        "CYLINDER",
+        "DATE_TIME",
+        "DELETE",
+        "DEVELOPER_TOOLS",
+        "DICTIONARY",
+        "DICTIONARY_ADD",
+        "DOCUMENT",
+        "DOWN",
+        "DOWNLOAD",
+        "EDIT",
+        "EDUCATION",
+        "EMBED",
+        "EMOJI_TAB_SYMBOLS",
+        "ERASE_TOOL",
+        "ESTOP",
+        "EXPRESSIVE_INPUT_ENTRY",
+        "FAN",
+        "FEEDBACK",
+        "FILTER",
+        "FINGERPRINT",
+        "FIT_PAGE",
+        "FLAG",
+        "FLOW",
+        "FOLDER",
+        "FOLDER_ADD",
+        "FONT",
+        "FONT_INCREASE",
+        "FONT_SIZE",
+        "FRIGID",
+        "FULL_SCREEN",
+        "GAME",
+        "GAUGE",
+        "GITHUB",
+        "GLOBE",
+        "HEADPHONE",
+        "HEART",
+        "HELP",
+        "HIDE",
+        "HIGHTLIGHT",
+        "HISTORY",
+        "HOME",
+        "HOME_FILL",
+        "IMAGE_EXPORT",
+        "INFO",
+        "INVERTER",
+        "IOT",
+        "LABEL",
+        "LANGUAGE",
+        "LAYOUT",
+        "LEAF",
+        "LEFT_ARROW",
+        "LIBRARY",
+        "LIBRARY_FILL",
+        "LINK",
+        "MAIL",
+        "MARKET",
+        "MEDIA",
+        "MEGAPHONE",
+        "MENU",
+        "MESSAGE",
+        "MICROPHONE",
+        "MINIMIZE",
+        "MIX_VOLUMES",
+        "MORE",
+        "MOTOR",
+        "MOVE",
+        "MOVIE",
+        "MUSIC",
+        "MUSIC_FOLDER",
+        "MUTE",
+        "PAGE_LEFT",
+        "PAGE_RIGHT",
+        "PALETTE",
+        "PASTE",
+        "PAUSE",
+        "PAUSE_BOLD",
+        "PENCIL_INK",
+        "PEOPLE",
+        "PHONE",
+        "PHOTO",
+        "PIE_SINGLE",
+        "PIN",
+        "PLAY",
+        "PLAY_SOLID",
+        "PLC",
+        "POWER_BUTTON",
+        "PRINT",
+        "PROJECTOR",
+        "PUMP",
+        "QRCODE",
+        "QUESTION",
+        "QUICK_NOTE",
+        "QUIET_HOURS",
+        "REMOVE",
+        "REMOVE_FROM",
+        "RETURN",
+        "RFID",
+        "RIGHT_ARROW",
+        "RINGER",
+        "ROBOT",
+        "ROBOT_ARM",
+        "ROTATE",
+        "SAVE",
+        "SAVE_AS",
+        "SAVE_COPY",
+        "SCROLL",
+        "SEARCH",
+        "SEARCH_MIRROR",
+        "SEND",
+        "SEND_FILL",
+        "SENSOR",
+        "SERVO",
+        "SETTING",
+        "SHARE",
+        "SHOPPING_CART",
+        "SKIP_BACK",
+        "SKIP_FORWARD",
+        "SPEAKERS",
+        "SPEED_HIGH",
+        "SPEED_MEDIUM",
+        "SPEED_OFF",
+        "STOP_WATCH",
+        "SYNC",
+        "TAG",
+        "TANK",
+        "THERMOMETER",
+        "TILES",
+        "TRAIN",
+        "TRANSPARENT",
+        "UNIT",
+        "UNPIN",
+        "UP",
+        "UPDATE",
+        "VALVE",
+        "VIDEO",
+        "VIEW",
+        "VOLUME",
+        "VPN",
+        "WIFI",
+        "ZIP_FOLDER",
+        "ZOOM",
+        "ZOOM_IN",
+        "ZOOM_OUT",
+        "path"
+      ]
+    },
+    "PulseIconBase": {
+      "module": "icons/icon.py",
+      "methods": [
+        "colored",
+        "icon",
+        "path",
+        "qicon",
+        "render"
+      ]
+    },
+    "PulseIconEngine": {
+      "module": "icons/icon.py",
+      "methods": [
+        "clone",
+        "paint",
+        "pixmap"
+      ]
+    },
+    "PulseLabelBase": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "darkColor",
+        "getFont",
+        "lightColor",
+        "pixelFontSize",
+        "setTextColor",
+        "strikeOut",
+        "underline"
+      ]
+    },
+    "PulseStyleSheet": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "BUTTON",
+        "CALENDAR_PICKER",
+        "CARD_WIDGET",
+        "CHECK_BOX",
+        "COLOR_DIALOG",
+        "COMBO_BOX",
+        "DIALOG",
+        "EXPAND_SETTING_CARD",
+        "FLIP_VIEW",
+        "FOLDER_LIST_DIALOG",
+        "INFO_BADGE",
+        "INFO_BAR",
+        "LABEL",
+        "LINE_EDIT",
+        "LIST_VIEW",
+        "MEDIA_PLAYER",
+        "MENU",
+        "MESSAGE_DIALOG",
+        "NAVIGATION_INTERFACE",
+        "PIPS_PAGER",
+        "PIVOT",
+        "PULSE_WINDOW",
+        "SETTING_CARD",
+        "SETTING_CARD_GROUP",
+        "SLIDER",
+        "SPIN_BOX",
+        "STATE_TOOL_TIP",
+        "SWITCH_BUTTON",
+        "TABLE_VIEW",
+        "TAB_VIEW",
+        "TEACHING_TIP",
+        "TIME_PICKER",
+        "TOOL_TIP",
+        "TREE_VIEW",
+        "path"
+      ]
+    },
+    "PulseSystemColor": {
+      "module": "theme/color.py",
+      "methods": [
+        "CAUTION_BACKGROUND",
+        "CAUTION_FOREGROUND",
+        "CRITICAL_BACKGROUND",
+        "CRITICAL_FOREGROUND",
+        "SUCCESS_BACKGROUND",
+        "SUCCESS_FOREGROUND",
+        "color"
+      ]
+    },
+    "PulseThemeColor": {
+      "module": "theme/color.py",
+      "methods": [
+        "BLUE_GRAY",
+        "BRICK_RED",
+        "CAMOUFLAGE",
+        "CAMOUFLAGE_DESERT",
+        "COOL_BLUE_BRIGHT",
+        "COOL_BLUR",
+        "DEFAULT_BLUE",
+        "GOLD",
+        "GRAY",
+        "GRAY_BROWN",
+        "GRAY_DARK",
+        "GREEN",
+        "IRIS_PASTEL",
+        "IRIS_SPRING",
+        "LIDDY_GREEN",
+        "MEADOW_GREEN",
+        "METAL_BLUE",
+        "MINT_DARK",
+        "MINT_LIGHT",
+        "MOD_RED",
+        "MOSS",
+        "NAVY_BLUE",
+        "ORANGE_BRIGHT",
+        "ORANGE_DARK",
+        "ORCHID",
+        "ORCHID_LIGHT",
+        "OVERCAST",
+        "PALE_MOSS",
+        "PALE_RED",
+        "PALE_RUST",
+        "PLUM",
+        "PLUM_LIGHT",
+        "PURPLE_SHADOW",
+        "PURPLE_SHADOW_DARK",
+        "RED",
+        "ROSE",
+        "ROSE_BRIGHT",
+        "RUST",
+        "SAGE",
+        "SEAFOAM",
+        "SEAFOAM_TEAL",
+        "SPORT_GREEN",
+        "STEAL_BLUE",
+        "STORM",
+        "TURF_GREEN",
+        "VIOLET_RED",
+        "VIOLET_RED_LIGHT",
+        "YELLOW_GOLD",
+        "color"
+      ]
+    },
+    "PulseTitleBar": {
+      "module": "window/main_window.py",
+      "methods": [
+        "setIcon",
+        "setTitle"
+      ]
+    },
+    "PulseTitleBarButton": {
+      "module": "window/main_window.py",
+      "methods": [
+        "icon",
+        "paintEvent",
+        "setIcon"
+      ]
+    },
+    "PulseTranslator": {
+      "module": "core/translator.py",
+      "methods": [
+        "load"
+      ]
+    },
+    "PulseWidget": {
+      "module": "window/main_window.py",
+      "methods": [
+        "isMicaEffectEnabled",
+        "paintEvent",
+        "setCustomBackgroundColor",
+        "setMicaEffectEnabled",
+        "setTitleBar",
+        "showEvent",
+        "systemTitleBarRect"
+      ]
+    },
+    "PulseWidgetTitleBar": {
+      "module": "window/main_window.py",
+      "methods": []
+    },
+    "PulseWindow": {
+      "module": "window/main_window.py",
+      "methods": [
+        "addSubInterface",
+        "removeInterface",
+        "resizeEvent"
+      ]
+    },
+    "PulseWindowBase": {
+      "module": "window/main_window.py",
+      "methods": [
+        "addSubInterface",
+        "removeInterface",
+        "switchTo",
+        "systemTitleBarRect"
+      ]
+    },
+    "PushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "enterEvent",
+        "icon",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setIcon",
+        "setProperty"
+      ]
+    },
+    "PushSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "clicked"
+      ]
+    },
+    "QConfig": {
+      "module": "core/config.py",
+      "methods": [
+        "appRestartSig",
+        "fontFamilies",
+        "get",
+        "load",
+        "save",
+        "set",
+        "theme",
+        "themeChanged",
+        "themeChangedFinished",
+        "themeColor",
+        "themeColorChanged",
+        "themeMode",
+        "toDict"
+      ]
+    },
+    "QssTemplate": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "delimiter"
+      ]
+    },
+    "RadioButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "darkTextColor",
+        "enterEvent",
+        "getDarkTextColor",
+        "getLightTextColor",
+        "leaveEvent",
+        "lightTextColor",
+        "paintEvent",
+        "setDarkTextColor",
+        "setIndicatorColor",
+        "setLightTextColor",
+        "setTextColor",
+        "textColor"
+      ]
+    },
+    "RadioIndicatorMenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": []
+    },
+    "RangeConfigItem": {
+      "module": "core/config.py",
+      "methods": [
+        "range"
+      ]
+    },
+    "RangeSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "setValue",
+        "valueChanged"
+      ]
+    },
+    "RangeValidator": {
+      "module": "core/config.py",
+      "methods": [
+        "correct",
+        "validate"
+      ]
+    },
+    "RightBottomTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "RightInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "RightTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "doLayout",
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "RightToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "RightTopTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "RoundMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "addAction",
+        "addActions",
+        "addMenu",
+        "addSeparator",
+        "addWidget",
+        "adjustPosition",
+        "adjustSize",
+        "clear",
+        "closeEvent",
+        "closedSignal",
+        "exec",
+        "exec_",
+        "hideEvent",
+        "icon",
+        "insertAction",
+        "insertActions",
+        "insertMenu",
+        "menuActions",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "paintEvent",
+        "removeAction",
+        "removeMenu",
+        "setDefaultAction",
+        "setIcon",
+        "setItemHeight",
+        "setMaxVisibleItems",
+        "setShadowEffect",
+        "setTitle",
+        "title"
+      ]
+    },
+    "RouteItem": {
+      "module": "core/router.py",
+      "methods": []
+    },
+    "RouteKeyError": {
+      "module": "widgets/nav/navigation_panel.py",
+      "methods": []
+    },
+    "Router": {
+      "module": "core/router.py",
+      "methods": [
+        "emptyChanged",
+        "pop",
+        "push",
+        "remove",
+        "setDefaultRouteKey"
+      ]
+    },
+    "ScaleObject": {
+      "module": "anim/animation.py",
+      "methods": [
+        "getValue",
+        "scale",
+        "setValue"
+      ]
+    },
+    "ScaleSlideAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "geometry",
+        "getGeometry",
+        "getLength",
+        "getPos",
+        "isHorizontal",
+        "length",
+        "moveLeft",
+        "pos",
+        "setGeometry",
+        "setLength",
+        "setPos",
+        "setValue",
+        "startAnimation",
+        "stopAnimation",
+        "valueChanged"
+      ]
+    },
+    "ScrollArea": {
+      "module": "widgets/container/scroll_area.py",
+      "methods": [
+        "enableTransparentBackground",
+        "setSmoothMode"
+      ]
+    },
+    "ScrollBar": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "collapse",
+        "enterEvent",
+        "eventFilter",
+        "expand",
+        "isSliderDown",
+        "leaveEvent",
+        "maximum",
+        "minimum",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "orientation",
+        "pageStep",
+        "rangeChanged",
+        "resizeEvent",
+        "setArrowColor",
+        "setForceHidden",
+        "setGrooveColor",
+        "setHandleColor",
+        "setHandleDisplayMode",
+        "setMaximum",
+        "setMinimum",
+        "setPageStep",
+        "setRange",
+        "setSingleStep",
+        "setSliderDown",
+        "setValue",
+        "singleStep",
+        "sliderMoved",
+        "sliderPressed",
+        "sliderReleased",
+        "val",
+        "value",
+        "valueChanged",
+        "wheelEvent"
+      ]
+    },
+    "ScrollBarGroove": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "fadeIn",
+        "fadeOut",
+        "getOpacity",
+        "opacity",
+        "paintEvent",
+        "setDarkBackgroundColor",
+        "setLightBackgroundColor",
+        "setOpacity"
+      ]
+    },
+    "ScrollBarHandle": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "fadeIn",
+        "fadeOut",
+        "getOpacity",
+        "opacity",
+        "paintEvent",
+        "setDarkColor",
+        "setLightColor",
+        "setOpacity"
+      ]
+    },
+    "ScrollBarHandleDisplayMode": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "ALWAYS",
+        "ON_HOVER"
+      ]
+    },
+    "ScrollButton": {
+      "module": "widgets/basic/cycle_list_widget.py",
+      "methods": [
+        "eventFilter",
+        "fadeIn",
+        "fadeOut",
+        "isTransparent",
+        "opacity",
+        "paintEvent"
+      ]
+    },
+    "ScrollItemDelegate": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "paint",
+        "setCurrentIndex",
+        "setPressedIndex",
+        "setRange",
+        "setSelectedIndex"
+      ]
+    },
+    "ScrollViewBase": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "gridSize",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "pageChanged",
+        "scrollDown",
+        "scrollToDate",
+        "scrollToPage",
+        "scrollUp",
+        "setDate",
+        "wheelEvent"
+      ]
+    },
+    "SearchLineEdit": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "clearSignal",
+        "search",
+        "searchSignal",
+        "setClearButtonEnabled"
+      ]
+    },
+    "SegmentedItem": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": []
+    },
+    "SegmentedToggleToolItem": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": [
+        "itemClicked",
+        "setSelected"
+      ]
+    },
+    "SegmentedToggleToolWidget": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "SegmentedToolItem": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": [
+        "itemClicked",
+        "setSelected"
+      ]
+    },
+    "SegmentedToolWidget": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": [
+        "addItem",
+        "insertItem"
+      ]
+    },
+    "SegmentedWidget": {
+      "module": "widgets/nav/segmented_widget.py",
+      "methods": [
+        "currentIndicatorGeometry",
+        "insertItem",
+        "paintEvent"
+      ]
+    },
+    "SeparatorWidget": {
+      "module": "widgets/datetime/picker_base.py",
+      "methods": []
+    },
+    "SettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "paintEvent",
+        "setContent",
+        "setIconSize",
+        "setTitle",
+        "setValue"
+      ]
+    },
+    "SettingCardGroup": {
+      "module": "widgets/settings/setting_card_group.py",
+      "methods": [
+        "addSettingCard",
+        "addSettingCards",
+        "adjustSize"
+      ]
+    },
+    "SettingIconWidget": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "ShortcutMenuItemDelegate": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "paint"
+      ]
+    },
+    "SignalTower": {
+      "module": "widgets/industrial/signal_tower.py",
+      "methods": [
+        "AMBER",
+        "GREEN",
+        "RED",
+        "buzzer",
+        "lights",
+        "minimumSizeHint",
+        "paintEvent",
+        "setAmber",
+        "setBuzzer",
+        "setGreen",
+        "setLights",
+        "setRed",
+        "setTowerWidth",
+        "sizeHint",
+        "towerWidth"
+      ]
+    },
+    "SimpleCardWidget": {
+      "module": "widgets/container/card_widget.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "SimpleExpandGroupSettingCard": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": []
+    },
+    "SimpleMediaPlayBar": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "addButton"
+      ]
+    },
+    "SingleDirectionScrollArea": {
+      "module": "widgets/container/scroll_area.py",
+      "methods": [
+        "enableTransparentBackground",
+        "keyPressEvent",
+        "setHorizontalScrollBarPolicy",
+        "setSmoothMode",
+        "setVerticalScrollBarPolicy",
+        "wheelEvent"
+      ]
+    },
+    "SlideLeftFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "SlideRightFlyoutAnimationManager": {
+      "module": "widgets/feedback/flyout.py",
+      "methods": [
+        "exec",
+        "position"
+      ]
+    },
+    "Slider": {
+      "module": "widgets/basic/slider.py",
+      "methods": [
+        "clicked",
+        "grooveLength",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "paintEvent",
+        "resizeEvent",
+        "setOrientation",
+        "setThemeColor"
+      ]
+    },
+    "SliderHandle": {
+      "module": "widgets/basic/slider.py",
+      "methods": [
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "pressed",
+        "radius",
+        "released",
+        "setHandleColor"
+      ]
+    },
+    "SmoothMode": {
+      "module": "anim/smooth_scroll.py",
+      "methods": [
+        "CONSTANT",
+        "COSINE",
+        "LINEAR",
+        "NO_SMOOTH",
+        "QUADRATI"
+      ]
+    },
+    "SmoothScroll": {
+      "module": "anim/smooth_scroll.py",
+      "methods": [
+        "setDynamicEngineEnabled",
+        "setSmoothMode",
+        "wheelEvent"
+      ]
+    },
+    "SmoothScrollArea": {
+      "module": "widgets/container/scroll_area.py",
+      "methods": [
+        "enableTransparentBackground",
+        "setScrollAnimation"
+      ]
+    },
+    "SmoothScrollBar": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "resetValue",
+        "scrollTo",
+        "scrollValue",
+        "setScrollAnimation",
+        "setValue"
+      ]
+    },
+    "SmoothScrollDelegate": {
+      "module": "widgets/container/scroll_bar.py",
+      "methods": [
+        "eventFilter",
+        "setHorizontalScrollBarPolicy",
+        "setVerticalScrollBarPolicy"
+      ]
+    },
+    "SmoothScrollEngineBase": {
+      "module": "anim/smooth_scroll.py",
+      "methods": [
+        "sendScrollEventToScrollBar",
+        "setSmoothMode",
+        "wheelEvent"
+      ]
+    },
+    "SoftDismissAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "curve",
+        "speedToDuration"
+      ]
+    },
+    "SpaceWidget": {
+      "module": "widgets/settings/expand_setting_card.py",
+      "methods": []
+    },
+    "SpinBox": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "SpinBoxBase": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "focusedBorderColor",
+        "isError",
+        "paintEvent",
+        "setCustomFocusedBorderColor",
+        "setError",
+        "setReadOnly",
+        "setSymbolVisible"
+      ]
+    },
+    "SpinButton": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "SpinFlyoutView": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "SpinIcon": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": [
+        "DOWN",
+        "UP",
+        "path"
+      ]
+    },
+    "SplashScreen": {
+      "module": "window/splash_screen.py",
+      "methods": [
+        "eventFilter",
+        "finish",
+        "icon",
+        "iconSize",
+        "paintEvent",
+        "resizeEvent",
+        "setIcon",
+        "setIconSize",
+        "setTitleBar"
+      ]
+    },
+    "SplitDropButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "SplitPulseWindow": {
+      "module": "window/main_window.py",
+      "methods": []
+    },
+    "SplitPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "clicked",
+        "icon",
+        "icon_",
+        "setIcon",
+        "setIconSize",
+        "setText",
+        "text",
+        "text_"
+      ]
+    },
+    "SplitTitleBar": {
+      "module": "window/main_window.py",
+      "methods": [
+        "setIcon",
+        "setTitle"
+      ]
+    },
+    "SplitToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "clicked",
+        "icon",
+        "icon_",
+        "setIcon",
+        "setIconSize"
+      ]
+    },
+    "SplitWidgetBase": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "dropDownClicked",
+        "setDropButton",
+        "setDropIcon",
+        "setDropIconSize",
+        "setFlyout",
+        "setWidget",
+        "showFlyout"
+      ]
+    },
+    "StackedHistory": {
+      "module": "core/router.py",
+      "methods": [
+        "goToTop",
+        "isEmpty",
+        "pop",
+        "push",
+        "remove",
+        "setDefaultRouteKey",
+        "top"
+      ]
+    },
+    "StackedWidget": {
+      "module": "window/stacked_widget.py",
+      "methods": [
+        "addWidget",
+        "count",
+        "currentChanged",
+        "currentIndex",
+        "currentWidget",
+        "indexOf",
+        "isAnimationEnabled",
+        "removeWidget",
+        "setAnimationEnabled",
+        "setCurrentIndex",
+        "setCurrentWidget",
+        "widget"
+      ]
+    },
+    "StandardMediaPlayBar": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "skipBack",
+        "skipForward"
+      ]
+    },
+    "StandardTitleBar": {
+      "module": "window/frameless/titlebar/__init__.py",
+      "methods": [
+        "setIcon",
+        "setTitle"
+      ]
+    },
+    "StateCloseButton": {
+      "module": "widgets/feedback/state_tool_tip.py",
+      "methods": [
+        "enterEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent"
+      ]
+    },
+    "StateToolTip": {
+      "module": "widgets/feedback/state_tool_tip.py",
+      "methods": [
+        "closedSignal",
+        "getSuitablePos",
+        "paintEvent",
+        "setContent",
+        "setState",
+        "setTitle"
+      ]
+    },
+    "StatusLamp": {
+      "module": "widgets/industrial/status_lamp.py",
+      "methods": [
+        "isBlinking",
+        "lampSize",
+        "minimumSizeHint",
+        "paintEvent",
+        "setBlinking",
+        "setLampSize",
+        "setState",
+        "setText",
+        "sizeHint",
+        "state",
+        "text"
+      ]
+    },
+    "StrongBodyLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "StrongInvokeAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "curve",
+        "speedToDuration"
+      ]
+    },
+    "StyleSheetBase": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "apply",
+        "content",
+        "path"
+      ]
+    },
+    "StyleSheetCompose": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "add",
+        "content",
+        "remove"
+      ]
+    },
+    "StyleSheetFile": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "path"
+      ]
+    },
+    "StyleSheetManager": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "deregister",
+        "items",
+        "register",
+        "source"
+      ]
+    },
+    "SubMenuItemWidget": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "enterEvent",
+        "paintEvent",
+        "showMenuSig"
+      ]
+    },
+    "SubtitleLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "SvgIconEngine": {
+      "module": "icons/icon.py",
+      "methods": [
+        "clone",
+        "paint",
+        "pixmap"
+      ]
+    },
+    "SvgTitleBarButton": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": [
+        "paintEvent",
+        "setIcon"
+      ]
+    },
+    "SwitchButton": {
+      "module": "widgets/basic/switch_button.py",
+      "methods": [
+        "checked",
+        "checkedChanged",
+        "eventFilter",
+        "getOffText",
+        "getOnText",
+        "getSpacing",
+        "getText",
+        "isChecked",
+        "offText",
+        "onText",
+        "setChecked",
+        "setCheckedIndicatorColor",
+        "setOffText",
+        "setOnText",
+        "setSpacing",
+        "setText",
+        "setTextColor",
+        "spacing",
+        "text",
+        "toggleChecked"
+      ]
+    },
+    "SwitchSettingCard": {
+      "module": "widgets/settings/setting_card.py",
+      "methods": [
+        "checkedChanged",
+        "isChecked",
+        "setChecked",
+        "setValue"
+      ]
+    },
+    "SystemThemeListener": {
+      "module": "theme/listener.py",
+      "methods": [
+        "run",
+        "systemThemeChanged"
+      ]
+    },
+    "SystemTrayMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": [
+        "sizeHint"
+      ]
+    },
+    "TabBar": {
+      "module": "widgets/container/tab_view.py",
+      "methods": [
+        "addTab",
+        "clear",
+        "count",
+        "currentChanged",
+        "currentIndex",
+        "currentTab",
+        "insertTab",
+        "isMovable",
+        "isScrollable",
+        "isTabEnabled",
+        "isTabShadowEnabled",
+        "isTabVisible",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "movable",
+        "paintEvent",
+        "removeTab",
+        "removeTabByKey",
+        "scrollable",
+        "setAddButtonVisible",
+        "setCloseButtonDisplayMode",
+        "setCurrentIndex",
+        "setCurrentTab",
+        "setMovable",
+        "setScrollable",
+        "setTabData",
+        "setTabEnabled",
+        "setTabIcon",
+        "setTabMaximumWidth",
+        "setTabMinimumWidth",
+        "setTabSelectedBackgroundColor",
+        "setTabShadowEnabled",
+        "setTabText",
+        "setTabTextColor",
+        "setTabToolTip",
+        "setTabVisible",
+        "setTabsClosable",
+        "tab",
+        "tabAddRequested",
+        "tabBarClicked",
+        "tabBarDoubleClicked",
+        "tabCloseRequested",
+        "tabData",
+        "tabIcon",
+        "tabItem",
+        "tabMaxWidth",
+        "tabMaximumWidth",
+        "tabMinWidth",
+        "tabMinimumWidth",
+        "tabMoved",
+        "tabRect",
+        "tabRegion",
+        "tabShadowEnabled",
+        "tabText",
+        "tabToolTip",
+        "tabsClosable"
+      ]
+    },
+    "TabCloseButtonDisplayMode": {
+      "module": "widgets/container/tab_view.py",
+      "methods": [
+        "ALWAYS",
+        "NEVER",
+        "ON_HOVER"
+      ]
+    },
+    "TabItem": {
+      "module": "widgets/container/tab_view.py",
+      "methods": [
+        "closed",
+        "doubleClicked",
+        "enterEvent",
+        "leaveEvent",
+        "mouseDoubleClickEvent",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "resizeEvent",
+        "routeKey",
+        "setBorderRadius",
+        "setCloseButtonDisplayMode",
+        "setRouteKey",
+        "setSelected",
+        "setSelectedBackgroundColor",
+        "setShadowEnabled",
+        "setTextColor",
+        "sizeHint",
+        "slideTo"
+      ]
+    },
+    "TabToolButton": {
+      "module": "widgets/container/tab_view.py",
+      "methods": []
+    },
+    "TabWidget": {
+      "module": "widgets/container/tab_view.py",
+      "methods": [
+        "addPage",
+        "addTab",
+        "clear",
+        "count",
+        "currentChanged",
+        "currentIndex",
+        "currentWidget",
+        "insertTab",
+        "isMovable",
+        "isScrollable",
+        "isTabEnabled",
+        "isTabVisible",
+        "removeTab",
+        "setCloseButtonDisplayMode",
+        "setCurrentIndex",
+        "setCurrentWidget",
+        "setMovable",
+        "setScrollable",
+        "setTabBar",
+        "setTabData",
+        "setTabEnabled",
+        "setTabIcon",
+        "setTabMaximumWidth",
+        "setTabMinimumWidth",
+        "setTabSelectedBackgroundColor",
+        "setTabShadowEnabled",
+        "setTabText",
+        "setTabTextColor",
+        "setTabToolTip",
+        "setTabVisible",
+        "setTabsClosable",
+        "tabAddRequested",
+        "tabBarClicked",
+        "tabBarDoubleClicked",
+        "tabCloseRequested",
+        "tabData",
+        "tabIcon",
+        "tabMaximumWidth",
+        "tabMinimumWidth",
+        "tabText",
+        "tabToolTip",
+        "tabsClosable",
+        "widget"
+      ]
+    },
+    "TableBase": {
+      "module": "widgets/container/table_view.py",
+      "methods": [
+        "clearSelection",
+        "keyPressEvent",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "resizeEvent",
+        "selectAll",
+        "selectRow",
+        "setBorderRadius",
+        "setBorderVisible",
+        "setCheckedColor",
+        "setCurrentIndex",
+        "setItemDelegate",
+        "updateSelectedRows"
+      ]
+    },
+    "TableItemDelegate": {
+      "module": "widgets/container/table_view.py",
+      "methods": [
+        "createEditor",
+        "helpEvent",
+        "initStyleOption",
+        "paint",
+        "setCheckedColor",
+        "setHoverRow",
+        "setPressedRow",
+        "setSelectedRows",
+        "sizeHint",
+        "updateEditorGeometry"
+      ]
+    },
+    "TableItemToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "TableView": {
+      "module": "widgets/container/table_view.py",
+      "methods": [
+        "isSelectRightClickedRow",
+        "selectRightClickedRow",
+        "setSelectRightClickedRow"
+      ]
+    },
+    "TableWidget": {
+      "module": "widgets/container/table_view.py",
+      "methods": [
+        "isSelectRightClickedRow",
+        "selectRightClickedRow",
+        "setCurrentCell",
+        "setCurrentItem",
+        "setSelectRightClickedRow"
+      ]
+    },
+    "TankGauge": {
+      "module": "widgets/industrial/tank_gauge.py",
+      "methods": [
+        "decimals",
+        "limits",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "paintEvent",
+        "setDecimals",
+        "setFillColor",
+        "setLimits",
+        "setRange",
+        "setTitle",
+        "setUnit",
+        "setValue",
+        "sizeHint",
+        "title",
+        "unit",
+        "value"
+      ]
+    },
+    "Taskbar": {
+      "module": "window/frameless/utils/win32_utils.py",
+      "methods": [
+        "AUTO_HIDE_THICKNESS",
+        "BOTTOM",
+        "LEFT",
+        "NO_POSITION",
+        "RIGHT",
+        "TOP",
+        "getPosition",
+        "isAutoHide"
+      ]
+    },
+    "TeachTipBubble": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "paintEvent",
+        "setView"
+      ]
+    },
+    "TeachingTip": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "addWidget",
+        "closeEvent",
+        "create",
+        "eventFilter",
+        "make",
+        "setShadowEffect",
+        "setView",
+        "showEvent",
+        "view"
+      ]
+    },
+    "TeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "doLayout",
+        "draw",
+        "imagePosition",
+        "make",
+        "position"
+      ]
+    },
+    "TeachingTipTailPosition": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "BOTTOM",
+        "BOTTOM_LEFT",
+        "BOTTOM_RIGHT",
+        "LEFT",
+        "LEFT_BOTTOM",
+        "LEFT_TOP",
+        "NONE",
+        "RIGHT",
+        "RIGHT_BOTTOM",
+        "RIGHT_TOP",
+        "TOP",
+        "TOP_LEFT",
+        "TOP_RIGHT"
+      ]
+    },
+    "TeachingTipView": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "TextBrowser": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "contextMenuEvent"
+      ]
+    },
+    "TextEdit": {
+      "module": "widgets/basic/line_edit.py",
+      "methods": [
+        "contextMenuEvent"
+      ]
+    },
+    "TextEditMenu": {
+      "module": "widgets/feedback/menu.py",
+      "methods": []
+    },
+    "TextWrap": {
+      "module": "core/auto_wrap.py",
+      "methods": [
+        "EAST_ASAIN_WIDTH_TABLE",
+        "get_char_type",
+        "get_text_width",
+        "get_width",
+        "process_text_whitespace",
+        "split_long_token",
+        "tokenizer",
+        "wrap"
+      ]
+    },
+    "Theme": {
+      "module": "core/config.py",
+      "methods": [
+        "AUTO",
+        "DARK",
+        "LIGHT"
+      ]
+    },
+    "ThemeColor": {
+      "module": "theme/style_sheet.py",
+      "methods": [
+        "DARK_1",
+        "DARK_2",
+        "DARK_3",
+        "LIGHT_1",
+        "LIGHT_2",
+        "LIGHT_3",
+        "PRIMARY",
+        "color",
+        "name"
+      ]
+    },
+    "TimeEdit": {
+      "module": "widgets/basic/spin_box.py",
+      "methods": []
+    },
+    "TimePicker": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "getTime",
+        "isSecondVisible",
+        "panelInitialValue",
+        "secondVisible",
+        "setSecondVisible",
+        "setTime",
+        "time"
+      ]
+    },
+    "TimePickerBase": {
+      "module": "widgets/datetime/time_picker.py",
+      "methods": [
+        "getTime",
+        "isSecondVisible",
+        "reset",
+        "setSecondVisible",
+        "setTime",
+        "timeChanged"
+      ]
+    },
+    "TitleBar": {
+      "module": "window/frameless/titlebar/__init__.py",
+      "methods": []
+    },
+    "TitleBarBase": {
+      "module": "window/frameless/titlebar/__init__.py",
+      "methods": [
+        "canDrag",
+        "eventFilter",
+        "mouseDoubleClickEvent",
+        "mouseMoveEvent",
+        "mousePressEvent",
+        "setDoubleClickEnabled"
+      ]
+    },
+    "TitleBarButton": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": [
+        "enterEvent",
+        "getHoverBackgroundColor",
+        "getHoverColor",
+        "getNormalBackgroundColor",
+        "getNormalColor",
+        "getPressedBackgroundColor",
+        "getPressedColor",
+        "hoverBackgroundColor",
+        "hoverColor",
+        "isPressed",
+        "leaveEvent",
+        "mousePressEvent",
+        "normalBackgroundColor",
+        "normalColor",
+        "pressedBackgroundColor",
+        "pressedColor",
+        "setHoverBackgroundColor",
+        "setHoverColor",
+        "setNormalBackgroundColor",
+        "setNormalColor",
+        "setPressedBackgroundColor",
+        "setPressedColor",
+        "setState"
+      ]
+    },
+    "TitleBarButtonState": {
+      "module": "window/frameless/titlebar/title_bar_buttons.py",
+      "methods": [
+        "HOVER",
+        "NORMAL",
+        "PRESSED"
+      ]
+    },
+    "TitleLabel": {
+      "module": "widgets/basic/label.py",
+      "methods": [
+        "getFont"
+      ]
+    },
+    "ToggleButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "ToggleToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "ToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": [
+        "enterEvent",
+        "icon",
+        "leaveEvent",
+        "mousePressEvent",
+        "mouseReleaseEvent",
+        "paintEvent",
+        "setIcon",
+        "setProperty"
+      ]
+    },
+    "ToolTip": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "adjustPos",
+        "duration",
+        "hideEvent",
+        "setDuration",
+        "setText",
+        "showEvent",
+        "text"
+      ]
+    },
+    "ToolTipFilter": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "eventFilter",
+        "hideToolTip",
+        "setToolTipDelay",
+        "showToolTip"
+      ]
+    },
+    "ToolTipPosition": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "BOTTOM",
+        "BOTTOM_LEFT",
+        "BOTTOM_RIGHT",
+        "LEFT",
+        "RIGHT",
+        "TOP",
+        "TOP_LEFT",
+        "TOP_RIGHT"
+      ]
+    },
+    "ToolTipPositionManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": [
+        "make",
+        "position"
+      ]
+    },
+    "TopInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "TopLeftInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "TopLeftInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "TopLeftTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw"
+      ]
+    },
+    "TopLeftToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "TopRightInfoBadgeManager": {
+      "module": "widgets/basic/info_badge.py",
+      "methods": [
+        "position"
+      ]
+    },
+    "TopRightInfoBarManager": {
+      "module": "widgets/feedback/info_bar.py",
+      "methods": []
+    },
+    "TopRightTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "draw"
+      ]
+    },
+    "TopRightToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "TopTailTeachingTipManager": {
+      "module": "widgets/feedback/teaching_tip.py",
+      "methods": [
+        "doLayout",
+        "draw",
+        "imagePosition"
+      ]
+    },
+    "TopToolTipManager": {
+      "module": "widgets/feedback/tool_tip.py",
+      "methods": []
+    },
+    "TransitionStackedWidget": {
+      "module": "widgets/container/stacked_widget.py",
+      "methods": [
+        "addWidget",
+        "aniFinished",
+        "aniStart",
+        "insertWidget",
+        "isAnimationEnabled",
+        "setAnimationEnabled",
+        "setCurrentIndex",
+        "setCurrentWidget"
+      ]
+    },
+    "TranslateYAnimation": {
+      "module": "anim/animation.py",
+      "methods": [
+        "valueChanged",
+        "y"
+      ]
+    },
+    "TransparentDropDownPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TransparentDropDownToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TransparentPushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TransparentTogglePushButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TransparentToggleToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TransparentToolButton": {
+      "module": "widgets/basic/button.py",
+      "methods": []
+    },
+    "TreeItemDelegate": {
+      "module": "widgets/container/tree_view.py",
+      "methods": [
+        "initStyleOption",
+        "paint",
+        "setCheckedColor"
+      ]
+    },
+    "TreeView": {
+      "module": "widgets/container/tree_view.py",
+      "methods": [
+        "viewportEvent"
+      ]
+    },
+    "TreeViewBase": {
+      "module": "widgets/container/tree_view.py",
+      "methods": [
+        "drawBranches",
+        "setBorderRadius",
+        "setBorderVisible",
+        "setCheckedColor"
+      ]
+    },
+    "TreeWidget": {
+      "module": "widgets/container/tree_view.py",
+      "methods": [
+        "viewportEvent"
+      ]
+    },
+    "TrendChart": {
+      "module": "widgets/industrial/trend_chart.py",
+      "methods": [
+        "append",
+        "appendMany",
+        "channels",
+        "clear",
+        "isGridVisible",
+        "latest",
+        "minimumSizeHint",
+        "paintEvent",
+        "setChannelColor",
+        "setChannels",
+        "setGridVisible",
+        "setThresholds",
+        "setWindow",
+        "setYRange",
+        "sizeHint",
+        "thresholds",
+        "window",
+        "yRange"
+      ]
+    },
+    "Ui_MessageBox": {
+      "module": "widgets/feedback/dialog_box/dialog.py",
+      "methods": [
+        "cancelSignal",
+        "hideCancelButton",
+        "hideYesButton",
+        "setContentCopyable",
+        "yesSignal"
+      ]
+    },
+    "VBoxLayout": {
+      "module": "widgets/container/layout/v_box_layout.py",
+      "methods": [
+        "addWidget",
+        "addWidgets",
+        "deleteWidget",
+        "removeAllWidget",
+        "removeWidget"
+      ]
+    },
+    "VerticalFlipView": {
+      "module": "widgets/basic/flip_view.py",
+      "methods": []
+    },
+    "VerticalPipsPager": {
+      "module": "widgets/basic/pips_pager.py",
+      "methods": []
+    },
+    "VerticalSeparator": {
+      "module": "widgets/basic/separator.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
+    "VideoWidget": {
+      "module": "widgets/media/video_widget.py",
+      "methods": [
+        "enterEvent",
+        "hideEvent",
+        "leaveEvent",
+        "pause",
+        "play",
+        "player",
+        "resizeEvent",
+        "setVideo",
+        "stop",
+        "togglePlayState",
+        "wheelEvent"
+      ]
+    },
+    "VolumeButton": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "mutedChanged",
+        "setMuted",
+        "setVolume",
+        "volumeChanged"
+      ]
+    },
+    "VolumeView": {
+      "module": "widgets/media/media_play_bar.py",
+      "methods": [
+        "paintEvent",
+        "setMuted",
+        "setVolume"
+      ]
+    },
+    "WINDOWCOMPOSITIONATTRIB": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": [
+        "WCA_ACCENT_POLICY",
+        "WCA_ALLOW_NCPAINT",
+        "WCA_CAPTION_BUTTON_BOUNDS",
+        "WCA_CLOAK",
+        "WCA_CLOAKED",
+        "WCA_CORNER_STYLE",
+        "WCA_DISABLE_MOVESIZE_FEEDBACK",
+        "WCA_DISALLOW_PEEK",
+        "WCA_EVER_UNCLOAKED",
+        "WCA_EXCLUDED_FROM_DDA",
+        "WCA_EXCLUDED_FROM_LIVEPREVIEW",
+        "WCA_EXTENDED_FRAME_BOUNDS",
+        "WCA_FORCE_ACTIVEWINDOW_APPEARANCE",
+        "WCA_FORCE_ICONIC_REPRESENTATION",
+        "WCA_FREEZE_REPRESENTATION",
+        "WCA_HAS_ICONIC_BITMAP",
+        "WCA_HOLOGRAPHIC",
+        "WCA_LAST",
+        "WCA_NCADORNMENTINFO",
+        "WCA_NCRENDERING_ENABLED",
+        "WCA_NCRENDERING_EXILED",
+        "WCA_NCRENDERING_POLICY",
+        "WCA_NONCLIENT_RTL_LAYOUT",
+        "WCA_PART_COLOR",
+        "WCA_PASSIVEUPDATEMODE",
+        "WCA_THEME_ATTRIBUTES",
+        "WCA_TRANSITIONS_FORCEDISABLED",
+        "WCA_UNDEFINED",
+        "WCA_USEDARKMODECOLORS",
+        "WCA_VIDEO_OVERLAY_ACTIVE",
+        "WCA_VISUAL_OWNER"
+      ]
+    },
+    "WINDOWCOMPOSITIONATTRIBDATA": {
+      "module": "window/frameless/windows/c_structures.py",
+      "methods": []
+    },
+    "WindowMessage": {
+      "module": "window/frameless/utils/linux_utils.py",
+      "methods": []
+    },
+    "WindowsFramelessWindow": {
+      "module": "window/frameless/windows/__init__.py",
+      "methods": [
+        "BORDER_WIDTH",
+        "isSystemButtonVisible",
+        "nativeEvent",
+        "refreshBackgroundBlurEffect",
+        "resizeEvent",
+        "setResizeEnabled",
+        "setStayOnTop",
+        "setSystemTitleBarButtonVisible",
+        "setTitleBar",
+        "systemTitleBarRect",
+        "toggleStayOnTop",
+        "updateFrameless"
+      ]
+    },
+    "WindowsMoveResize": {
+      "module": "window/frameless/utils/win32_utils.py",
+      "methods": [
+        "starSystemResize",
+        "startSystemMove"
+      ]
+    },
+    "WindowsScreenCaptureFilter": {
+      "module": "window/frameless/utils/win32_utils.py",
+      "methods": [
+        "eventFilter",
+        "setScreenCaptureEnabled"
+      ]
+    },
+    "WindowsWindowEffect": {
+      "module": "window/frameless/windows/window_effect.py",
+      "methods": [
+        "addMenuShadowEffect",
+        "addShadowEffect",
+        "addWindowAnimation",
+        "disableBlurBehindWindow",
+        "disableMaximizeButton",
+        "enableBlurBehindWindow",
+        "removeBackgroundEffect",
+        "removeBorderAccentColor",
+        "removeMenuShadowEffect",
+        "removeShadowEffect",
+        "removeWindowAnimation",
+        "setAcrylicEffect",
+        "setAeroEffect",
+        "setBorderAccentColor",
+        "setMicaEffect"
+      ]
+    },
+    "YearCalendarView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": []
+    },
+    "YearScrollItemDelegate": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": []
+    },
+    "YearScrollView": {
+      "module": "widgets/datetime/calendar_view.py",
+      "methods": [
+        "currentPageRange",
+        "scrollToDate"
+      ]
+    },
+    "ZhDatePicker": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": []
+    },
+    "ZhDayFormatter": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "suffix"
+      ]
+    },
+    "ZhFormatter": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "decode",
+        "encode",
+        "suffix"
+      ]
+    },
+    "ZhMonthFormatter": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "suffix"
+      ]
+    },
+    "ZhYearFormatter": {
+      "module": "widgets/datetime/date_picker.py",
+      "methods": [
+        "suffix"
+      ]
+    },
+    "singledispatchmethod": {
+      "module": "core/overload.py",
+      "methods": [
+        "register"
+      ]
+    }
+  },
+  "functions": {
+    "accentColor": "widgets/industrial/base.py",
+    "addStyleSheet": "theme/style_sheet.py",
+    "applyThemeColor": "theme/style_sheet.py",
+    "asLampState": "widgets/industrial/base.py",
+    "autoFallbackThemeColor": "theme/color.py",
+    "borderColor": "widgets/industrial/base.py",
+    "checkAcrylicAvailability": "widgets/feedback/acrylic/acrylic_label.py",
+    "checkColumnIndex": "widgets/datetime/picker_base.py",
+    "checkIndex": "widgets/container/tab_view.py",
+    "createCheckableMenuItemDelegate": "widgets/feedback/menu.py",
+    "drawIcon": "icons/icon.py",
+    "drawPen": "widgets/industrial/base.py",
+    "drawSvgIcon": "icons/icon.py",
+    "exceptionHandler": "core/exception_handler.py",
+    "fallbackThemeColor": "theme/color.py",
+    "findWindow": "window/frameless/utils/win32_utils.py",
+    "fontFamilies": "theme/font.py",
+    "fontStyleSheet": "theme/font.py",
+    "formatValue": "widgets/industrial/base.py",
+    "fromqpixmap": "core/image_utils.py",
+    "gaussianBlur": "core/image_utils.py",
+    "getCurrentScreen": "core/screen.py",
+    "getCurrentScreenGeometry": "core/screen.py",
+    "getDpiForWindow": "window/frameless/utils/win32_utils.py",
+    "getFont": "theme/font.py",
+    "getIconColor": "icons/icon.py",
+    "getMonitorInfo": "window/frameless/utils/win32_utils.py",
+    "getNSWindow": "window/frameless/utils/mac_utils.py",
+    "getResizeBorderThickness": "window/frameless/utils/win32_utils.py",
+    "getStyleSheet": "theme/style_sheet.py",
+    "getStyleSheetFromFile": "theme/style_sheet.py",
+    "getSystemAccentColor": "window/frameless/utils/linux_utils.py",
+    "getSystemMetrics": "window/frameless/utils/win32_utils.py",
+    "gridColor": "widgets/industrial/base.py",
+    "isCompositionEnabled": "window/frameless/utils/win32_utils.py",
+    "isDarkTheme": "core/config.py",
+    "isDarkThemeMode": "core/config.py",
+    "isFullScreen": "window/frameless/utils/win32_utils.py",
+    "isGreaterEqualVersion": "window/frameless/utils/win32_utils.py",
+    "isGreaterEqualWin10": "window/frameless/utils/win32_utils.py",
+    "isGreaterEqualWin11": "window/frameless/utils/win32_utils.py",
+    "isGreaterEqualWin8_1": "window/frameless/utils/win32_utils.py",
+    "isMaximized": "window/frameless/utils/win32_utils.py",
+    "isSystemBorderAccentEnabled": "window/frameless/utils/win32_utils.py",
+    "isWin7": "window/frameless/utils/win32_utils.py",
+    "mix": "widgets/industrial/base.py",
+    "niceStep": "widgets/industrial/base.py",
+    "paintFont": "widgets/industrial/base.py",
+    "polarPoint": "widgets/industrial/base.py",
+    "qCleanupResources": "_rc/resource.py",
+    "qInitResources": "_rc/resource.py",
+    "recolorSvg": "icons/icon.py",
+    "releaseMouseLeftButton": "window/frameless/utils/win32_utils.py",
+    "renderQss": "theme/style_sheet.py",
+    "setCustomStyleSheet": "theme/style_sheet.py",
+    "setFont": "theme/font.py",
+    "setFontFamilies": "theme/font.py",
+    "setStyleSheet": "theme/style_sheet.py",
+    "setTheme": "theme/style_sheet.py",
+    "setThemeColor": "theme/style_sheet.py",
+    "starSystemResize": "window/frameless/utils/__init__.py",
+    "startSystemMove": "window/frameless/utils/__init__.py",
+    "stateColor": "widgets/industrial/base.py",
+    "subTextColor": "widgets/industrial/base.py",
+    "surfaceColor": "widgets/industrial/base.py",
+    "textColor": "widgets/industrial/base.py",
+    "theme": "core/config.py",
+    "themeColor": "theme/style_sheet.py",
+    "toQIcon": "icons/icon.py",
+    "toggleTheme": "theme/style_sheet.py",
+    "trackColor": "widgets/industrial/base.py",
+    "updateStyleSheet": "theme/style_sheet.py",
+    "validColor": "theme/color.py",
+    "withAlpha": "widgets/industrial/base.py",
+    "writeSvg": "icons/icon.py"
+  }
+}

@@ -76,6 +76,8 @@ include = [
     "/tests",
     "/docs",
     "/examples",
+    "/compat",
+    "/tools",
     "/CHANGELOG.md",
     "/CONTRIBUTING.md",
     "/LICENSE",

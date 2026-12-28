@@ -4,6 +4,21 @@ All appearance flows from one immutable `ThemeTokens` object owned by a
 `ThemeManager` singleton. Widgets never read colours from a file, an environment variable
 or a stylesheet; they read `self.tokens` while painting.
 
+## Where the numbers live
+
+`src/pulsewidgets/theme/tokens.json` is the only place colours, radius, spacing, typography
+and motion are written down. `theme/spec.py` reads that file and builds the frozen
+dataclasses; `light.py` / `dark.py` / `series.py` are one-line bindings to it, so nothing
+else in the package holds a colour constant.
+
+```bash
+python -m pytest tests/test_token_spec.py     # fails when a value drifts from the file
+```
+
+The same file carries `cross_lib`, which keeps `success` / `warning` / `error` byte-identical
+with the PyQt5 sibling `pulseui` (`pulseui/theme/color.py :: PulseSystemColor`). Retheming is
+one edit plus a test run: change `tokens.json`, run the test, regenerate the gallery images.
+
 ## Switching
 
 ```python
