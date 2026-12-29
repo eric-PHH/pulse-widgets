@@ -32,6 +32,13 @@ All notable changes to this project are documented here. The format follows
   intervals, so the drawn duty finally matches the `占空 25% (0.100 s)` read-out. Rendering:
   `docs/images/wave-widgets-{light,dark}.png`, card on the gallery's industrial page, tests in
   `tests/test_pulse_widgets.py`.
+- **`WaveScope` grew into a 1..4-channel mini scope.** `WaveScope(..., channels=2)` and
+  `setChannels(n)` (new channels clone the previous one at 0.7 amplitude), per-channel
+  `setChannel(i, kind=…, frequency=…, duty=…, amplitude=…, offset=…)`, `channel(i)` copies,
+  `vpp(i)` / `rms(i)` / `measure(i)` read-outs and a bottom row of `CHn 2.00Vpp 0.71RMS` that
+  shrinks to fit. Channel 1 follows the accent colour, then orange / green / violet, and every
+  read-out uses its channel colour. The single-channel API (`kind()`, `setKind()`,
+  `setDuty()`, …) still forwards to channel 1, so existing code keeps working.
 
 ## [0.2.0] — 2026-12-28
 

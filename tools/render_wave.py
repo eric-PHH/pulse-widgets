@@ -1,9 +1,20 @@
-"""出 WaveScope 八种波形的浅色 / 深色对照图（docs/images/wave-widgets-*.png）。"""
+"""出 WaveScope 波形对照图（docs/images/wave-widgets-*.png）。
+
+上半八种单通道波形，下半双通道对拍 + 四通道叠加，带 Vpp / RMS 读数。
+"""
 import os
 import sys
 
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QApplication, QFrame, QGridLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QApplication,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QVBoxLayout,
+    QWidget,
+)
 
 from pulsewidgets import Theme, WaveScope, setTheme
 from pulsewidgets.widgets.industrial.base import subTextColor, textColor
@@ -50,10 +61,34 @@ def buildPage():
         layout.setSpacing(2)
         layout.addWidget(title(name, subTextColor().name(), 11))
         scope = WaveScope(kind=kind, **kwargs)
-        scope.setFixedSize(228, 108)
+        scope.setFixedSize(228, 126)
         layout.addWidget(scope)
         grid.addWidget(cell, index // 4, index % 4)
     outer.addLayout(grid)
+
+    outer.addWidget(
+        title(
+            '多通道：CH1 跟强调色，CH2 橙 / CH3 绿 / CH4 紫，底部 Vpp / RMS 同色',
+            textColor().name(),
+        )
+    )
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    dual = WaveScope(kind='sin', frequency=2.5, channels=2)
+    dual.setChannel(1, kind='pulse', frequency=2.5, duty=0.10, amplitude=0.75)
+    dual.setFixedSize(482, 152)
+    row.addWidget(dual)
+
+    quad = WaveScope(kind='sin', frequency=3.0, channels=4)
+    quad.setChannel(1, kind='square', frequency=3.0, duty=0.5, amplitude=0.70)
+    quad.setChannel(2, kind='tri', frequency=3.0, amplitude=0.45)
+    quad.setChannel(3, kind='pulse', frequency=3.0, duty=0.12, amplitude=0.85)
+    quad.setFixedSize(482, 152)
+    row.addWidget(quad)
+
+    outer.addLayout(row)
 
     return page
 

@@ -1608,6 +1608,35 @@ mark = PulseMark("pulse", size=24, tagline="自绘 · 零依赖")
         wave.addWidget(
             _label("一个控件一种信号：周期数是“屏上能看到几周”，占空比只对方波 / 脉冲有效", "hint")
         )
+
+        multi_row = QHBoxLayout()
+        multi_row.setSpacing(12)
+        for caption, channels, setup in (
+            ("双通道对拍：CH1 正弦 + CH2 10% 脉冲", 2, "dual"),
+            ("四路叠加：CH1 正弦 / CH2 方波 / CH3 三角 / CH4 脉冲", 4, "quad"),
+        ):
+            cell = QVBoxLayout()
+            cell.setSpacing(2)
+            cell.addWidget(_label(caption, "hint"))
+            scope = WaveScope(kind="sin", frequency=2.5, channels=channels)
+            if setup == "dual":
+                scope.setChannel(1, kind="pulse", frequency=2.5, duty=0.1, amplitude=0.75)
+            else:
+                scope.setChannel(1, kind="square", frequency=2.5, duty=0.5, amplitude=0.7)
+                scope.setChannel(2, kind="tri", frequency=2.5, amplitude=0.5)
+                scope.setChannel(3, kind="pulse", frequency=2.5, duty=0.12, amplitude=0.85)
+            scope.setMinimumSize(300, 130)
+            cell.addWidget(scope)
+            multi_row.addLayout(cell)
+        multi_row.addStretch(1)
+        wave.addLayout(multi_row)
+        wave.addWidget(
+            _label(
+                "多通道最多 4 路：CH1 强调色，CH2 橙 / CH3 绿 / CH4 紫，"
+                "底部给 Vpp / RMS 读数",
+                "hint",
+            )
+        )
         self.body.addWidget(wave_card)
         self.body.addStretch(1)
 

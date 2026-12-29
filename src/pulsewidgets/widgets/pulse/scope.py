@@ -1,13 +1,14 @@
-"""WaveScope —— 迷你波形示波器。
+"""WaveScope —— 迷你数字示波器。
 
-一个控件画一种信号：正弦、方波、三角、锯齿、脉冲、心电、扫频、噪声。
-只保留"看波形"需要的参数：可见周期数、幅度、占空比（方波 / 脉冲）、直流偏移、相位。
+一个控件画一路或多路信号：正弦、方波、三角、锯齿、脉冲、心电、扫频、噪声。
+每路各自有周期数、幅度、占空比、直流偏移，底部直接给 Vpp / RMS 读数，
+多路上屏就是"一屏对拍"——工业现场不用再摆一排单通道图表。
 触发串、电平、频谱分别交给 PulseTrain / LevelMeter / SpectrumBars。
 """
 import math
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, QTimer
-from PySide6.QtGui import QPainter, QPainterPath
+from PySide6.QtGui import QColor, QPainter, QPainterPath
 from PySide6.QtWidgets import QSizePolicy
 
 from ..industrial.base import (
@@ -16,6 +17,7 @@ from ..industrial.base import (
     borderColor,
     drawPen,
     gridColor,
+    isDarkTheme,
     subTextColor,
     withAlpha,
 )
@@ -31,6 +33,24 @@ KIND_LABELS = {
     'ecg': '心电 ECG',
     'chirp': '扫频 CHR',
     'noise': '噪声 NSE',
+}
+
+# 通道 1 起用固定色（浅色 / 深色各一套），通道 0 始终跟随 themeColor
+CHANNEL_COLORS = (
+    ('#009FAA', '#29F1FF'),
+    ('#C2410C', '#FF9B6B'),
+    ('#1F9D55', '#7DDC9A'),
+    ('#7C3AED', '#C4A7FF'),
+)
+
+# 各波形的有效值系数（相对幅度），方波 / 脉冲按占空比现算
+RMS_COEF = {
+    'sin': 0.7071,
+    'tri': 0.5774,
+    'saw': 0.5774,
+    'ecg': 0.30,
+    'chirp': 0.7071,
+    'noise': 0.42,
 }
 
 
@@ -81,7 +101,9 @@ def sampleWave(kind, t, duty=0.5, frequency=3.0):
 
 
 class WaveScope(IndustrialWidget):
-    """ 迷你波形示波器（单通道） """
+    """ 迷你数字示波器（1..4 通道，各通道独立波形与参数） """
+
+    MAX_CHANNELS = 4
 
     def __init__(
         self,
@@ -92,78 +114,68 @@ class WaveScope(IndustrialWidget):
         duty=0.5,
         offset=0.0,
         unit='V',
+        channels=1,
     ):
         super().__init__(parent)
-        self._kind = self._checkKind(kind)
-        self._frequency = max(0.5, float(frequency))
-        self._amplitude = max(0.05, min(1.0, float(amplitude)))
-        self._duty = max(0.02, min(0.98, float(duty)))
-        self._offset = max(-0.8, min(0.8, float(offset)))
         self._unit = unit
         self._phase = 0.0
         self._animated = False
+        self._series = [self._seriesOf(kind, frequency, amplitude, duty, offset)]
+        self.setChannels(channels)
         self._timer = QTimer(self)
         self._timer.setInterval(40)
         self._timer.timeout.connect(self._advance)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-        self.setMinimumSize(96, 64)
+        self.setMinimumSize(96, 70)
 
     # ---------- 属性 ----------
 
-    def _checkKind(self, kind):
+    @staticmethod
+    def _checkKind(kind):
         value = str(kind).lower()
         if value not in KINDS:
             raise ValueError(f'unknown wave kind: {kind!r}, expected one of {KINDS}')
         return value
 
+    @classmethod
+    def _seriesOf(cls, kind, frequency, amplitude, duty, offset):
+        return {
+            'kind': cls._checkKind(kind),
+            'frequency': max(0.5, float(frequency)),
+            'amplitude': max(0.05, min(1.0, float(amplitude))),
+            'duty': max(0.02, min(0.98, float(duty))),
+            'offset': max(-0.8, min(0.8, float(offset))),
+        }
+
     def kind(self):
-        return self._kind
+        return self._series[0]['kind']
 
     def setKind(self, kind):
-        self._kind = self._checkKind(kind)
-        self.update()
-
-    def label(self):
-        """ 当前波形的中文 / 缩写标签 """
-        return KIND_LABELS[self._kind]
-
-    def caption(self):
-        """ 画在控件左上角的说明：周期波形给周期数，其余给各自的参数 """
-        if self._kind in ('sin', 'square', 'tri', 'saw', 'pulse'):
-            return f'{self._frequency:g} 周期 / 屏'
-        if self._kind == 'ecg':
-            return f'{self._frequency:g} 心搏 / 屏'
-        if self._kind == 'chirp':
-            return 'f 0.35× → 1.9×'
-        return '每屏 4096 点'
+        self.setChannel(0, kind=kind)
 
     def frequency(self):
-        return self._frequency
+        return self._series[0]['frequency']
 
     def setFrequency(self, cycles):
-        self._frequency = max(0.5, float(cycles))
-        self.update()
+        self.setChannel(0, frequency=cycles)
 
     def amplitude(self):
-        return self._amplitude
+        return self._series[0]['amplitude']
 
     def setAmplitude(self, amplitude):
-        self._amplitude = max(0.05, min(1.0, float(amplitude)))
-        self.update()
+        self.setChannel(0, amplitude=amplitude)
 
     def duty(self):
-        return self._duty
+        return self._series[0]['duty']
 
     def setDuty(self, duty):
-        self._duty = max(0.02, min(0.98, float(duty)))
-        self.update()
+        self.setChannel(0, duty=duty)
 
     def offset(self):
-        return self._offset
+        return self._series[0]['offset']
 
     def setOffset(self, offset):
-        self._offset = max(-0.8, min(0.8, float(offset)))
-        self.update()
+        self.setChannel(0, offset=offset)
 
     def unit(self):
         return self._unit
@@ -178,6 +190,88 @@ class WaveScope(IndustrialWidget):
     def setPhase(self, phase):
         self._phase = float(phase) % 1.0
         self.update()
+
+    def label(self):
+        """ 通道 1 的中文 / 缩写标签 """
+        return KIND_LABELS[self._series[0]['kind']]
+
+    def caption(self):
+        """ 画在控件左上角的说明：周期波形给周期数，其余给各自的参数 """
+        first = self._series[0]
+        if first['kind'] in ('sin', 'square', 'tri', 'saw', 'pulse'):
+            return f"{first['frequency']:g} 周期 / 屏"
+        if first['kind'] == 'ecg':
+            return f"{first['frequency']:g} 心搏 / 屏"
+        if first['kind'] == 'chirp':
+            return 'f 0.35× → 1.9×'
+        return '每屏 4096 点'
+
+    def scaleText(self):
+        """ 右上角的量程：单通道给 ±幅度，多通道额外标出通道数 """
+        text = f'±{self._series[0]["amplitude"]:.2f} {self._unit}'
+        if len(self._series) > 1:
+            return f'{len(self._series)} CH · {text}'
+        return text
+
+    def channels(self):
+        return len(self._series)
+
+    def setChannels(self, count):
+        """ 扩 / 缩通道数；新增通道先复制上一路，幅度按 0.7 递减排开 """
+        count = max(1, min(self.MAX_CHANNELS, int(count)))
+        while len(self._series) < count:
+            clone = dict(self._series[len(self._series) - 1])
+            clone['amplitude'] = max(0.05, clone['amplitude'] * 0.7)
+            clone['offset'] = 0.0
+            self._series.append(clone)
+        del self._series[count:]
+        self.update()
+
+    def channel(self, index=0):
+        """ 取某通道的参数（副本） """
+        return dict(self._series[index])
+
+    def setChannel(
+        self,
+        index,
+        kind=None,
+        frequency=None,
+        amplitude=None,
+        duty=None,
+        offset=None,
+    ):
+        """ 改某通道的参数；传 None 的项保持不动 """
+        if not 0 <= int(index) < len(self._series):
+            raise IndexError(f'channel index out of range: {index}')
+        series = self._series[int(index)]
+        if kind is not None:
+            series['kind'] = self._checkKind(kind)
+        if frequency is not None:
+            series['frequency'] = max(0.5, float(frequency))
+        if amplitude is not None:
+            series['amplitude'] = max(0.05, min(1.0, float(amplitude)))
+        if duty is not None:
+            series['duty'] = max(0.02, min(0.98, float(duty)))
+        if offset is not None:
+            series['offset'] = max(-0.8, min(0.8, float(offset)))
+        self.update()
+
+    def vpp(self, index=0):
+        """ 峰峰值 """
+        return 2.0 * self._series[index]['amplitude']
+
+    def rms(self, index=0):
+        """ 有效值（按波形系数估算；方波 / 脉冲按占空比算） """
+        series = self._series[index]
+        if series['kind'] in ('square', 'pulse'):
+            coef = math.sqrt(series['duty'])
+        else:
+            coef = RMS_COEF.get(series['kind'], 0.7071)
+        return series['amplitude'] * coef
+
+    def measure(self, index=0):
+        """ (Vpp, RMS) """
+        return self.vpp(index), self.rms(index)
 
     def isAnimated(self):
         return self._animated
@@ -207,9 +301,15 @@ class WaveScope(IndustrialWidget):
         self.update()
 
     def sizeHint(self):
-        return QSize(200, 120)
+        return QSize(200, 140)
 
     # ---------- 绘制 ----------
+
+    def _seriesColor(self, index):
+        if index == 0:
+            return accentColor()
+        light, dark = CHANNEL_COLORS[index % len(CHANNEL_COLORS)]
+        return QColor(dark if isDarkTheme() else light)
 
     def paintEvent(self, event):
         p = QPainter(self)
@@ -217,17 +317,17 @@ class WaveScope(IndustrialWidget):
 
         width = float(self.width())
         height = float(self.height())
-        header = max(16.0, height * 0.20)
+        header = max(16.0, min(24.0, height * 0.16))
+        measure_h = 16.0 if height >= 110.0 else 0.0
         area = QRectF(
             10.0,
             header + 2.0,
             max(10.0, width - 20.0),
-            max(16.0, height - header - 12.0),
+            max(16.0, height - header - measure_h - 10.0),
         )
 
-        # 标题行：波形名 + 幅度
         font = self.font()
-        font.setPointSizeF(max(7.0, header * 0.52))
+        font.setPointSizeF(max(7.0, header * 0.42))
         p.setFont(font)
         p.setPen(subTextColor())
         p.drawText(
@@ -238,10 +338,10 @@ class WaveScope(IndustrialWidget):
         p.drawText(
             QRectF(area.right() - area.width() * 0.4, 0, area.width() * 0.4, header),
             Qt.AlignVCenter | Qt.AlignRight,
-            f'±{self._amplitude:.2f} {self._unit}',
+            self.scaleText(),
         )
 
-        # 网格 8×4
+        # 网格 8 × 4
         p.setPen(drawPen(gridColor(), 1.0))
         for i in range(1, 8):
             x = area.left() + area.width() * i / 8.0
@@ -250,35 +350,67 @@ class WaveScope(IndustrialWidget):
             y = area.top() + area.height() * j / 4.0
             p.drawLine(QPointF(area.left(), y), QPointF(area.right(), y))
 
-        # 基线（跟着直流偏移走）
-        mid = area.center().y() - self._offset * area.height() * 0.42
+        # 通道 1 的基线（跟着它的直流偏移走）
+        mid = area.center().y() - self._series[0]['offset'] * area.height() * 0.42
         p.setPen(drawPen(withAlpha(subTextColor(), 80), 1.0, dash=True))
         p.drawLine(QPointF(area.left(), mid), QPointF(area.right(), mid))
 
-        # 波形：逐像素采样，扫频/噪声这类非线性也画得平顺
-        amp = self._amplitude * area.height() * 0.44
-        path = QPainterPath()
+        # 逐通道画波形：逐像素采样，扫频 / 噪声这类非线性也平顺
         step = max(0.35, area.width() / 1400.0)
-        x = area.left()
-        first = True
-        while x <= area.right() + 0.5:
-            t = (x - area.left()) / area.width() * self._frequency + self._phase
-            y = mid - sampleWave(self._kind, t, self._duty, self._frequency) * amp
-            if first:
-                path.moveTo(x, y)
-                first = False
-            else:
-                path.lineTo(x, y)
-            x += step
-
         p.setClipRect(area)
-        p.setPen(drawPen(withAlpha(accentColor(), 42), 4.0, roundCap=True))
-        p.drawPath(path)
-        p.setPen(drawPen(accentColor(), 1.8, roundCap=True))
-        p.drawPath(path)
+        for index, series in enumerate(self._series):
+            amp = series['amplitude'] * area.height() * 0.44
+            base_y = area.center().y() - series['offset'] * area.height() * 0.42
+            path = QPainterPath()
+            x = area.left()
+            first = True
+            while x <= area.right() + 0.5:
+                t = (x - area.left()) / area.width() * series['frequency'] + self._phase
+                y = base_y - sampleWave(
+                    series['kind'], t, series['duty'], series['frequency']
+                ) * amp
+                if first:
+                    path.moveTo(x, y)
+                    first = False
+                else:
+                    path.lineTo(x, y)
+                x += step
+            color = self._seriesColor(index)
+            if index == 0:
+                p.setPen(drawPen(withAlpha(color, 42), 4.0, roundCap=True))
+                p.drawPath(path)
+            p.setPen(drawPen(color, 1.8, roundCap=True))
+            p.drawPath(path)
         p.setClipping(False)
 
         # 外框
         p.setPen(drawPen(borderColor(), 1.0))
         p.setBrush(Qt.NoBrush)
         p.drawRoundedRect(area, 4.0, 4.0)
+
+        # 测量行：每通道 Vpp / RMS，多通道时带 CHn 前缀，放不下就缩字号
+        if measure_h:
+            tags = 'CH%d  ' if len(self._series) > 1 else ''
+            texts = []
+            for index in range(len(self._series)):
+                vpp, rms = self.measure(index)
+                prefix = tags % (index + 1) if tags else ''
+                texts.append(f'{prefix}{vpp:.2f}Vpp  {rms:.2f}RMS')
+            base = max(6.0, measure_h * 0.62)
+            for scale in (1.0, 0.9, 0.8, 0.7, 0.62):
+                font.setPointSizeF(max(5.0, base * scale))
+                p.setFont(font)
+                metrics = p.fontMetrics()
+                total = sum(metrics.horizontalAdvance(t) + 14.0 for t in texts)
+                if total <= width - 20.0:
+                    break
+            x = 10.0
+            y = area.bottom() + 2.0
+            for index, text in enumerate(texts):
+                p.setPen(self._seriesColor(index))
+                p.drawText(
+                    QRectF(x, y, metrics.horizontalAdvance(text) + 6.0, measure_h),
+                    Qt.AlignVCenter | Qt.AlignLeft,
+                    text,
+                )
+                x += metrics.horizontalAdvance(text) + 14.0

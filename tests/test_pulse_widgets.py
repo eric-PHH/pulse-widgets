@@ -170,6 +170,31 @@ def test_wave_scope_captions(qtbot):
     assert scope.caption() == "每屏 4096 点"
 
 
+def test_wave_scope_channels_and_measure(qtbot):
+    scope = WaveScope(kind="sin", frequency=2.5, channels=2)
+    qtbot.addWidget(scope)
+    assert scope.channels() == 2
+    # 新增通道先复制上一路，幅度乘 0.7
+    assert scope.channel(1)["kind"] == "sin"
+    assert scope.channel(1)["amplitude"] == pytest.approx(0.7)
+    scope.setChannel(1, kind="pulse", frequency=2.5, duty=0.1, amplitude=0.75)
+    assert scope.channel(1)["kind"] == "pulse"
+    assert scope.vpp() == pytest.approx(2.0)
+    assert scope.measure(1) == pytest.approx((1.5, 0.75 * 0.1 ** 0.5))
+    assert scope.rms(0) == pytest.approx(0.7071, abs=1e-4)
+    assert scope.scaleText() == "2 CH · ±1.00 V"
+    scope.setChannels(9)
+    assert scope.channels() == WaveScope.MAX_CHANNELS
+    scope.setChannels(0)
+    assert scope.channels() == 1
+    assert scope.scaleText() == "±1.00 V"
+    # 单通道老写法仍然转发到通道 1
+    scope.setKind("tri")
+    assert scope.kind() == "tri"
+    with pytest.raises(IndexError):
+        scope.setChannel(2, kind="sin")
+
+
 def test_sample_wave_values():
     assert abs(sampleWave("sin", 0.0)) < 1e-9
     assert sampleWave("sin", 0.25) == pytest.approx(1.0)
@@ -197,6 +222,7 @@ def test_pulse_widgets_render_in_both_themes(qtbot, theme):
         (WaveScope(kind="ecg", frequency=1.2), 200, 120),
         (WaveScope(kind="chirp"), 200, 120),
         (WaveScope(kind="noise"), 200, 120),
+        (WaveScope(kind="sin", channels=4), 340, 150),
     ]
     for widget, width, height in cases:
         qtbot.addWidget(widget)
