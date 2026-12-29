@@ -85,8 +85,10 @@ from .widgets import (
     Threshold,
     TrendChart,
     VerdictPanel,
+    WaveScope,
     Zone,
     pulse_envelope,
+    sampleWave,
 )
 from .window import FramelessWindow, TitleBar, TitleBarButton
 
@@ -166,10 +168,12 @@ __all__ = [
     "TransparentToolButton",
     "TrendChart",
     "VerdictPanel",
+    "WaveScope",
     "Zone",
     "__version__",
     "isDarkTheme",
     "pulse_envelope",
+    "sampleWave",
     "setTheme",
     "setThemeColor",
     "system_accent",

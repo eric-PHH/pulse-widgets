@@ -1,4 +1,4 @@
-"""The Pulse motif widgets: ring, beacon, train, mark."""
+"""The Pulse motif widgets: ring, beacon, train, mark, and the wave scope."""
 
 from __future__ import annotations
 
@@ -13,7 +13,9 @@ from pulsewidgets import (
     PulseRing,
     PulseTrain,
     Theme,
+    WaveScope,
     pulse_envelope,
+    sampleWave,
     setTheme,
 )
 from pulsewidgets.widgets.industrial import IndustrialWidget
@@ -44,9 +46,9 @@ def alpha_ratio(image) -> float:
 
 
 def test_pulse_widgets_are_exported_and_industrial(qtbot):
-    for name in ("PulseRing", "PulseBeacon", "PulseTrain", "PulseMark"):
+    for name in ("PulseRing", "PulseBeacon", "PulseTrain", "PulseMark", "WaveScope"):
         assert hasattr(pulsewidgets, name)
-    for cls in (PulseRing, PulseBeacon, PulseTrain, PulseMark):
+    for cls in (PulseRing, PulseBeacon, PulseTrain, PulseMark, WaveScope):
         widget = cls()
         qtbot.addWidget(widget)
         assert isinstance(widget, IndustrialWidget)
@@ -130,6 +132,57 @@ def test_mark_size_and_envelope(qtbot):
     assert abs(pulse_envelope(0.0)) < 0.05
 
 
+def test_wave_scope_kinds_and_limits(qtbot):
+    scope = WaveScope(kind="sin", frequency=3.0)
+    qtbot.addWidget(scope)
+    assert scope.kind() == "sin"
+    assert scope.label().startswith("正弦")
+    assert scope.caption() == "3 周期 / 屏"
+    scope.setKind("pulse")
+    scope.setDuty(0.99)
+    assert scope.duty() == pytest.approx(0.98)
+    scope.setDuty(0.0)
+    assert scope.duty() == pytest.approx(0.02)
+    scope.setAmplitude(2.0)
+    assert scope.amplitude() == pytest.approx(1.0)
+    scope.setOffset(-3.0)
+    assert scope.offset() == pytest.approx(-0.8)
+    scope.setFrequency(0.1)
+    assert scope.frequency() == pytest.approx(0.5)
+    scope.setPhase(0.37)
+    assert scope.phase() == pytest.approx(0.37)
+    scope.show()
+    scope.setAnimated(True)
+    assert scope.isAnimated() is True
+    scope.setAnimated(False)
+    assert scope.isAnimated() is False
+    with pytest.raises(ValueError):
+        scope.setKind("sine")
+
+
+def test_wave_scope_captions(qtbot):
+    scope = WaveScope(kind="ecg", frequency=2.0)
+    qtbot.addWidget(scope)
+    assert scope.caption() == "2 心搏 / 屏"
+    scope.setKind("chirp")
+    assert "→" in scope.caption()
+    scope.setKind("noise")
+    assert scope.caption() == "每屏 4096 点"
+
+
+def test_sample_wave_values():
+    assert abs(sampleWave("sin", 0.0)) < 1e-9
+    assert sampleWave("sin", 0.25) == pytest.approx(1.0)
+    assert sampleWave("square", 0.10, duty=0.25) == 1.0
+    assert sampleWave("square", 0.50, duty=0.25) == -1.0
+    assert sampleWave("tri", 0.5) == pytest.approx(1.0)
+    assert sampleWave("saw", 0.0) == pytest.approx(-1.0)
+    for kind in ("sin", "square", "tri", "saw", "pulse", "ecg", "chirp", "noise"):
+        for t in (0.0, 0.13, 0.37, 0.81, 1.6):
+            value = sampleWave(kind, t, 0.3, 4.0)
+            assert -1.0 <= value <= 1.0, (kind, t, value)
+
+
 @pytest.mark.parametrize("theme", [Theme.LIGHT, Theme.DARK])
 def test_pulse_widgets_render_in_both_themes(qtbot, theme):
     setTheme(theme)
@@ -139,6 +192,11 @@ def test_pulse_widgets_render_in_both_themes(qtbot, theme):
         (PulseBeacon("采集站 01", "run"), 150, 44),
         (PulseTrain(period=0.4, duty=0.35, cycles=4), 300, 96),
         (PulseMark("pulse", size=22, tagline="Pulse Widgets"), 260, 70),
+        (WaveScope(kind="sin"), 200, 120),
+        (WaveScope(kind="square", duty=0.25), 200, 120),
+        (WaveScope(kind="ecg", frequency=1.2), 200, 120),
+        (WaveScope(kind="chirp"), 200, 120),
+        (WaveScope(kind="noise"), 200, 120),
     ]
     for widget, width, height in cases:
         qtbot.addWidget(widget)

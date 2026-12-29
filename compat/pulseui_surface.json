@@ -2,7 +2,7 @@
   "schema": 1,
   "package": "pulseui",
   "version": "0.3.2",
-  "modules": 140,
+  "modules": 141,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -309,6 +309,7 @@
     "VerticalPipsPager",
     "VerticalSeparator",
     "VideoWidget",
+    "WaveScope",
     "ZhDatePicker",
     "applyThemeColor",
     "drawIcon",
@@ -325,6 +326,7 @@
     "qrouter",
     "renderQss",
     "resource",
+    "sampleWave",
     "setCustomStyleSheet",
     "setFont",
     "setFontFamilies",
@@ -636,6 +638,7 @@
     "VerticalPipsPager",
     "VerticalSeparator",
     "VideoWidget",
+    "WaveScope",
     "ZhDatePicker"
   ],
   "root_functions": [
@@ -651,6 +654,7 @@
     "isDarkThemeMode",
     "pulse_envelope",
     "renderQss",
+    "sampleWave",
     "setCustomStyleSheet",
     "setFont",
     "setFontFamilies",
@@ -6144,6 +6148,33 @@
       "module": "window/frameless/windows/c_structures.py",
       "methods": []
     },
+    "WaveScope": {
+      "module": "widgets/pulse/scope.py",
+      "methods": [
+        "amplitude",
+        "caption",
+        "duty",
+        "frequency",
+        "hideEvent",
+        "isAnimated",
+        "kind",
+        "label",
+        "offset",
+        "paintEvent",
+        "phase",
+        "setAmplitude",
+        "setAnimated",
+        "setDuty",
+        "setFrequency",
+        "setKind",
+        "setOffset",
+        "setPhase",
+        "setUnit",
+        "showEvent",
+        "sizeHint",
+        "unit"
+      ]
+    },
     "WindowMessage": {
       "module": "window/frameless/utils/linux_utils.py",
       "methods": []
@@ -6307,6 +6338,7 @@
     "recolorSvg": "icons/icon.py",
     "releaseMouseLeftButton": "window/frameless/utils/win32_utils.py",
     "renderQss": "theme/style_sheet.py",
+    "sampleWave": "widgets/pulse/scope.py",
     "setCustomStyleSheet": "theme/style_sheet.py",
     "setFont": "theme/font.py",
     "setFontFamilies": "theme/font.py",

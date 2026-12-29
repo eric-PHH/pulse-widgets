@@ -73,6 +73,7 @@ from .. import (
     Threshold,
     TrendChart,
     VerdictPanel,
+    WaveScope,
     Zone,
 )
 from ..theme.manager import ThemeManager
@@ -1402,7 +1403,7 @@ print(panel.yieldRate())                       # 良率
 timer = CycleTimer("单件节拍", target=12.0)     # 超出目标数字转红
 timer.start(); timer.stop(); timer.reset()
 
-from pulsewidgets import PulseRing, PulseBeacon, PulseTrain, PulseMark
+from pulsewidgets import PulseRing, PulseBeacon, PulseTrain, PulseMark, WaveScope
 
 ring = PulseRing(62, 0, 100, unit="%", text="采集进度")
 ring.pulse()                                   # 打一圈扩散波纹
@@ -1574,6 +1575,40 @@ mark = PulseMark("pulse", size=24, tagline="自绘 · 零依赖")
             _label("呼吸光晕 + 扩散波纹；信标按状态色周期外扩；脉冲串右侧永远是“现在”", "hint")
         )
         self.body.addWidget(pulse_card)
+
+        wave_card = QFrame()
+        wave = QVBoxLayout(wave_card)
+        wave.setContentsMargins(16, 14, 16, 14)
+        wave.setSpacing(10)
+        wave.addWidget(
+            _label("波形：正弦 / 方波 / 三角 / 锯齿 / 脉冲 / 心电 / 扫频 / 噪声", "sectionTitle")
+        )
+        wave_grid = QGridLayout()
+        wave_grid.setHorizontalSpacing(12)
+        wave_grid.setVerticalSpacing(10)
+        wave_cells = [
+            ("sin", "3 周期", 3.0),
+            ("square", "占空 50%", 4.0),
+            ("tri", "线性升降", 3.0),
+            ("saw", "上升沿复位", 3.0),
+            ("pulse", "占空 12%", 2.0),
+            ("ecg", "P - QRS - T", 1.2),
+            ("chirp", "0.35× → 1.9×", 4.0),
+            ("noise", "宽带随机", 4.0),
+        ]
+        for index, (kind, caption, frequency) in enumerate(wave_cells):
+            cell = QVBoxLayout()
+            cell.setSpacing(2)
+            cell.addWidget(_label(caption, "hint"))
+            scope = WaveScope(kind=kind, frequency=frequency)
+            scope.setMinimumSize(210, 110)
+            cell.addWidget(scope)
+            wave_grid.addLayout(cell, index // 4, index % 4)
+        wave.addLayout(wave_grid)
+        wave.addWidget(
+            _label("一个控件一种信号：周期数是“屏上能看到几周”，占空比只对方波 / 脉冲有效", "hint")
+        )
+        self.body.addWidget(wave_card)
         self.body.addStretch(1)
 
 

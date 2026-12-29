@@ -106,6 +106,7 @@ thread — only property changes and painting must stay on the GUI thread.
 | `VerdictPanel` / `CycleTimer` | Pass/fail and takt time | OK/NG verdict slab with counts and yield rate, blinking; cycle timer that turns red past its target |
 | `PulseRing` / `PulseBeacon` | Pulse-motif feedback | breathing ring with a progress arc and one-shot ripples; beacon with state-coloured radar waves and an adjustable period |
 | `PulseTrain` / `PulseMark` | Trigger pulses, brand mark | square-wave trigger train with period, duty and trigger ticks scrolling right-to-left; ECG-style mark with word and tagline |
+| `WaveScope` | Single-channel scope | sine / square / triangle / saw / pulse / ECG / chirp / noise, visible-cycle count, duty, amplitude, DC offset, optional animated sweep, plus the `sampleWave()` helper |
 | `AlarmBadge` | Unacknowledged-alarm pill | blinking, levels, click-to-acknowledge signal |
 | `ChartWidget` | Base class for your own widgets | theme tokens, cached card background, `render_to_image`, scheduler hook-up |
 | `FramelessWindow` | Window shell | self-drawn title bar, DWM shadow, 8-way resize, Win11 Mica / Acrylic backdrop, snap layouts, theme-synced dark title bar |
@@ -134,6 +135,10 @@ The `Pulse*` four turn the package name into a visual motif — a breathing ring
 a trigger train and an ECG mark:
 
 ![Pulse motif, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/pulse-widgets-light.png)
+
+`WaveScope` draws the signal itself — sine, square, triangle, saw, pulse, ECG, chirp and noise:
+
+![Wave scopes, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/wave-widgets-light.png)
 
 ## Window shell
 

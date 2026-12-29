@@ -77,6 +77,7 @@ app.exec()
 | `VerdictPanel` / `CycleTimer` | 判定与节拍 | OK/NG 大字、计数与良率、闪烁；节拍计时超目标转红 |
 | `PulseRing` / `PulseBeacon` | Pulse 母题反馈 | 呼吸环 + 进度弧 + 一次性扩散波纹；信标按状态色周期外扩、周期可调 |
 | `PulseTrain` / `PulseMark` | 触发脉冲与品牌标记 | 方波触发串带周期/占空/触发打点自右向左滚动；ECG 波形 + 字标 + 标语 |
+| `WaveScope` | 单通道波形示波器 | 正弦 / 方波 / 三角 / 锯齿 / 脉冲 / 心电 / 扫频 / 噪声，可见周期数、占空比、幅度、直流偏移、可选扫动动画，另有 `sampleWave()` 取样本 |
 | `AlarmBadge` | 未确认告警角标 | 闪烁、等级、点击确认信号 |
 | `ChartWidget` | 自绘控件基类 | 主题令牌、卡片背景缓存、`render_to_image`、自动接入重绘调度 |
 | `FramelessWindow` | 窗口外壳 | 自绘标题栏、DWM 阴影、8 向缩放、Win11 Mica / 亚克力背景、贴靠布局、深色标题栏同步 |

@@ -121,7 +121,8 @@ class PulseTrain(IndustrialWidget):
         p.setFont(font)
         p.setPen(subTextColor())
         readout = (f'周期 {formatValue(self._period, 2)} {self._unit}    '
-                   f'占空 {round(self._duty * 100)}%    脉冲 {self._pulses}')
+                   f'占空 {round(self._duty * 100)}% ({formatValue(self._period * self._duty, 3)} '
+                   f'{self._unit})    脉冲 {self._pulses}')
         p.drawText(QRectF(10.0, 0, width - 20.0, header), Qt.AlignVCenter | Qt.AlignLeft, readout)
 
         # 轨道
@@ -151,26 +152,39 @@ class PulseTrain(IndustrialWidget):
             p.setPen(drawPen(withAlpha(accentColor(), 120), 1.0, dash=True))
             p.drawLine(QPointF(tx, area.top()), QPointF(tx, area.bottom()))
 
-        # 方波
+        # 方波：按像素逐点采样，占空比与读数严格一致
+        # （原来用 clamp 拼折线，首尾被裁到边界内，比例会糊成接近 50%）
         high = area.top() + 3.0
         low = area.bottom() - 3.0
-
-        def clamp(v):
-            return min(max(v, area.left()), area.right())
-
         path = QPainterPath()
-        x = area.left() - offset
-        path.moveTo(clamp(x), low)
-        for _ in range(self._cycles + 3):
-            rise = clamp(x)
-            fall = clamp(x + px * self._duty)
-            path.lineTo(rise, low)
-            path.lineTo(rise, high)
-            path.lineTo(fall, high)
-            path.lineTo(fall, low)
-            x += px
+        runs = []
+        run_start = None
+        x = area.left()
+        first = True
+        while x <= area.right() + 0.5:
+            phase = ((x - area.right() + offset) / px) % 1.0
+            on = phase < self._duty
+            y = high if on else low
+            if first:
+                path.moveTo(x, y)
+                first = False
+            else:
+                path.lineTo(x, y)
+            if on and run_start is None:
+                run_start = x
+            elif not on and run_start is not None:
+                runs.append((run_start, x))
+                run_start = None
+            x += 1.0
+        if run_start is not None:
+            runs.append((run_start, area.right()))
 
         p.setClipRect(area)
+        # 高电平填一层淡色，占空比一眼能看出来
+        p.setPen(Qt.NoPen)
+        p.setBrush(withAlpha(accentColor(), 30))
+        for left, right in runs:
+            p.drawRect(QRectF(left, high, max(0.0, right - left), low - high))
         p.setPen(drawPen(accentColor(), 2.0, roundCap=True))
         p.setBrush(Qt.NoBrush)
         p.drawPath(path)

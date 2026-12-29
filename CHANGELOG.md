@@ -24,6 +24,14 @@ All notable changes to this project are documented here. The format follows
   *now*) and `PulseMark` (ECG-style waveform with word and tagline for splashes and title
   bars, plus the `pulse_envelope()` helper). Rendering:
   `docs/images/pulse-widgets-{light,dark}.png`, tests: `tests/test_pulse_widgets.py`.
+- **`WaveScope`, a single-channel scope that draws the signal itself**: `sin`, `square`, `tri`,
+  `saw`, `pulse`, `ecg`, `chirp` and `noise`, with a visible-cycle count (`frequency`),
+  amplitude, duty (square / pulse), DC offset, phase and an optional `setAnimated(True)` sweep,
+  plus the `sampleWave(kind, t, duty, frequency)` helper so callers can sample the same curves
+  without a widget. `PulseTrain` now samples its square wave pixel by pixel and tints the high
+  intervals, so the drawn duty finally matches the `占空 25% (0.100 s)` read-out. Rendering:
+  `docs/images/wave-widgets-{light,dark}.png`, card on the gallery's industrial page, tests in
+  `tests/test_pulse_widgets.py`.
 
 ## [0.2.0] — 2026-12-28
 
