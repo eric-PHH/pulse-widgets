@@ -195,6 +195,33 @@ def test_wave_scope_channels_and_measure(qtbot):
         scope.setChannel(2, kind="sin")
 
 
+def test_wave_scope_trigger_and_run(qtbot):
+    scope = WaveScope(kind="sin", frequency=2.0, timeBase=0.01, triggerLevel=0.45)
+    qtbot.addWidget(scope)
+    assert scope.triggerLevel() == pytest.approx(0.45)
+    assert scope.triggerEdge() == "rise"
+    assert scope.timeBaseText() == "10 ms/格"
+    scope.setTriggerLevel(1.5)
+    assert scope.triggerLevel() == pytest.approx(0.95)
+    scope.setTriggerLevel(None)
+    assert scope.triggerLevel() is None
+    scope.setTriggerEdge("fall")
+    assert scope.triggerEdge() == "fall"
+    with pytest.raises(ValueError):
+        scope.setTriggerEdge("both")
+    scope.setTimeBase(0.002)
+    assert scope.timeBaseText() == "2 ms/格"
+    scope.setTimeBase(1.0)
+    assert scope.timeBaseText() == "1.00 s/格"
+    assert scope.isRunning() is True
+    scope.setRunning(False)
+    assert scope.isRunning() is False
+    scope.single()
+    assert scope.isRunning() is False
+    scope.setRunning(True)
+    assert scope.isRunning() is True
+
+
 def test_sample_wave_values():
     assert abs(sampleWave("sin", 0.0)) < 1e-9
     assert sampleWave("sin", 0.25) == pytest.approx(1.0)
@@ -223,6 +250,7 @@ def test_pulse_widgets_render_in_both_themes(qtbot, theme):
         (WaveScope(kind="chirp"), 200, 120),
         (WaveScope(kind="noise"), 200, 120),
         (WaveScope(kind="sin", channels=4), 340, 150),
+        (WaveScope(kind="sin", frequency=2.0, timeBase=0.01, triggerLevel=0.45), 320, 200),
     ]
     for widget, width, height in cases:
         qtbot.addWidget(widget)

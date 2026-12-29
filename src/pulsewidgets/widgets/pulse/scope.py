@@ -8,7 +8,7 @@
 import math
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, QTimer
-from PySide6.QtGui import QColor, QPainter, QPainterPath
+from PySide6.QtGui import QColor, QPainter, QPainterPath, QPolygonF
 from PySide6.QtWidgets import QSizePolicy
 
 from ..industrial.base import (
@@ -104,6 +104,9 @@ class WaveScope(IndustrialWidget):
     """ 迷你数字示波器（1..4 通道，各通道独立波形与参数） """
 
     MAX_CHANNELS = 4
+    EDGES = ('rise', 'fall')
+    # 触发标记用琥珀色，和通道配色区分开
+    TRIGGER_COLORS = ('#B45309', '#FBBF24')
 
     def __init__(
         self,
@@ -115,11 +118,20 @@ class WaveScope(IndustrialWidget):
         offset=0.0,
         unit='V',
         channels=1,
+        timeBase=0.02,
+        triggerLevel=None,
+        triggerEdge='rise',
     ):
         super().__init__(parent)
         self._unit = unit
         self._phase = 0.0
         self._animated = False
+        self._time_base = max(0.0005, min(5.0, float(timeBase)))
+        self._trigger_level = None
+        self.setTriggerLevel(triggerLevel)
+        self._trigger_edge = 'rise'
+        self.setTriggerEdge(triggerEdge)
+        self._running = True
         self._series = [self._seriesOf(kind, frequency, amplitude, duty, offset)]
         self.setChannels(channels)
         self._timer = QTimer(self)
@@ -206,6 +218,64 @@ class WaveScope(IndustrialWidget):
             return 'f 0.35× → 1.9×'
         return '每屏 4096 点'
 
+    def timeBase(self):
+        """ 横向标尺：一格代表多少秒（一屏 8 格） """
+        return self._time_base
+
+    def setTimeBase(self, seconds):
+        self._time_base = max(0.0005, min(5.0, float(seconds)))
+        self.update()
+
+    def timeBaseText(self):
+        """ 标尺读数：1 s 以下自动换到 ms / µs """
+        value = self._time_base
+        if value >= 0.1:
+            return f'{value:.2f} s/格'
+        if value >= 0.001:
+            return f'{value * 1000.0:.0f} ms/格'
+        return f'{value * 1e6:.0f} µs/格'
+
+    def triggerLevel(self):
+        """ 触发电平：0 = 屏底，1 = 屏顶，None = 不画触发线和触发点 """
+        return self._trigger_level
+
+    def setTriggerLevel(self, level):
+        if level is None:
+            self._trigger_level = None
+        else:
+            self._trigger_level = max(0.05, min(0.95, float(level)))
+        self.update()
+
+    def triggerEdge(self):
+        return self._trigger_edge
+
+    def setTriggerEdge(self, edge):
+        value = str(edge).lower()
+        if value not in self.EDGES:
+            raise ValueError(f'unknown trigger edge: {edge!r}, expected one of {self.EDGES}')
+        self._trigger_edge = value
+        self.update()
+
+    def isRunning(self):
+        return self._running
+
+    def setRunning(self, running):
+        """ RUN / STOP：停下后画面冻结，但仍然是同一屏数据 """
+        self._running = bool(running)
+        if not self._running:
+            self._timer.stop()
+        elif self._animated and self.isVisible():
+            self._timer.start()
+        self.update()
+
+    def single(self):
+        """ 单次捕获：冻结当前画面（下一次 setRunning(True) 才继续扫） """
+        self.setRunning(False)
+
+    def triggerColor(self):
+        light, dark = self.TRIGGER_COLORS
+        return QColor(dark if isDarkTheme() else light)
+
     def scaleText(self):
         """ 右上角的量程：单通道给 ±幅度，多通道额外标出通道数 """
         text = f'±{self._series[0]["amplitude"]:.2f} {self._unit}'
@@ -279,7 +349,7 @@ class WaveScope(IndustrialWidget):
     def setAnimated(self, animated):
         """ 打开后波形缓慢左移，像示波器在扫 """
         self._animated = bool(animated)
-        if self._animated and self.isVisible():
+        if self._animated and self._running and self.isVisible():
             self._timer.start()
         else:
             self._timer.stop()
@@ -289,7 +359,7 @@ class WaveScope(IndustrialWidget):
 
     def showEvent(self, event):  # noqa: N802
         super().showEvent(event)
-        if self._animated:
+        if self._animated and self._running:
             self._timer.start()
 
     def hideEvent(self, event):  # noqa: N802
@@ -297,6 +367,8 @@ class WaveScope(IndustrialWidget):
         self._timer.stop()
 
     def _advance(self):
+        if not self._running:
+            return
         self._phase = (self._phase + 0.03) % 1.0
         self.update()
 
@@ -357,6 +429,9 @@ class WaveScope(IndustrialWidget):
 
         # 逐通道画波形：逐像素采样，扫频 / 噪声这类非线性也平顺
         step = max(0.35, area.width() / 1400.0)
+        level = self._trigger_level
+        trig_y = area.bottom() - (level or 0.0) * area.height()
+        crossings = []                       # 通道 1 穿过触发电平的横坐标
         p.setClipRect(area)
         for index, series in enumerate(self._series):
             amp = series['amplitude'] * area.height() * 0.44
@@ -364,6 +439,7 @@ class WaveScope(IndustrialWidget):
             path = QPainterPath()
             x = area.left()
             first = True
+            prev_y = None
             while x <= area.right() + 0.5:
                 t = (x - area.left()) / area.width() * series['frequency'] + self._phase
                 y = base_y - sampleWave(
@@ -374,6 +450,14 @@ class WaveScope(IndustrialWidget):
                     first = False
                 else:
                     path.lineTo(x, y)
+                if index == 0 and level is not None and prev_y is not None:
+                    if self._trigger_edge == 'rise':
+                        hit = prev_y > trig_y >= y
+                    else:
+                        hit = prev_y < trig_y <= y
+                    if hit:
+                        crossings.append(x)
+                prev_y = y
                 x += step
             color = self._seriesColor(index)
             if index == 0:
@@ -387,6 +471,49 @@ class WaveScope(IndustrialWidget):
         p.setPen(drawPen(borderColor(), 1.0))
         p.setBrush(Qt.NoBrush)
         p.drawRoundedRect(area, 4.0, 4.0)
+
+        # 触发电平：琥珀色虚线 + 右端三角 + 通道 1 的穿越点
+        if level is not None:
+            trig = self.triggerColor()
+            p.setPen(drawPen(withAlpha(trig, 165), 1.0, dash=True))
+            p.drawLine(QPointF(area.left(), trig_y), QPointF(area.right(), trig_y))
+            p.setPen(Qt.NoPen)
+            p.setBrush(withAlpha(trig, 220))
+            p.drawPolygon(QPolygonF([
+                QPointF(area.right(), trig_y),
+                QPointF(area.right() - 7.0, trig_y - 4.5),
+                QPointF(area.right() - 7.0, trig_y + 4.5),
+            ]))
+            for px in crossings:
+                p.setBrush(withAlpha(trig, 40))
+                p.drawEllipse(QPointF(px, trig_y), 5.0, 5.0)
+                p.setBrush(withAlpha(trig, 230))
+                p.drawEllipse(QPointF(px, trig_y), 2.8, 2.8)
+            p.setBrush(Qt.NoBrush)
+            font.setPointSizeF(max(6.0, min(8.0, area.height() * 0.045)))
+            p.setFont(font)
+            p.setPen(trig)
+            p.drawText(
+                QRectF(area.left(), trig_y - 15.0, 60.0, 12.0),
+                Qt.AlignLeft | Qt.AlignVCenter,
+                f'T {level:.2f}',
+            )
+
+        # 屏内状态徽标：RUN / STOP + 当前横向标尺（屏太矮时不画，免得压住波形）
+        if area.height() >= 110.0:
+            font.setPointSizeF(max(6.0, min(8.0, area.height() * 0.05)))
+            p.setFont(font)
+            badge = f"{'RUN' if self._running else 'STOP'} · {self.timeBaseText()}"
+            metrics = p.fontMetrics()
+            badge_w = metrics.horizontalAdvance(badge) + 12.0
+            badge_rect = QRectF(area.left() + 6.0, area.top() + 5.0, badge_w, 15.0)
+            tint = accentColor() if self._running else subTextColor()
+            p.setPen(Qt.NoPen)
+            p.setBrush(withAlpha(tint, 30))
+            p.drawRoundedRect(badge_rect, 7.0, 7.0)
+            p.setBrush(Qt.NoBrush)
+            p.setPen(tint)
+            p.drawText(badge_rect, Qt.AlignCenter, badge)
 
         # 测量行：每通道 Vpp / RMS，多通道时带 CHn 前缀，放不下就缩字号
         if measure_h:

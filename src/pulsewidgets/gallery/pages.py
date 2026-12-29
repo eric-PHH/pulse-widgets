@@ -1626,6 +1626,10 @@ mark = PulseMark("pulse", size=24, tagline="自绘 · 零依赖")
                 scope.setChannel(2, kind="tri", frequency=2.5, amplitude=0.5)
                 scope.setChannel(3, kind="pulse", frequency=2.5, duty=0.12, amplitude=0.85)
             scope.setMinimumSize(300, 130)
+            if setup == "dual":
+                # 双通道那幅顺手打开触发线与标尺，展示示波器模式
+                scope.setTimeBase(0.02)
+                scope.setTriggerLevel(0.45)
             cell.addWidget(scope)
             multi_row.addLayout(cell)
         multi_row.addStretch(1)

@@ -6151,7 +6151,9 @@
     "WaveScope": {
       "module": "widgets/pulse/scope.py",
       "methods": [
+        "EDGES",
         "MAX_CHANNELS",
+        "TRIGGER_COLORS",
         "amplitude",
         "caption",
         "channel",
@@ -6160,6 +6162,7 @@
         "frequency",
         "hideEvent",
         "isAnimated",
+        "isRunning",
         "kind",
         "label",
         "measure",
@@ -6177,9 +6180,19 @@
         "setKind",
         "setOffset",
         "setPhase",
+        "setRunning",
+        "setTimeBase",
+        "setTriggerEdge",
+        "setTriggerLevel",
         "setUnit",
         "showEvent",
+        "single",
         "sizeHint",
+        "timeBase",
+        "timeBaseText",
+        "triggerColor",
+        "triggerEdge",
+        "triggerLevel",
         "unit",
         "vpp"
       ]

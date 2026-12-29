@@ -39,6 +39,12 @@ All notable changes to this project are documented here. The format follows
   shrinks to fit. Channel 1 follows the accent colour, then orange / green / violet, and every
   read-out uses its channel colour. The single-channel API (`kind()`, `setKind()`,
   `setDuty()`, …) still forwards to channel 1, so existing code keeps working.
+- **Scope front-panel controls**: `timeBase` / `setTimeBase()` (one division in seconds, 8 per
+  screen) with a `timeBaseText()` read-out that switches between s / ms / µs; `triggerLevel` /
+  `setTriggerLevel(0..1)` draws an amber level line, a right-edge marker and a dot on every
+  channel-1 crossing, with `triggerEdge` `"rise"` / `"fall"`; and `setRunning(False)` / `single()`
+  freeze the sweep while the read-outs stay on screen. The in-screen badge shows `RUN` / `STOP`
+  plus the time base, and is skipped when the plot is shorter than 110 px so small tiles stay clean.
 
 ## [0.2.0] — 2026-12-28
 
