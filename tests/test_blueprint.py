@@ -109,6 +109,15 @@ def test_published_templates_export(qtbot):
         compile(source, f"export_{template['name']}", "exec")
 
 
+@pytest.mark.skipif(not SIBLING_TEMPLATES.exists(), reason="需要主库 docs/templates.json")
+def test_own_templates_match_sibling_specs():
+    """本仓 templates.json 与 pulseui 那份的 spec 必须逐字一致，防止两库走散。"""
+    own = json.loads(OWN_TEMPLATES.read_text(encoding="utf-8"))["templates"]
+    sibling = json.loads(SIBLING_TEMPLATES.read_text(encoding="utf-8"))["templates"]
+    assert [t["name"] for t in own] == [t["name"] for t in sibling]
+    assert [t["spec"] for t in own] == [t["spec"] for t in sibling]
+
+
 def test_labels_and_table(qtbot):
     label = BodyLabel("正文")
     qtbot.addWidget(label)
