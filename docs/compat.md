@@ -105,17 +105,22 @@ host.setState("run", "运行中")
 
 Two differences stay inside this package on purpose:
 
-- **Icons.** `pulseui` maps `icon="HOME"` to an entry of its `PulseIcon` enum. This package bundles
-  no icon resources, so a string icon is ignored; pass a real `QIcon` if you want one drawn
-  (`addPage(..., icon=QIcon(...))`, `addCommand(..., icon=QIcon(...))`).
+- **Icons.** `pulseui` maps `icon="HOME"` to an entry of its `PulseIcon` enum, backed by SVG
+  files. This package bundles no icon resources: a string icon is drawn at runtime by
+  `pulsewidgets.icon` (23 names — see `iconNames()`), tinted by the theme. Real `QIcon` objects
+  still pass through unchanged, so `addPage(..., icon=QIcon(...))` behaves exactly as before.
 - **Sidebar position.** `addPage(..., position=...)` and `transparent=` are accepted and ignored:
   the sidebar here is a flat `NavigationSidebar`, always top-level, no grouped sections.
 
-`pulseui`'s second-generation tooling — the JSON blueprint (`buildFromBlueprint`,
-`exportBlueprintPython`, `blueprintSchema`) and the Qt-Designer-like `tools/designer.py` — is
-`pulseui`-only for now. The blueprint widget whitelist is keyed by pulseui's class names, and this
-package has no `BodyLabel` / `CaptionLabel` / `TableWidget` family to map them onto; shipping a
-half-mapping would break the "same document, either package" promise instead of keeping it.
+The JSON blueprint is available here too since 0.3.1 — `buildFromBlueprint` /
+`populateBlueprint` / `exportBlueprintPython` / `blueprintSchema` / `blueprintWidgetSpecs` plus the
+`BLUEPRINT_EXAMPLE` / `BLUEPRINT_WIDGETS` constants at the package root. It is an independent
+re-implementation (MIT package, no GPL code) over the same 37-widget whitelist, so
+`docs/templates.json` from the sibling repo drives either package unchanged: one document, either
+package. The only difference is what `exportBlueprintPython` emits — pulseui expands the spec into
+literal `addPage` / `addDock` / `addTool` calls, this package emits the spec plus a
+`buildFromBlueprint(SPEC)` call, because the spec has to be resolved locally (string icons, no
+`PulseIcon`). `tools/designer.py` (the Qt-Designer-like tool) still lives in the pulseui repo.
 
 
 ### Five more window shells (0.3.0)
@@ -137,6 +142,21 @@ Two differences, consistent with the icon rule above:
 * `StudioShell.addTool` draws a `QToolButton` instead of `TransparentToolButton`; visuals follow the
   theme tokens, behaviour (checkable / exclusive) is the same.
 
-The blueprint layer (`buildFromBlueprint` / `exportBlueprintPython`) still has no
-`menu` / `toolbar` / `dock` / `studio` / `tray` branches here — that stays `pulseui`-only until the
-widget whitelist can be mapped 1:1.
+The blueprint layer supports all seven shells (`host` / `panel` / `menu` / `toolbar` / `dock` /
+`studio` / `tray`) and the nine published templates build here without edits:
+
+```python
+import json, pulsewidgets
+spec = json.load(open("../docs/templates.json"))["templates"][3]["spec"]   # toolbar_shell
+win = pulsewidgets.buildFromBlueprint(spec)
+```
+
+### Label, table and spin box (0.3.1)
+
+`BodyLabel` / `StrongBodyLabel` / `CaptionLabel` / `SubtitleLabel` / `TitleLabel` /
+`LargeTitleLabel`, `TableWidget` and `SpinBox` close the whitelist gap the blueprint needed. Two
+notes:
+
+* There is no `surface_alt` token here; `TableWidget` paints `palette.card` for the alternating row
+  and `palette.surface` for the viewport.
+* `CaptionLabel` uses `palette.text_secondary`; `MainWindow`-style `TitleLabel` uses `palette.text`.

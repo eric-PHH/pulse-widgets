@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 
 from ..compat import isDarkTheme
 from ..controls.card import SimpleCardWidget
+from ..theme.manager import ThemeManager
 from ..widgets.industrial.base import LampState
 from .shell import (  # noqa: F401 - 私有基类按同包约定复用
     DARK_BACKGROUND,
@@ -162,6 +163,17 @@ class MenuShell(_ShellWindow):
 
 
 # --------------------------------------------------------------------------- 工具栏
+TOOLBAR_ICON_COLOR = "#FFFFFF"   # 工具条固定深色条（与 pulseui 一致），图标固定画白
+TOOLBAR_QSS = """
+QToolBar { background: #1c1c1c; border: none; padding: 3px 6px; spacing: 2px; }
+QToolBar::separator { background: rgba(255, 255, 255, 0.18); width: 1px; margin: 4px 8px; }
+QToolButton { padding: 4px; border-radius: 4px; background: transparent; }
+QToolButton:hover { background: rgba(255, 255, 255, 0.16); }
+QToolButton:checked { background: rgba(41, 241, 255, 0.30); }
+QToolButton:pressed { background: rgba(255, 255, 255, 0.26); }
+"""
+
+
 class ToolBarShell(_ShellWindow):
     """顶部图标工具栏 + 页头 + 页面栈：图标动作多、要常年一眼看到时用。
 
@@ -178,6 +190,7 @@ class ToolBarShell(_ShellWindow):
         self.toolBar.setFloatable(False)
         self.toolBar.setIconSize(QSize(int(iconSize), int(iconSize)))
         self.toolBar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        self.toolBar.setStyleSheet(TOOLBAR_QSS)
         self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.toolBar)
 
         self._actions: list = []
@@ -192,7 +205,7 @@ class ToolBarShell(_ShellWindow):
 
     def addTool(self, icon, slot=None, tooltip: str = "", checkable: bool = False,  # noqa: N802
                 name: str = ""):
-        action = QAction(_icon(icon) or QIcon(), tooltip or "", self)
+        action = QAction(_icon(icon, TOOLBAR_ICON_COLOR) or QIcon(), tooltip or "", self)
         action.setCheckable(bool(checkable))
         if slot is not None:
             action.triggered.connect(slot)
@@ -265,6 +278,29 @@ class DockShell(_ShellWindow):
 
         self._routes: dict = {}
         self._docks: dict = {}
+        self._dockSizes: list = []
+        self._applyWindowColor()
+
+    def _applyWindowColor(self) -> None:  # noqa: N802
+        """窗口本体 / 停靠区底色：系统深色主题下 QMainWindow 会用深色 palette。"""
+        color = DARK_BACKGROUND if isDarkTheme() else LIGHT_BACKGROUND
+        palette = self.palette()
+        tokens = ThemeManager.instance().tokens
+        palette.setColor(QPalette.ColorRole.Window, QColor(color))
+        palette.setColor(QPalette.ColorRole.Base, QColor(color))
+        palette.setColor(QPalette.ColorRole.WindowText, QColor(tokens.palette.text))
+        palette.setColor(QPalette.ColorRole.Text, QColor(tokens.palette.text))
+        palette.setColor(QPalette.ColorRole.ButtonText, QColor(tokens.palette.text))
+        self.setPalette(palette)
+        self.setAutoFillBackground(True)
+        self.tabs.setStyleSheet(
+            f"QTabWidget::pane {{ border: none; background: {color}; }}"
+            f"QTabBar::tab {{ padding: 6px 14px; border: none;"
+            f" color: {tokens.palette.text}; }}"
+            f"QTabBar::tab:selected {{ color: {tokens.palette.accent};"
+            f" border-bottom: 2px solid {tokens.palette.accent}; }}")
+        for dock in self._docks.values():
+            dock.setStyleSheet(f"QDockWidget {{ background: {color}; border: none; }}")
 
     def addPage(self, route: str, widget: QWidget, title: str = "", icon=None, **kwargs):  # noqa: N802
         widget.setObjectName(route)
@@ -301,12 +337,32 @@ class DockShell(_ShellWindow):
                 widget.setMinimumWidth(int(size))
                 dock.setMinimumWidth(int(size))
             else:
-                widget.setMinimumHeight(max(40, int(size) - 26))
-                dock.setMinimumHeight(int(size))
+                # 底部/顶部停靠：给足标题条与两行读数的余量（模板里的 size 只是参考）
+                need = int(size) + 24
+                widget.setMinimumHeight(need)
+                dock.setMinimumHeight(need + 26)
+            extra = 0 if key in ("left", "right") else 36   # 底部/顶部：标题条 + 内容余量
+            self._dockSizes.append(
+                (dock, int(size) + extra,
+                 Qt.Orientation.Horizontal if key in ("left", "right")
+                 else Qt.Orientation.Vertical))
         self._docks[name or title] = dock
+        self._applyWindowColor()
         if name:
             self.register(name, dock)
         return dock
+
+    def showEvent(self, event):  # noqa: N802
+        super().showEvent(event)
+        # resizeDocks 在窗口显示前不生效，显示后按记录统一定一次
+        horizontal = [(d, s) for d, s, o in self._dockSizes if o == Qt.Orientation.Horizontal]
+        vertical = [(d, s) for d, s, o in self._dockSizes if o == Qt.Orientation.Vertical]
+        if horizontal:
+            self.resizeDocks([d for d, _ in horizontal], [s for _, s in horizontal],
+                             Qt.Orientation.Horizontal)
+        if vertical:
+            self.resizeDocks([d for d, _ in vertical], [s for _, s in vertical],
+                             Qt.Orientation.Vertical)
 
     def dock(self, name: str):
         return self._docks.get(name)
@@ -337,10 +393,10 @@ class StudioShell(_ShellWindow):
         self.column.addWidget(self.footer)
 
         # 左：工具箱
-        self.toolBox = SimpleCardWidget(self.splitter)
+        self.toolBox = SimpleCardWidget(self.splitter, padding=4)   # 窄条工具箱，内边距要小
         self.toolBox.setFixedWidth(int(toolWidth))
-        self.toolLayout = QVBoxLayout(self.toolBox)
-        self.toolLayout.setContentsMargins(5, 6, 5, 6)
+        self.toolLayout = self.toolBox.content_layout()   # 卡片自带 body 布局，不能再 new 一个
+        self.toolLayout.setContentsMargins(2, 4, 2, 4)
         self.toolLayout.setSpacing(4)
         self.toolLayout.addStretch(1)
         self.splitter.addWidget(self.toolBox)
@@ -352,7 +408,7 @@ class StudioShell(_ShellWindow):
         canvasColumn.setSpacing(8)
         self._optionsBar = None
         self._canvasWidget = None
-        canvasColumn.addStretch(1)
+        canvasColumn.addStretch(0)   # 画布独占剩余高度，不再和 stretch 平分
         self._canvasColumn = canvasColumn
         self.splitter.addWidget(self.canvas)
 

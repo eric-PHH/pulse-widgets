@@ -24,8 +24,10 @@ from .compat import (
     toggleTheme,
 )
 from .controls import (
+    BodyLabel,
     Breadcrumb,
     Button,
+    CaptionLabel,
     CardWidget,
     CheckBox,
     ComboBox,
@@ -36,6 +38,7 @@ from .controls import (
     IconButton,
     InfoBadge,
     InfoBar,
+    LargeTitleLabel,
     LineEdit,
     Menu,
     MenuItem,
@@ -53,11 +56,19 @@ from .controls import (
     SegmentedWidget,
     SimpleCardWidget,
     Slider,
+    SpinBox,
+    StrongBodyLabel,
+    SubtitleLabel,
     Switch,
     TabEntry,
+    TableWidget,
     TabView,
     Tag,
+    TitleLabel,
 )
+from .icons import icon, iconNames
+from .scaffold import EXAMPLE as BLUEPRINT_EXAMPLE
+from .scaffold import WIDGETS as BLUEPRINT_WIDGETS
 from .scaffold import (
     DockShell,
     HostShell,
@@ -69,6 +80,11 @@ from .scaffold import (
     ToolBarShell,
     TrayShell,
 )
+from .scaffold import build as buildFromBlueprint
+from .scaffold import exportPython as exportBlueprintPython
+from .scaffold import populate as populateBlueprint
+from .scaffold import schema as blueprintSchema
+from .scaffold import widgetSpecs as blueprintWidgetSpecs
 from .theme import ThemeManager, system_accent, system_accent_hex
 from .widgets import (
     AlarmBadge,
@@ -103,15 +119,22 @@ from .widgets import (
 )
 from .window import FramelessWindow, TitleBar, TitleBarButton
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     "__version__",
     "AlarmBadge",
     "BarMeter",
+    "BLUEPRINT_EXAMPLE",
+    "BLUEPRINT_WIDGETS",
+    "blueprintSchema",
+    "blueprintWidgetSpecs",
+    "BodyLabel",
     "Breadcrumb",
     "BreadcrumbBar",
+    "buildFromBlueprint",
     "Button",
+    "CaptionLabel",
     "CardWidget",
     "ChartWidget",
     "CheckBox",
@@ -122,17 +145,21 @@ __all__ = [
     "CycleTimer",
     "DialGauge",
     "DockShell",
+    "exportBlueprintPython",
     "FramelessMainWindow",
     "FramelessWindow",
     "HeaderCardWidget",
     "HostShell",
+    "icon",
     "IconButton",
+    "iconNames",
     "IndustrialWidget",
     "InfoBadge",
     "InfoBar",
     "isDarkTheme",
     "LampChip",
     "LampState",
+    "LargeTitleLabel",
     "LevelMeter",
     "LineEdit",
     "LiveBarChart",
@@ -147,6 +174,7 @@ __all__ = [
     "PasswordLineEdit",
     "Pivot",
     "PivotItem",
+    "populateBlueprint",
     "PrimaryPushButton",
     "ProgressBar",
     "ProgressRing",
@@ -172,14 +200,18 @@ __all__ = [
     "Slider",
     "Sparkline",
     "SpectrumBars",
+    "SpinBox",
     "StatCard",
     "StatusLamp",
+    "StrongBodyLabel",
     "StudioShell",
+    "SubtitleLabel",
     "Switch",
     "SwitchButton",
     "system_accent",
     "system_accent_hex",
     "TabEntry",
+    "TableWidget",
     "TabView",
     "TabWidget",
     "Tag",
@@ -190,6 +222,7 @@ __all__ = [
     "Threshold",
     "TitleBar",
     "TitleBarButton",
+    "TitleLabel",
     "toggleTheme",
     "ToolBarShell",
     "ToolButton",

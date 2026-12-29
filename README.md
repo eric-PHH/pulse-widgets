@@ -190,9 +190,50 @@ change when swapping packages is the import line.
 
 ![Host window scaffold, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/scaffold-light.png)
 
-Icons: this package bundles no icon resources, so `icon="HOME"` is ignored — pass a `QIcon`.
-The JSON blueprint tooling (`buildFromBlueprint`, `exportBlueprintPython`) currently lives in
-`pulseui` only; see [`docs/compat.md`](docs/compat.md).
+Icons: no icon files ship with this package — `icon("PLAY")` draws one at runtime with
+`QPainter` (23 names: `PLAY`, `PAUSE`, `STOP`, `SYNC`, `REFRESH`, `SEARCH`, `SAVE`, `HEART`,
+`HOME`, `SETTINGS`, `CAMERA`, `POWER`, `BELL`, `EDIT`, `DELETE`, `FOLDER`, `CHART`, plus
+`ADD` / `CLOSE` / `CHECK`), tinted by the theme, so `icon="HOME"` works in shells and toolbars.
+A real `QIcon` still passes through untouched.
+
+## Seven shells, one JSON document
+
+`HostShell` and `PanelShell` come with five more siblings, all matching
+`pulseui.scaffold.shells` signature for signature:
+
+| `shell` | Layout | Use it for |
+|---|---|---|
+| `host` | sidebar + header + page stack + status bar | multi-page HMI (overview / station / params / log) |
+| `panel` | header + one body + status bar | one station per window |
+| `menu` | menu bar + header + page stack | classic desktop tools |
+| `toolbar` | dark icon strip + header + page stack | action-heavy screens, channel picker on the right |
+| `dock` | central tabs + four-way `QDockWidget`s | multi-pane workbench (VS / Creator style) |
+| `studio` | tool box + options bar + canvas + panel column | editor-style, one object at a time |
+| `tray` | tray icon + show/hide + tray menu + notifications | background sampling, always-on tools |
+
+| Toolbar | Dock | Studio |
+|---|---|---|
+| ![Toolbar shell](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-toolbar_shell.png) | ![Dock shell](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-dock_shell.png) | ![Studio shell](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-studio_shell.png) |
+
+The **blueprint layer** turns a JSON document into any of those shells — and the same
+`docs/templates.json` that `pulseui` ships builds here unchanged, all nine templates:
+
+```python
+import json, pulsewidgets as pw
+
+spec = json.load(open("docs/templates.json"))["templates"][3]["spec"]   # toolbar_shell
+win = pw.buildFromBlueprint(spec)        # -> QMainWindow
+win.show()
+
+pw.exportBlueprintPython(spec)           # runnable .py source (SPEC + build call)
+pw.blueprintSchema()                     # shells / widgets / spec / layout keys
+```
+
+Details: [`docs/blueprint.md`](docs/blueprint.md) and the AI-facing
+[`docs/skills/main-window-blueprint/SKILL.md`](docs/skills/main-window-blueprint/SKILL.md).
+The only difference from `pulseui`: `exportBlueprintPython` emits the spec plus a
+`buildFromBlueprint(SPEC)` call instead of expanded literal calls, because string icons are
+resolved locally. See [`docs/compat.md`](docs/compat.md).
 
 ## Gallery
 

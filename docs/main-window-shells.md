@@ -66,8 +66,8 @@ All seven share `_ShellMixin`: `register(name, widget)` / `widget(name)` / `widg
   package bundles no `PulseIcon` resources.
 * `ToolBarShell` uses Qt's `QToolBar` (themed) instead of pulseui's fully painted strip; the
   `addTool` / `addSeparator` / `addToolBarWidget(pushRight=)` API is identical.
-* The JSON blueprint layer (`buildFromBlueprint` / `exportBlueprintPython`) is still
-  `pulseui`-only — see `docs/compat.md` for why.
+* The JSON blueprint layer (`buildFromBlueprint` / `exportBlueprintPython`) works here too since
+  0.3.1, including all seven shells — see `docs/compat.md` and `docs/blueprint.md`.
 
 Screenshots of the same seven shells (light theme) live in the sibling repo under
 `examples/screenshots/09_host_shell.png` … `14_tray_shell.png`.

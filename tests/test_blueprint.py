@@ -1,0 +1,119 @@
+"""AI 蓝图：schema / build / exportPython，外加与主库 docs/templates.json 的跨包验证。
+
+本包没有蓝图生成器，``docs/templates.json`` 由 ``pulseui`` 的 ``tools/export_templates.py``
+产出；这里直接吃同一份文件，验证“一份文档两个包都能跑”。
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from PySide6.QtGui import QPixmap
+
+import pulsewidgets
+from pulsewidgets import (
+    BLUEPRINT_EXAMPLE,
+    BLUEPRINT_WIDGETS,
+    BodyLabel,
+    TableWidget,
+    blueprintSchema,
+    blueprintWidgetSpecs,
+    buildFromBlueprint,
+    exportBlueprintPython,
+    populateBlueprint,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = ROOT.parent / "docs" / "templates.json"
+
+
+def render(widget, width: int = 900, height: int = 600) -> QPixmap:
+    widget.resize(width, height)
+    pixmap = QPixmap(widget.size())
+    widget.render(pixmap)
+    return pixmap
+
+
+def test_root_exports():
+    for name in ("buildFromBlueprint", "exportBlueprintPython", "populateBlueprint",
+                 "blueprintSchema", "blueprintWidgetSpecs", "BLUEPRINT_EXAMPLE",
+                 "BLUEPRINT_WIDGETS"):
+        assert hasattr(pulsewidgets, name)
+        assert name in pulsewidgets.__all__
+
+
+def test_schema():
+    schema = blueprintSchema()
+    assert schema["version"] == 2
+    assert set(schema["shells"]) == {"host", "panel", "menu", "toolbar", "dock", "studio", "tray"}
+    assert schema["spec"]["shell"].__contains__("toolbar")
+    assert "StatusLamp" in schema["widgets"]
+    assert "WaveScope" in schema["widgets"]
+
+
+def test_widget_specs_are_reflected():
+    specs = blueprintWidgetSpecs()
+    assert len(specs) == len(BLUEPRINT_WIDGETS)
+    assert specs["WaveScope"]["kwargs"]["kind"] == "sin"
+    assert specs["StatusLamp"]["hints"]["state"].startswith("run")
+
+
+def test_example_builds(qtbot):
+    win = buildFromBlueprint(BLUEPRINT_EXAMPLE)
+    qtbot.addWidget(win)
+    assert win.pages() == ["overview"]
+    assert win.widget("load") is not None
+    assert not render(win).isNull()
+
+
+def test_export_python_compiles():
+    source = exportBlueprintPython(BLUEPRINT_EXAMPLE)
+    compile(source, "blueprint_export", "exec")
+    assert "buildFromBlueprint" in source
+    assert "SPEC" in source
+
+
+def test_populate_into_existing_shell(qtbot):
+    from pulsewidgets import HostShell
+
+    shell = HostShell("手建壳", "线体 A", footer={"left": "就绪"})
+    qtbot.addWidget(shell)
+    populateBlueprint(shell, BLUEPRINT_EXAMPLE)
+    assert shell.widget("trend") is not None
+
+
+@pytest.mark.skipif(not TEMPLATES.exists(), reason="需要主库 docs/templates.json")
+def test_published_templates_build(qtbot):
+    doc = json.loads(TEMPLATES.read_text(encoding="utf-8"))
+    assert doc["version"] == 2
+    built = []
+    for template in doc["templates"]:
+        win = buildFromBlueprint(template["spec"])
+        qtbot.addWidget(win)
+        assert not render(win).isNull(), template["name"]
+        built.append(template["name"])
+    assert len(built) == len(doc["templates"]) == 9
+    assert {"host_three_pages", "toolbar_shell", "tray_shell"} <= set(built)
+
+
+@pytest.mark.skipif(not TEMPLATES.exists(), reason="需要主库 docs/templates.json")
+def test_published_templates_export(qtbot):
+    doc = json.loads(TEMPLATES.read_text(encoding="utf-8"))
+    for template in doc["templates"]:
+        source = exportBlueprintPython(template["spec"])
+        compile(source, f"export_{template['name']}", "exec")
+
+
+def test_labels_and_table(qtbot):
+    label = BodyLabel("正文")
+    qtbot.addWidget(label)
+    table = TableWidget(0, 2)
+    qtbot.addWidget(table)
+    table.setColumnCount(3)
+    table.setHorizontalHeaderLabels(["通道", "增益", "阈值"])
+    table.setRowCount(1)
+    table.setCell(0, 0, "CH1")
+    assert table.columnCount() == 3
+    assert table.item(0, 0).text() == "CH1"

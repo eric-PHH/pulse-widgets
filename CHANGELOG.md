@@ -4,6 +4,31 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-29
+
+### Added
+
+- **JSON blueprint layer** (`pulsewidgets.scaffold`, also at the package root as
+  `buildFromBlueprint` / `populateBlueprint` / `exportBlueprintPython` / `blueprintSchema` /
+  `blueprintWidgetSpecs`, plus `BLUEPRINT_EXAMPLE` and `BLUEPRINT_WIDGETS`). Independent MIT
+  implementation over the same 37-widget whitelist as `pulseui`, so `docs/templates.json` builds
+  unchanged in either package. All seven shells are supported (`host` / `panel` / `menu` /
+  `toolbar` / `dock` / `studio` / `tray`). `exportBlueprintPython` emits the spec plus a
+  `buildFromBlueprint(SPEC)` call instead of expanded literal calls, because string icons have to
+  be resolved locally.
+- **Labels and table primitives**: `BodyLabel` `StrongBodyLabel` `CaptionLabel` `SubtitleLabel`
+  `TitleLabel` `LargeTitleLabel`, `TableWidget` and `SpinBox` — the whitelist gap the blueprint
+  needed.
+- **Named vector icons** (`pulsewidgets.icon` / `iconNames`, exported from the root): 23
+  QPainter-drawn glyphs (`play`, `pause`, `stop`, `sync`, `refresh`, `search`, `save`, `heart`,
+  `home`, `settings`, `camera`, `power`, `bell`, `edit`, `delete`, `folder`, `chart`, plus
+  `add` / `close` / `check`) tinted by the theme. String icons such as ``icon="PLAY"`` now work
+  in shells (`ToolBarShell` draws them white on its dark strip); real ``QIcon`` passes through.
+- `tools/render_templates.py` regenerates nine template screenshots into `docs/images/`.
+- `docs/blueprint.md` and `docs/skills/main-window-blueprint/SKILL.md` (AI-facing cheat sheet).
+- `tests/test_blueprint.py`: builds and exports all nine published templates from
+  `../docs/templates.json`.
+
 ## [Unreleased]
 
 ## [0.3.0] - 2026-12-29

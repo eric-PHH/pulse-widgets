@@ -142,9 +142,36 @@ host.goto("params")
 
 ![上位机主窗体骨架 · 亮色](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/scaffold-light.png)
 
-图标：本包不打包图标资源，`icon="HOME"` 这类字符串会被忽略，要画图标就直接传 `QIcon`。
-JSON 蓝图工具（`buildFromBlueprint`、`exportBlueprintPython`）目前只在 `pulseui` 里有，
-原因见 [`docs/compat.md`](docs/compat.md)。
+图标：本包不带图标文件，`icon("PLAY")` 由 `QPainter` 现画（23 个名字：`PLAY`、`PAUSE`、
+`STOP`、`SYNC`、`REFRESH`、`SEARCH`、`SAVE`、`HEART`、`HOME`、`SETTINGS`、`CAMERA`、
+`POWER`、`BELL`、`EDIT`、`DELETE`、`FOLDER`、`CHART`，另有 `ADD` / `CLOSE` / `CHECK`），
+颜色跟随主题，所以 `icon="HOME"` 在壳和工具栏里都能用；传 `QIcon` 依旧原样透传。
+
+## 七种主窗体，一份 JSON
+
+`HostShell`、`PanelShell` 之外还有五种，签名与 `pulseui.scaffold.shells` 逐个对齐：
+`MenuShell`（菜单栏）、`ToolBarShell`（深色图标工具条 + 右端下拉）、`DockShell`（中央标签页 +
+四向停靠面板）、`StudioShell`（工具箱 + 选项条 + 画布 + 面板列）、`TrayShell`（托盘常驻）。
+
+| 工具栏 | 可停靠 | 编辑器式 |
+|---|---|---|
+| ![工具栏壳](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-toolbar_shell.png) | ![停靠壳](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-dock_shell.png) | ![编辑器壳](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/template-studio_shell.png) |
+
+**蓝图层**（0.3.1 起）：写一份 JSON 就得到一个能跑的主窗体，而且 `pulseui` 仓库里那份
+`docs/templates.json` 九份模板在本包原样构建：
+
+```python
+import json, pulsewidgets as pw
+
+spec = json.load(open("docs/templates.json"))["templates"][3]["spec"]   # toolbar_shell
+win = pw.buildFromBlueprint(spec)        # -> QMainWindow
+win.show()
+```
+
+`exportBlueprintPython` 输出的是「SPEC 常量 + `buildFromBlueprint(SPEC)`」的可运行源码
+（不是展开成字面量调用，因为字符串图标要在本地解析）。详见
+[`docs/blueprint.md`](docs/blueprint.md)、[`docs/compat.md`](docs/compat.md) 和给 AI 用的
+[`docs/skills/main-window-blueprint/SKILL.md`](docs/skills/main-window-blueprint/SKILL.md)。
 
 ## 控件画廊
 

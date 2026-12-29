@@ -34,6 +34,7 @@ from ..compat import PrimaryPushButton, PushButton, isDarkTheme
 from ..controls.card import SimpleCardWidget
 from ..controls.navigation import NavigationSidebar
 from ..core.paint import font_for
+from ..icons import icon as namedIcon
 from ..theme.manager import ThemeManager
 from ..widgets.industrial.base import LampState
 from ..widgets.industrial.status_lamp import StatusLamp
@@ -59,9 +60,13 @@ def _state(value):
     raise ValueError(f"unknown lamp state: {value!r}")
 
 
-def _icon(value):
-    """只接受真正的 ``QIcon``；``'HOME'`` 这类字符串图标在本包没有资源，忽略。"""
-    return value if isinstance(value, QIcon) else None
+def _icon(value, color=None):
+    """图标：``QIcon`` 原样返回；``'HOME'`` 这类字符串走内置矢量图标工厂。"""
+    if isinstance(value, QIcon):
+        return value
+    if isinstance(value, str) and value.strip():
+        return namedIcon(value, color=color)
+    return None
 
 
 def _label(text: str, role: str = "body", secondary: bool = False, parent=None) -> QLabel:

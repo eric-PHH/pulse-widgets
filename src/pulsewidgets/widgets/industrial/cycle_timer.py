@@ -188,10 +188,13 @@ class CycleTimer(IndustrialWidget):
         area = QRectF(6, mainTop, self.width() - 12,
                       max(24.0, self.height() - mainTop - footH - 2))
         text = self._timeText()
-        size = max(12.0, min(area.height() * 0.92, area.width() / max(3.0, len(text) * 0.62)))
         font = self.font()
-        font.setPointSizeF(size)
         font.setBold(True)
+        font.setPointSizeF(100.0)                 # 量一次 100pt 的宽度，再按可用宽度缩
+        probe = QFontMetrics(font).horizontalAdvance(text)
+        size = min(area.height() * 0.92, 100.0 * max(1.0, area.width() - 4.0) / max(1, probe))
+        size = max(10.0, size)
+        font.setPointSizeF(size)
         painter.setFont(font)
         painter.setPen(stateColor("error") if self.isOvertime() else textColor())
         painter.drawText(area, Qt.AlignCenter, text)
