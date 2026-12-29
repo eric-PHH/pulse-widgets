@@ -117,3 +117,26 @@ Two differences stay inside this package on purpose:
 package has no `BodyLabel` / `CaptionLabel` / `TableWidget` family to map them onto; shipping a
 half-mapping would break the "same document, either package" promise instead of keeping it.
 
+
+### Five more window shells (0.3.0)
+
+`MenuShell` / `ToolBarShell` / `DockShell` / `StudioShell` / `TrayShell` mirror
+`pulseui.scaffold.shells` signature for signature, so swapping the package name still works:
+
+| shell | pulseui | pulsewidgets |
+| --- | --- | --- |
+| `MenuShell` | menu bar + page stack | same |
+| `ToolBarShell` | custom Painted tool strip, `pushRight=` | Qt `QToolBar` inside the window, same API |
+| `DockShell` | `QDockWidget` + central `QTabWidget` | same |
+| `StudioShell` | tool box + options bar + canvas + panel column | same |
+| `TrayShell` | `QSystemTrayIcon` + tray menu, close hides | same |
+
+Two differences, consistent with the icon rule above:
+
+* `addTool(icon, ...)` takes a `QIcon`; `'PLAY'`-style strings are ignored (no `PulseIcon` here).
+* `StudioShell.addTool` draws a `QToolButton` instead of `TransparentToolButton`; visuals follow the
+  theme tokens, behaviour (checkable / exclusive) is the same.
+
+The blueprint layer (`buildFromBlueprint` / `exportBlueprintPython`) still has no
+`menu` / `toolbar` / `dock` / `studio` / `tray` branches here — that stays `pulseui`-only until the
+widget whitelist can be mapped 1:1.

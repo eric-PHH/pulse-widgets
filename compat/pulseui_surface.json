@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "package": "pulseui",
-  "version": "0.3.2",
-  "modules": 144,
+  "version": "0.3.3",
+  "modules": 145,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -73,6 +73,7 @@
     "DialGauge",
     "Dialog",
     "DisplayLabel",
+    "DockShell",
     "DotInfoBadge",
     "DoubleSpinBox",
     "DrillInTransitionStackedWidget",
@@ -149,6 +150,7 @@
     "MenuAnimationType",
     "MenuIndicatorType",
     "MenuItemDelegate",
+    "MenuShell",
     "MessageBox",
     "MessageBoxBase",
     "MessageDialog",
@@ -239,6 +241,7 @@
     "SettingCardGroup",
     "ShellFooter",
     "ShellHeader",
+    "ShellSurface",
     "ShortcutMenuItemDelegate",
     "SignalTower",
     "SimpleCardWidget",
@@ -263,6 +266,7 @@
     "StateToolTip",
     "StatusLamp",
     "StrongBodyLabel",
+    "StudioShell",
     "StyleSheetBase",
     "StyleSheetCompose",
     "StyleSheetFile",
@@ -293,6 +297,8 @@
     "ToggleButton",
     "TogglePushButton",
     "ToggleToolButton",
+    "ToolBarShell",
+    "ToolBarSurface",
     "ToolButton",
     "ToolTip",
     "ToolTipFilter",
@@ -304,6 +310,7 @@
     "TransparentTogglePushButton",
     "TransparentToggleToolButton",
     "TransparentToolButton",
+    "TrayShell",
     "TreeItemDelegate",
     "TreeView",
     "TreeWidget",
@@ -417,6 +424,7 @@
     "DialGauge",
     "Dialog",
     "DisplayLabel",
+    "DockShell",
     "DotInfoBadge",
     "DoubleSpinBox",
     "DrillInTransitionStackedWidget",
@@ -491,6 +499,7 @@
     "MenuAnimationType",
     "MenuIndicatorType",
     "MenuItemDelegate",
+    "MenuShell",
     "MessageBox",
     "MessageBoxBase",
     "MessageDialog",
@@ -579,6 +588,7 @@
     "SettingCardGroup",
     "ShellFooter",
     "ShellHeader",
+    "ShellSurface",
     "ShortcutMenuItemDelegate",
     "SignalTower",
     "SimpleCardWidget",
@@ -603,6 +613,7 @@
     "StateToolTip",
     "StatusLamp",
     "StrongBodyLabel",
+    "StudioShell",
     "StyleSheetBase",
     "StyleSheetCompose",
     "StyleSheetFile",
@@ -632,6 +643,8 @@
     "TitleLabel",
     "ToggleButton",
     "ToggleToolButton",
+    "ToolBarShell",
+    "ToolBarSurface",
     "ToolButton",
     "ToolTip",
     "ToolTipFilter",
@@ -643,6 +656,7 @@
     "TransparentTogglePushButton",
     "TransparentToggleToolButton",
     "TransparentToolButton",
+    "TrayShell",
     "TreeItemDelegate",
     "TreeView",
     "TreeWidget",
@@ -1844,6 +1858,18 @@
       "module": "widgets/basic/label.py",
       "methods": [
         "getFont"
+      ]
+    },
+    "DockShell": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addDock",
+        "addPage",
+        "dock",
+        "docks",
+        "goto",
+        "pages",
+        "toggleDock"
       ]
     },
     "DominantColor": {
@@ -3192,6 +3218,18 @@
       "methods": [
         "helpEvent",
         "paint"
+      ]
+    },
+    "MenuShell": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addMenu",
+        "addMenuAction",
+        "addPage",
+        "goto",
+        "menu",
+        "menus",
+        "pages"
       ]
     },
     "MessageBox": {
@@ -4949,6 +4987,12 @@
         "title"
       ]
     },
+    "ShellSurface": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "paintEvent"
+      ]
+    },
     "ShortcutMenuItemDelegate": {
       "module": "widgets/feedback/menu.py",
       "methods": [
@@ -5328,6 +5372,20 @@
       "methods": [
         "curve",
         "speedToDuration"
+      ]
+    },
+    "StudioShell": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addPanel",
+        "addTool",
+        "canvasWidget",
+        "panel",
+        "panels",
+        "setActiveTool",
+        "setCanvas",
+        "setOptionsBar",
+        "tools"
       ]
     },
     "StyleSheetBase": {
@@ -5873,6 +5931,41 @@
       "module": "widgets/basic/button.py",
       "methods": []
     },
+    "ToolBarActionButton": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "paintEvent",
+        "renderPixmap",
+        "setIcon",
+        "setIconSize"
+      ]
+    },
+    "ToolBarShell": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addPage",
+        "addSeparator",
+        "addTool",
+        "addToolBarWidget",
+        "goto",
+        "makeToolBarStretch",
+        "pages",
+        "setToolBarVisible",
+        "toolActions",
+        "toolWidgets"
+      ]
+    },
+    "ToolBarSurface": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addSeparator",
+        "addStretch",
+        "addWidget",
+        "iconSize",
+        "paintEvent",
+        "setIconSize"
+      ]
+    },
     "ToolButton": {
       "module": "widgets/basic/button.py",
       "methods": [
@@ -6026,6 +6119,24 @@
     "TransparentToolButton": {
       "module": "widgets/basic/button.py",
       "methods": []
+    },
+    "TrayShell": {
+      "module": "scaffold/shells.py",
+      "methods": [
+        "addTrayAction",
+        "closeEvent",
+        "hideWindow",
+        "mainWidget",
+        "notify",
+        "quit",
+        "setMainWidget",
+        "setToolTip",
+        "setTrayIcon",
+        "showWindow",
+        "start",
+        "toggleWindow",
+        "trayActions"
+      ]
     },
     "TreeItemDelegate": {
       "module": "widgets/container/tree_view.py",

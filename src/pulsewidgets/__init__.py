@@ -58,7 +58,17 @@ from .controls import (
     TabView,
     Tag,
 )
-from .scaffold import HostShell, PanelShell, ShellFooter, ShellHeader
+from .scaffold import (
+    DockShell,
+    HostShell,
+    MenuShell,
+    PanelShell,
+    ShellFooter,
+    ShellHeader,
+    StudioShell,
+    ToolBarShell,
+    TrayShell,
+)
 from .theme import ThemeManager, system_accent, system_accent_hex
 from .widgets import (
     AlarmBadge,
@@ -93,9 +103,10 @@ from .widgets import (
 )
 from .window import FramelessWindow, TitleBar, TitleBarButton
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
+    "__version__",
     "AlarmBadge",
     "BarMeter",
     "Breadcrumb",
@@ -110,6 +121,7 @@ __all__ = [
     "Crumb",
     "CycleTimer",
     "DialGauge",
+    "DockShell",
     "FramelessMainWindow",
     "FramelessWindow",
     "HeaderCardWidget",
@@ -118,6 +130,7 @@ __all__ = [
     "IndustrialWidget",
     "InfoBadge",
     "InfoBar",
+    "isDarkTheme",
     "LampChip",
     "LampState",
     "LevelMeter",
@@ -126,8 +139,9 @@ __all__ = [
     "LiveLineChart",
     "Menu",
     "MenuItem",
-    "NavItem",
+    "MenuShell",
     "NavigationSidebar",
+    "NavItem",
     "Pagination",
     "PanelShell",
     "PasswordLineEdit",
@@ -136,6 +150,7 @@ __all__ = [
     "PrimaryPushButton",
     "ProgressBar",
     "ProgressRing",
+    "pulse_envelope",
     "PulseBeacon",
     "PulseMark",
     "PulseRing",
@@ -145,8 +160,11 @@ __all__ = [
     "RadioButton",
     "RadioGroup",
     "RoundMenu",
+    "sampleWave",
     "SearchLineEdit",
     "SegmentedWidget",
+    "setTheme",
+    "setThemeColor",
     "ShellFooter",
     "ShellHeader",
     "SignalTower",
@@ -156,34 +174,33 @@ __all__ = [
     "SpectrumBars",
     "StatCard",
     "StatusLamp",
+    "StudioShell",
     "Switch",
     "SwitchButton",
+    "system_accent",
+    "system_accent_hex",
     "TabEntry",
     "TabView",
     "TabWidget",
     "Tag",
     "TankGauge",
     "Theme",
+    "themeColor",
     "ThemeManager",
     "Threshold",
     "TitleBar",
     "TitleBarButton",
+    "toggleTheme",
+    "ToolBarShell",
     "ToolButton",
     "TransparentPushButton",
     "TransparentToolButton",
+    "TrayShell",
     "TrendChart",
     "VerdictPanel",
     "WaveScope",
     "Zone",
-    "__version__",
-    "isDarkTheme",
-    "pulse_envelope",
-    "sampleWave",
-    "setTheme",
-    "setThemeColor",
-    "system_accent",
-    "system_accent_hex",
-    "themeColor",
-    "toggleTheme",
 ]
+
+
 

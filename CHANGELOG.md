@@ -6,7 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 ### Added
+
+- **Five more window shells** (`pulsewidgets.scaffold`, exported from the package root):
+  `MenuShell` (menu bar + page stack), `ToolBarShell` (tool strip with a right-aligned widget bay),
+  `DockShell` (central `QTabWidget` + four-way `QDockWidget`s), `StudioShell` (tool box + options
+  bar + canvas + panel column) and `TrayShell` (`QSystemTrayIcon` + tray menu, closing hides the
+  window). Signatures mirror `pulseui.scaffold.shells`, so swapping the package name still works;
+  icons are `QIcon` only (no bundled `PulseIcon`).
 
 - **`HostShell` / `PanelShell` main-window scaffolds** (`pulsewidgets.scaffold`, also exported
   from the package root): `HostShell` is a multi-page production host window — sidebar, header with
@@ -247,3 +256,4 @@ First public release.
 [Unreleased]: https://github.com/eric-PHH/pulse-widgets/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.2.0
 [0.1.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.1.0
+
