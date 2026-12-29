@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -23,17 +24,28 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 
-from pulsewidgets import Theme, buildFromBlueprint, setTheme  # noqa: E402
+from pulsewidgets import Theme, TrendChart, buildFromBlueprint, setTheme  # noqa: E402
 from pulsewidgets.gallery.app import create_app  # noqa: E402
 
 OUT = ROOT / "docs" / "images"
-TEMPLATES = ROOT.parent / "docs" / "templates.json"
+TEMPLATES = ROOT / "docs" / "templates.json"
 
 
 def pump(milliseconds: int) -> None:
     loop = QEventLoop()
     QTimer.singleShot(milliseconds, loop.quit)
     loop.exec()
+
+
+def seedCharts(window) -> None:
+    """模板里只写了通道名，截图不该是空网格：给每块趋势灌一屏形状。"""
+    for chart in window.findChildren(TrendChart):
+        channels = max(1, len(getattr(chart, "_names", []) or []))
+        for i in range(48):
+            stamp = -11.0 + i * 0.24
+            values = [(-32 if k == 0 else -38) + 7 * math.sin(i * 0.4 + 1.1 * k)
+                      for k in range(channels)]
+            chart.appendMany(*values, timestamp=stamp)
 
 
 def main(argv=None) -> int:
@@ -55,6 +67,7 @@ def main(argv=None) -> int:
         spec = dict(specs[name])
         spec["theme"] = "dark" if args.dark else "light"
         window = buildFromBlueprint(spec)
+        seedCharts(window)
         width, height = (spec.get("size") or [1100, 700])[:2]
         window.show()
         pump(120)

@@ -15,6 +15,25 @@ All notable changes to this project are documented here. The format follows
   `pulseui`'s; both packages build it), so the launcher and `buildFromBlueprint` work after a clone.
 - Screenshots `docs/images/demo-templates-launcher.png` / `-dark.png`.
 
+### Changed
+
+- **Nine templates re-laid-out as industrial three bands** (KPI row → main area → status bar):
+  the KPI row now uses 176 px cards (a `CycleTimer`/`PulseTrain` inside one was being clipped),
+  the main area keeps `stretch 3` trend plus a `stretch 1` verdict/load column, and every card
+  sets `fill: True` so content no longer sticks to the top half.
+- `TrendChart` inside a template screenshot is seeded by `tools/render_templates.py`, so the
+  published images show curves instead of an empty grid; nine light + three dark template
+  screenshots regenerated.
+- `docs/blueprint.md` / `docs/skills/main-window-blueprint/SKILL.md` gained a three-band layout
+  recipe and the "layout keys must go inside `{"card": {...}}`" pitfall, which is what produced
+  the empty grid column and the clipped pulse train in the old images.
+
+### Fixed
+
+- `buildLayout` now reads `stretch` / `row_span` / `column_span` / `align` / size keys from the
+  card object (`item["card"]`) as well as from the item, so `column_span` written inside a card
+  is no longer silently dropped.
+
 ## [0.3.1] - 2026-12-29
 
 ### Added

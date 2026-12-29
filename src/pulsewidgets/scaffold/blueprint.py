@@ -394,17 +394,26 @@ def buildLayout(spec: dict, shell):
             index += 1
             continue
 
-        widget = _buildCard(item["card"], shell) if "card" in item else makeWidget(item)
-        if "card" not in item and item.get("name"):
+        isCard = "card" in item
+        widget = _buildCard(item["card"], shell) if isCard else makeWidget(item)
+        if not isCard and item.get("name"):
             shell.register(item["name"], widget)
+
+        # 卡片的 layout 键写在 card 里（stretch / row_span / column_span / 尺寸），
+        # 和普通控件一样生效，否则 grid 里跨列、行里拉伸都摆不动。
+        props = item["card"] if isCard else item
+        if isCard:
+            for key, setter in _SIZES:
+                if props.get(key):
+                    getattr(widget, setter)(int(props[key]))
 
         if isinstance(layout, QGridLayout):
             row, column = index // columns, index % columns
             layout.addWidget(widget, row, column,
-                             int(item.get("row_span", 1)), int(item.get("column_span", 1)))
+                             int(props.get("row_span", 1)), int(props.get("column_span", 1)))
         else:
-            align = _ALIGN_RUNTIME.get(item.get("align", ""))
-            stretch = int(item.get("stretch", 0))
+            align = _ALIGN_RUNTIME.get(props.get("align", ""))
+            stretch = int(props.get("stretch", 0))
             if align is None:
                 layout.addWidget(widget, stretch)
             else:

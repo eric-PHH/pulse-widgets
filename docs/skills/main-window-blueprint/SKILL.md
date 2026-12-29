@@ -42,6 +42,42 @@ win = pw.buildFromBlueprint(SPEC)      # -> QMainWindow
 win.show()
 ```
 
+## 工业页面三段式（照这个排，AI 最容易出「像上位机」的界面）
+
+一张页面分三层，别把卡片平铺进 grid：
+
+1. **KPI 条**：3 张卡一行，`min_height` 取 170~180（脉冲串要 112 才不会裁刻度）；
+2. **主区**：左边波形/趋势 `stretch 3`，右边一列判定 + 负载，每张 `min_height` 170~190；
+3. **状态条**：走 `footer`，别塞进页面。
+
+```python
+{"type": "column", "spacing": 10, "items": [
+    {"type": "row", "spacing": 10, "items": [
+        {"card": {"title": "产线状态", "min_height": 176, "stretch": 2,
+                  "layout": {"type": "row", "items": [{"widget": "StatusLamp", "state": "run"},
+                                                     {"widget": "SignalTower", "stretch": 1}]}}},
+        {"card": {"title": "良品率", "min_height": 176, "stretch": 2,
+                  "layout": {"type": "row", "items": [{"widget": "PulseRing", "value": 97,
+                                                      "unit": "%", "min_width": 130, "stretch": 1}]}}},
+    ]},
+    {"type": "row", "spacing": 10, "stretch": 1, "items": [
+        {"card": {"title": "实时趋势", "stretch": 3, "fill": True,
+                  "layout": {"type": "column", "items": [
+                      {"widget": "TrendChart", "name": "trend", "series": ["振动 dB", "声压 dB"],
+                       "min_value": -60, "max_value": 0, "stretch": 1}]}}},
+        {"type": "column", "spacing": 10, "stretch": 1, "items": [
+            {"card": {"title": "判定", "min_height": 190, "stretch": 1,
+                      "layout": {"type": "column", "items": [
+                          {"widget": "VerdictPanel", "name": "verdict", "verdict": "ok",
+                           "min_height": 96, "stretch": 1}]}}},
+        ]},
+    ]},
+]}
+```
+
+要点：卡片内写 `stretch` / `min_height` / `fill` / `row_span` / `column_span` / `min_width`，
+它们与写在 widget 项上是同一套键，`fill: True` 才会把内容撑满卡片（默认顶对齐，下半会空）。
+
 ## 现成模板（抄现成的比从零写快）
 
 `docs/templates.json` 里九份 spec（与 pulseui 同规格）：`host_three_pages` 多页上位机、
@@ -77,3 +113,5 @@ win.show()
 4. 字符串图标走本包自带的 `pulsewidgets.icon`（23 个名字，如 `"PLAY"`），未知名字返回空 `QIcon`；真 `QIcon` 原样透传。
 5. `TrayShell` 要 `shell.start()`；关闭默认收托盘。
 6. 深色/浅色走 `setTheme`；截图脚本不要设 `QT_QPA_PLATFORM`，否则中文变方块（pytest 里才用 offscreen）。
+7. `{"card": {...}}` 的布局键要写在卡片内层（`{"card": {"title": ..., "stretch": 2, "column_span": 2}}`）；
+   写在外层 `{"card": {...}, "stretch": 2}` 会被忽略 —— 这就是模板里 grid 右侧空格、脉冲被卡边裁掉的老原因。
