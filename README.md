@@ -102,6 +102,8 @@ thread — only property changes and painting must stay on the GUI thread.
 | `StatusLamp` / `SignalTower` | Industrial lamps | glow + breathing, `LampState` enum, red/amber/green tower with buzzer |
 | `BarMeter` / `TankGauge` / `DialGauge` | Industrial readouts | threshold ticks, peak hold, limit lines, zone-coloured pointer dial with animated travel |
 | `TrendChart` | Industrial scrolling trend | multiple channels, thresholds, grid, legend |
+| `LevelMeter` / `SpectrumBars` | Industrial level display | LED segments split into zones with peak hold and OVL; 1/3-octave bars with dB grid, peak line, accent or level colouring |
+| `VerdictPanel` / `CycleTimer` | Pass/fail and takt time | OK/NG verdict slab with counts and yield rate, blinking; cycle timer that turns red past its target |
 | `AlarmBadge` | Unacknowledged-alarm pill | blinking, levels, click-to-acknowledge signal |
 | `ChartWidget` | Base class for your own widgets | theme tokens, cached card background, `render_to_image`, scheduler hook-up |
 | `FramelessWindow` | Window shell | self-drawn title bar, DWM shadow, 8-way resize, Win11 Mica / Acrylic backdrop, snap layouts, theme-synced dark title bar |
@@ -121,6 +123,10 @@ thread — only property changes and painting must stay on the GUI thread.
 | `InfoBadge` | Count / status pill | level colours, bare dot for empty text, `attach_to()` pins it in a corner and follows resizes |
 | `Pivot` / `SegmentedWidget` | Tab switchers | `routeKey` items with a 180 ms sliding underline, or the same API drawn as a filled segmented pill |
 | `Slider` | Level control | horizontal or vertical, click-to-jump, wheel and keyboard stepping, accent fill with a growing handle |
+
+The four industrial widgets added after `TrendChart` are drawn from the same palette:
+
+![Industrial extras, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/industrial-extras-light.png)
 
 ## Window shell
 

@@ -3,13 +3,17 @@ from .base import ChartWidget
 from .gauge import RadialGauge, Zone
 from .industrial import (
     BarMeter,
+    CycleTimer,
     DialGauge,
     IndustrialWidget,
     LampState,
+    LevelMeter,
     SignalTower,
+    SpectrumBars,
     StatusLamp,
     TankGauge,
     TrendChart,
+    VerdictPanel,
 )
 from .line_chart import LiveLineChart, Threshold
 from .stat_card import Sparkline, StatCard
@@ -19,19 +23,23 @@ __all__ = [
     "AlarmBadge",
     "BarMeter",
     "ChartWidget",
+    "CycleTimer",
     "DialGauge",
     "IndustrialWidget",
     "LampChip",
     "LampState",
+    "LevelMeter",
     "LiveBarChart",
     "LiveLineChart",
     "RadialGauge",
     "SignalTower",
     "Sparkline",
+    "SpectrumBars",
     "StatCard",
     "StatusLamp",
     "TankGauge",
     "Threshold",
     "TrendChart",
+    "VerdictPanel",
     "Zone",
 ]

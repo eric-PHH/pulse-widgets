@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Four more industrial widgets**, written natively (no pulseui code is shared): `LevelMeter`
+  (segmented LED level meter — per-zone colours, peak hold, OVL flag, 1..n channels),
+  `SpectrumBars` (1/3-octave spectrum with a dB grid, peak line and
+  `colorMode="accent" | "level"`), `VerdictPanel` (OK/NG verdict slab with counts, yield rate and
+  optional blinking) and `CycleTimer` (takt timer that flips to the error colour past its
+  target). Names, keywords and methods match `pulseui`, which received the same four widgets,
+  so the pair stays a drop-in swap. Rendering: `docs/images/industrial-extras-{light,dark}.png`,
+  tests: `tests/test_industrial_extras.py`.
+
 ## [0.2.0] — 2026-12-28
 
 ### Added

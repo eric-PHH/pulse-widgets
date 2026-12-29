@@ -2,7 +2,7 @@
   "schema": 1,
   "package": "pulseui",
   "version": "0.3.2",
-  "modules": 131,
+  "modules": 135,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -62,6 +62,9 @@
     "CustomColorSettingCard",
     "CustomStyleSheet",
     "CycleListWidget",
+    "CycleTimer",
+    "DEFAULT_BANDS",
+    "DEFAULT_ZONES",
     "DWMMenu",
     "DateEdit",
     "DatePicker",
@@ -127,6 +130,7 @@
     "InfoLevel",
     "LampState",
     "LargeTitleLabel",
+    "LevelMeter",
     "LineEdit",
     "LineEditButton",
     "LineEditMenu",
@@ -238,6 +242,7 @@
     "SmoothScrollArea",
     "SmoothScrollBar",
     "SmoothScrollDelegate",
+    "SpectrumBars",
     "SpinBox",
     "SplashScreen",
     "SplitPulseWindow",
@@ -295,6 +300,7 @@
     "TreeWidget",
     "TrendChart",
     "VBoxLayout",
+    "VerdictPanel",
     "VerticalFlipView",
     "VerticalPipsPager",
     "VerticalSeparator",
@@ -384,6 +390,7 @@
     "CustomColorSettingCard",
     "CustomStyleSheet",
     "CycleListWidget",
+    "CycleTimer",
     "DWMMenu",
     "DateEdit",
     "DatePicker",
@@ -448,6 +455,7 @@
     "InfoLevel",
     "LampState",
     "LargeTitleLabel",
+    "LevelMeter",
     "LineEdit",
     "LineEditButton",
     "LineEditMenu",
@@ -557,6 +565,7 @@
     "SmoothScrollArea",
     "SmoothScrollBar",
     "SmoothScrollDelegate",
+    "SpectrumBars",
     "SpinBox",
     "SplashScreen",
     "SplitPulseWindow",
@@ -613,6 +622,7 @@
     "TreeWidget",
     "TrendChart",
     "VBoxLayout",
+    "VerdictPanel",
     "VerticalFlipView",
     "VerticalPipsPager",
     "VerticalSeparator",
@@ -1614,6 +1624,29 @@
         "setScrollButtonRepeatEnabled",
         "setSelectedItem",
         "wheelEvent"
+      ]
+    },
+    "CycleTimer": {
+      "module": "widgets/industrial/cycle_timer.py",
+      "methods": [
+        "decimals",
+        "elapsed",
+        "isOvertime",
+        "isRunning",
+        "minimumSizeHint",
+        "paintEvent",
+        "reset",
+        "setDecimals",
+        "setElapsed",
+        "setTarget",
+        "setTitle",
+        "setUnit",
+        "sizeHint",
+        "start",
+        "stop",
+        "target",
+        "title",
+        "unit"
       ]
     },
     "DWMMenu": {
@@ -2753,6 +2786,42 @@
       "methods": [
         "draw",
         "imagePosition"
+      ]
+    },
+    "LevelMeter": {
+      "module": "widgets/industrial/level_meter.py",
+      "methods": [
+        "channels",
+        "clearPeak",
+        "decimals",
+        "isOverload",
+        "isPeakVisible",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "overload",
+        "paintEvent",
+        "peak",
+        "peakHold",
+        "segmentCount",
+        "setChannels",
+        "setDecimals",
+        "setOverload",
+        "setPeakHold",
+        "setPeakVisible",
+        "setRange",
+        "setSegmentCount",
+        "setText",
+        "setUnit",
+        "setValue",
+        "setValues",
+        "setZones",
+        "sizeHint",
+        "text",
+        "unit",
+        "value",
+        "values",
+        "zones"
       ]
     },
     "LineEdit": {
@@ -4887,6 +4956,34 @@
       "module": "widgets/settings/expand_setting_card.py",
       "methods": []
     },
+    "SpectrumBars": {
+      "module": "widgets/industrial/spectrum_bars.py",
+      "methods": [
+        "bands",
+        "barGap",
+        "clearPeaks",
+        "colorMode",
+        "decimals",
+        "isPeakVisible",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "paintEvent",
+        "peak",
+        "setBands",
+        "setBarGap",
+        "setColorMode",
+        "setDecimals",
+        "setPeakVisible",
+        "setRange",
+        "setUnit",
+        "setValue",
+        "setValues",
+        "sizeHint",
+        "unit",
+        "values"
+      ]
+    },
     "SpinBox": {
       "module": "widgets/basic/spin_box.py",
       "methods": []
@@ -5849,6 +5946,30 @@
         "deleteWidget",
         "removeAllWidget",
         "removeWidget"
+      ]
+    },
+    "VerdictPanel": {
+      "module": "widgets/industrial/verdict_panel.py",
+      "methods": [
+        "increment",
+        "isBlinking",
+        "minimumSizeHint",
+        "ngCount",
+        "okCount",
+        "paintEvent",
+        "reset",
+        "setBlinking",
+        "setNgCount",
+        "setOkCount",
+        "setTexts",
+        "setTitle",
+        "setVerdict",
+        "sizeHint",
+        "texts",
+        "title",
+        "total",
+        "verdict",
+        "yieldRate"
       ]
     },
     "VerticalFlipView": {

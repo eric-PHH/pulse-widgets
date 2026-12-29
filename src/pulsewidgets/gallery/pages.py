@@ -33,12 +33,14 @@ from .. import (
     CardWidget,
     CheckBox,
     ComboBox,
+    CycleTimer,
     DialGauge,
     FramelessWindow,
     HeaderCardWidget,
     InfoBadge,
     InfoBar,
     LampChip,
+    LevelMeter,
     LineEdit,
     LiveBarChart,
     LiveLineChart,
@@ -57,6 +59,7 @@ from .. import (
     SignalTower,
     SimpleCardWidget,
     Slider,
+    SpectrumBars,
     StatCard,
     StatusLamp,
     Switch,
@@ -65,6 +68,7 @@ from .. import (
     TankGauge,
     Threshold,
     TrendChart,
+    VerdictPanel,
     Zone,
 )
 from ..theme.manager import ThemeManager
@@ -1349,9 +1353,13 @@ gain.valueChanged.connect(set_gain)               # 也支持 Vertical + 键盘"
 
 class IndustrialPage(DemoPage):
     title = "工业控件 Industrial"
-    subtitle = "状态灯 / 信号塔 / 条形表 / 罐容表 / 表盘 / 趋势图 · 全部 QPainter 绘制"
+    subtitle = (
+        "状态灯 / 信号塔 / 条形表 / 罐容表 / 表盘 / 趋势图 / 电平表 / 频谱柱 / 判定板 / 节拍计时"
+        " · 全部 QPainter 绘制"
+    )
     snippet = """from pulsewidgets import StatusLamp, SignalTower, BarMeter
 from pulsewidgets import TankGauge, DialGauge, TrendChart
+from pulsewidgets import LevelMeter, SpectrumBars, VerdictPanel, CycleTimer
 
 lamp = StatusLamp("主轴", "run")        # ok / run / warning / error / offline / off
 lamp.setState("warning")
@@ -1359,11 +1367,9 @@ lamp.setBlinking(True)
 
 tower = SignalTower()                   # 三色灯 + 蜂鸣器
 tower.setLights(red=False, yellow=True, green=False)
-tower.setBuzzer(True)
 
 bar = BarMeter("压力", maximum=10.0, unit="bar")
 bar.setValue(6.4)                       # 峰值线自动跟随
-bar.clearPeak()
 
 tank = TankGauge(unit="L")
 tank.setRange(0, 100)
@@ -1374,8 +1380,23 @@ dial = DialGauge("转速", unit="rpm", maximum=3000)
 dial.setValue(1840)                     # getDisplayValue() 取当前值
 
 chart = TrendChart(channels=["振动 X", "振动 Y"])
-chart.setYRange(0, 100)
-chart.append({"振动 X": 32.0, "振动 Y": 41.0})"""
+chart.append({"振动 X": 32.0, "振动 Y": 41.0})
+
+meter = LevelMeter("MIC 1", -60, 0, "dB")      # 分段 LED + 峰值保持 + OVL
+meter.setValue(-18.4)
+meter.setZones([(-60, -12, "ok"), (-12, -3, "warning"), (-3, 0, "error")])
+
+spec = SpectrumBars(("125", "250", "500", "1k", "2k", "4k"), -60, 0, "dB")
+spec.setValues(-42, -31, -27, -35, -48, -52)
+spec.setColorMode("level")                     # 按电平绿/黄/红
+
+panel = VerdictPanel("外观检测")
+panel.increment(True)                          # 判定一次并累加计数
+panel.increment(False)
+print(panel.yieldRate())                       # 良率
+
+timer = CycleTimer("单件节拍", target=12.0)     # 超出目标数字转红
+timer.start(); timer.stop(); timer.reset()"""
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -1456,6 +1477,49 @@ chart.append({"振动 X": 32.0, "振动 Y": 41.0})"""
             _label("三通道累计 / 每通道独立配色 / 阈值线可单独设定", "hint")
         )
         self.body.addWidget(chart_card)
+
+        extras_card = QFrame()
+        extras = QVBoxLayout(extras_card)
+        extras.setContentsMargins(16, 14, 16, 14)
+        extras.setSpacing(10)
+        extras.addWidget(_label("电平 / 频谱 / 判定 / 节拍", "sectionTitle"))
+
+        row = QHBoxLayout()
+        row.setSpacing(20)
+
+        mic = LevelMeter("MIC 1", -60, 0, "dB")
+        mic.setValue(-18.4)
+        mic.setMinimumSize(120, 220)
+        row.addWidget(mic)
+
+        vib = LevelMeter("振动", -60, 0, "dB", channels=2)
+        vib.setValues(-26.0, -11.5)
+        vib.setMinimumSize(150, 220)
+        row.addWidget(vib)
+
+        spec = SpectrumBars(("125", "250", "500", "1k", "2k", "4k"), -60, 0, "dB")
+        spec.setValues(-42, -31, -27, -35, -48, -52)
+        spec.setColorMode("level")
+        spec.setMinimumSize(260, 220)
+        row.addWidget(spec, 2)
+
+        verdict = VerdictPanel("外观检测")
+        verdict.setOkCount(38)
+        verdict.setNgCount(2)
+        verdict.setVerdict(True)
+        verdict.setMinimumSize(190, 220)
+        row.addWidget(verdict)
+
+        timer = CycleTimer("单件节拍", target=12.0)
+        timer.setElapsed(9.4)
+        timer.setMinimumSize(190, 220)
+        row.addWidget(timer)
+
+        extras.addLayout(row)
+        extras.addWidget(
+            _label("分段电平 + 峰值保持 + OVL；频谱按电平着色；判定板带良率；节拍超时转红", "hint")
+        )
+        self.body.addWidget(extras_card)
         self.body.addStretch(1)
 
 

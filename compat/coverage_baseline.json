@@ -1,7 +1,7 @@
 {
   "pulseui_version": "0.3.2",
-  "root_names_covered": 42,
-  "root_classes_covered": 36,
+  "root_names_covered": 46,
+  "root_classes_covered": 40,
   "root_functions_covered": 5,
-  "methods_covered": 289
+  "methods_covered": 380
 }
