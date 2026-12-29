@@ -2,7 +2,7 @@
   "schema": 1,
   "package": "pulseui",
   "version": "0.3.2",
-  "modules": 135,
+  "modules": 140,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -194,15 +194,19 @@
     "ProgressBar",
     "ProgressRing",
     "PulseBackgroundTheme",
+    "PulseBeacon",
     "PulseFontIconBase",
     "PulseIcon",
     "PulseIconBase",
     "PulseLabelBase",
+    "PulseMark",
+    "PulseRing",
     "PulseStyleSheet",
     "PulseSystemColor",
     "PulseThemeColor",
     "PulseTitleBar",
     "PulseTitleBarButton",
+    "PulseTrain",
     "PulseTranslator",
     "PulseWidget",
     "PulseWidgetTitleBar",
@@ -316,6 +320,7 @@
     "getStyleSheet",
     "isDarkTheme",
     "isDarkThemeMode",
+    "pulse_envelope",
     "qconfig",
     "qrouter",
     "renderQss",
@@ -519,15 +524,19 @@
     "ProgressBar",
     "ProgressRing",
     "PulseBackgroundTheme",
+    "PulseBeacon",
     "PulseFontIconBase",
     "PulseIcon",
     "PulseIconBase",
     "PulseLabelBase",
+    "PulseMark",
+    "PulseRing",
     "PulseStyleSheet",
     "PulseSystemColor",
     "PulseThemeColor",
     "PulseTitleBar",
     "PulseTitleBarButton",
+    "PulseTrain",
     "PulseTranslator",
     "PulseWidget",
     "PulseWidgetTitleBar",
@@ -640,6 +649,7 @@
     "getStyleSheet",
     "isDarkTheme",
     "isDarkThemeMode",
+    "pulse_envelope",
     "renderQss",
     "setCustomStyleSheet",
     "setFont",
@@ -4002,6 +4012,24 @@
         "DEFAULT_BLUE"
       ]
     },
+    "PulseBeacon": {
+      "module": "widgets/pulse/beacon.py",
+      "methods": [
+        "hideEvent",
+        "isAnimated",
+        "minimumSizeHint",
+        "paintEvent",
+        "period",
+        "setAnimated",
+        "setPeriod",
+        "setState",
+        "setText",
+        "showEvent",
+        "sizeHint",
+        "state",
+        "text"
+      ]
+    },
     "PulseFontIconBase": {
       "module": "icons/icon.py",
       "methods": [
@@ -4248,6 +4276,42 @@
         "underline"
       ]
     },
+    "PulseMark": {
+      "module": "widgets/pulse/mark.py",
+      "methods": [
+        "markSize",
+        "minimumSizeHint",
+        "paintEvent",
+        "setMarkSize",
+        "setTagline",
+        "setText",
+        "sizeHint",
+        "tagline",
+        "text"
+      ]
+    },
+    "PulseRing": {
+      "module": "widgets/pulse/ring.py",
+      "methods": [
+        "decimals",
+        "isPulsing",
+        "maximum",
+        "minimum",
+        "minimumSizeHint",
+        "paintEvent",
+        "pulse",
+        "setDecimals",
+        "setPulsing",
+        "setRange",
+        "setText",
+        "setUnit",
+        "setValue",
+        "sizeHint",
+        "text",
+        "unit",
+        "value"
+      ]
+    },
     "PulseStyleSheet": {
       "module": "theme/style_sheet.py",
       "methods": [
@@ -4367,6 +4431,27 @@
         "icon",
         "paintEvent",
         "setIcon"
+      ]
+    },
+    "PulseTrain": {
+      "module": "widgets/pulse/train.py",
+      "methods": [
+        "clearTriggers",
+        "cycles",
+        "duty",
+        "hideEvent",
+        "paintEvent",
+        "period",
+        "pulses",
+        "setCycles",
+        "setDuty",
+        "setPeriod",
+        "setPulses",
+        "setUnit",
+        "showEvent",
+        "sizeHint",
+        "trigger",
+        "unit"
       ]
     },
     "PulseTranslator": {
@@ -6216,6 +6301,7 @@
     "niceStep": "widgets/industrial/base.py",
     "paintFont": "widgets/industrial/base.py",
     "polarPoint": "widgets/industrial/base.py",
+    "pulse_envelope": "widgets/pulse/mark.py",
     "qCleanupResources": "_rc/resource.py",
     "qInitResources": "_rc/resource.py",
     "recolorSvg": "icons/icon.py",

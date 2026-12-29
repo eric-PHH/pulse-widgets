@@ -16,6 +16,14 @@ All notable changes to this project are documented here. The format follows
   target). Names, keywords and methods match `pulseui`, which received the same four widgets,
   so the pair stays a drop-in swap. Rendering: `docs/images/industrial-extras-{light,dark}.png`,
   tests: `tests/test_industrial_extras.py`.
+- **A `pulse` widget group that turns the package name into a visual motif**, again mirrored in
+  `pulseui`: `PulseRing` (breathing ring with a progress arc, an indeterminate sweep and
+  one-shot ripple via `pulse()`), `PulseBeacon` (state-coloured radar waves with an adjustable
+  period, re-using the `LampState` semantics), `PulseTrain` (trigger square-wave train with
+  period, duty, trigger ticks and a pulse counter, scrolling right-to-left so the right edge is
+  *now*) and `PulseMark` (ECG-style waveform with word and tagline for splashes and title
+  bars, plus the `pulse_envelope()` helper). Rendering:
+  `docs/images/pulse-widgets-{light,dark}.png`, tests: `tests/test_pulse_widgets.py`.
 
 ## [0.2.0] — 2026-12-28
 

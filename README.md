@@ -104,6 +104,8 @@ thread — only property changes and painting must stay on the GUI thread.
 | `TrendChart` | Industrial scrolling trend | multiple channels, thresholds, grid, legend |
 | `LevelMeter` / `SpectrumBars` | Industrial level display | LED segments split into zones with peak hold and OVL; 1/3-octave bars with dB grid, peak line, accent or level colouring |
 | `VerdictPanel` / `CycleTimer` | Pass/fail and takt time | OK/NG verdict slab with counts and yield rate, blinking; cycle timer that turns red past its target |
+| `PulseRing` / `PulseBeacon` | Pulse-motif feedback | breathing ring with a progress arc and one-shot ripples; beacon with state-coloured radar waves and an adjustable period |
+| `PulseTrain` / `PulseMark` | Trigger pulses, brand mark | square-wave trigger train with period, duty and trigger ticks scrolling right-to-left; ECG-style mark with word and tagline |
 | `AlarmBadge` | Unacknowledged-alarm pill | blinking, levels, click-to-acknowledge signal |
 | `ChartWidget` | Base class for your own widgets | theme tokens, cached card background, `render_to_image`, scheduler hook-up |
 | `FramelessWindow` | Window shell | self-drawn title bar, DWM shadow, 8-way resize, Win11 Mica / Acrylic backdrop, snap layouts, theme-synced dark title bar |
@@ -127,6 +129,11 @@ thread — only property changes and painting must stay on the GUI thread.
 The four industrial widgets added after `TrendChart` are drawn from the same palette:
 
 ![Industrial extras, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/industrial-extras-light.png)
+
+The `Pulse*` four turn the package name into a visual motif — a breathing ring, a radar beacon,
+a trigger train and an ECG mark:
+
+![Pulse motif, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/pulse-widgets-light.png)
 
 ## Window shell
 

@@ -51,6 +51,10 @@ from .. import (
     Pivot,
     ProgressBar,
     ProgressRing,
+    PulseBeacon,
+    PulseMark,
+    PulseRing,
+    PulseTrain,
     RadialGauge,
     RadioButton,
     RadioGroup,
@@ -1355,7 +1359,7 @@ class IndustrialPage(DemoPage):
     title = "工业控件 Industrial"
     subtitle = (
         "状态灯 / 信号塔 / 条形表 / 罐容表 / 表盘 / 趋势图 / 电平表 / 频谱柱 / 判定板 / 节拍计时"
-        " · 全部 QPainter 绘制"
+        " / 脉动环 / 信标 / 触发脉冲串 / 品牌标记 · 全部 QPainter 绘制"
     )
     snippet = """from pulsewidgets import StatusLamp, SignalTower, BarMeter
 from pulsewidgets import TankGauge, DialGauge, TrendChart
@@ -1396,7 +1400,19 @@ panel.increment(False)
 print(panel.yieldRate())                       # 良率
 
 timer = CycleTimer("单件节拍", target=12.0)     # 超出目标数字转红
-timer.start(); timer.stop(); timer.reset()"""
+timer.start(); timer.stop(); timer.reset()
+
+from pulsewidgets import PulseRing, PulseBeacon, PulseTrain, PulseMark
+
+ring = PulseRing(62, 0, 100, unit="%", text="采集进度")
+ring.pulse()                                   # 打一圈扩散波纹
+
+beacon = PulseBeacon("采集站 01 在线", "run")     # 状态色波纹周期外扩
+train = PulseTrain(period=0.4, duty=0.35)       # 触发脉冲串，右侧永远是现在
+train.trigger()                                # 记一次外部触发
+
+mark = PulseMark("pulse", size=24, tagline="自绘 · 零依赖")
+"""
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -1520,6 +1536,44 @@ timer.start(); timer.stop(); timer.reset()"""
             _label("分段电平 + 峰值保持 + OVL；频谱按电平着色；判定板带良率；节拍超时转红", "hint")
         )
         self.body.addWidget(extras_card)
+
+        pulse_card = QFrame()
+        pulse = QVBoxLayout(pulse_card)
+        pulse.setContentsMargins(16, 14, 16, 14)
+        pulse.setSpacing(12)
+        pulse.addWidget(_label("Pulse 母题：脉动环 / 信标 / 触发脉冲串 / 品牌标记", "sectionTitle"))
+        prow = QHBoxLayout()
+        prow.setSpacing(20)
+
+        ring = PulseRing(62, 0, 100, unit="%", text="采集进度")
+        ring.setMinimumSize(150, 150)
+        prow.addWidget(ring)
+
+        pulse_side = QVBoxLayout()
+        pulse_side.setSpacing(10)
+        pulse_side.addWidget(_label("采集站 01 在线", "hint"))
+        beacon = PulseBeacon("采集站 01 在线", "run", period=1400)
+        beacon.setMinimumSize(210, 40)
+        pulse_side.addWidget(beacon)
+        beacon2 = PulseBeacon("CH3 链路丢失", "error", period=900)
+        beacon2.setMinimumSize(210, 40)
+        pulse_side.addWidget(beacon2)
+        mark = PulseMark("pulse", size=20, tagline="Pulse Widgets · 自绘 · 零依赖")
+        mark.setMinimumSize(240, 62)
+        pulse_side.addWidget(mark)
+        pulse_side.addStretch(1)
+        prow.addLayout(pulse_side, 1)
+
+        train = PulseTrain(period=0.4, duty=0.35, cycles=4)
+        train.setMinimumSize(320, 96)
+        train.trigger()
+        prow.addWidget(train, 2)
+
+        pulse.addLayout(prow)
+        pulse.addWidget(
+            _label("呼吸光晕 + 扩散波纹；信标按状态色周期外扩；脉冲串右侧永远是“现在”", "hint")
+        )
+        self.body.addWidget(pulse_card)
         self.body.addStretch(1)
 
 

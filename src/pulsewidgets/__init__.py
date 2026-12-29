@@ -71,6 +71,10 @@ from .widgets import (
     LevelMeter,
     LiveBarChart,
     LiveLineChart,
+    PulseBeacon,
+    PulseMark,
+    PulseRing,
+    PulseTrain,
     RadialGauge,
     SignalTower,
     Sparkline,
@@ -82,6 +86,7 @@ from .widgets import (
     TrendChart,
     VerdictPanel,
     Zone,
+    pulse_envelope,
 )
 from .window import FramelessWindow, TitleBar, TitleBarButton
 
@@ -126,6 +131,10 @@ __all__ = [
     "PrimaryPushButton",
     "ProgressBar",
     "ProgressRing",
+    "PulseBeacon",
+    "PulseMark",
+    "PulseRing",
+    "PulseTrain",
     "PushButton",
     "RadialGauge",
     "RadioButton",
@@ -160,6 +169,7 @@ __all__ = [
     "Zone",
     "__version__",
     "isDarkTheme",
+    "pulse_envelope",
     "setTheme",
     "setThemeColor",
     "system_accent",

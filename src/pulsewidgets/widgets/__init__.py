@@ -16,6 +16,7 @@ from .industrial import (
     VerdictPanel,
 )
 from .line_chart import LiveLineChart, Threshold
+from .pulse import PulseBeacon, PulseMark, PulseRing, PulseTrain, pulse_envelope
 from .stat_card import Sparkline, StatCard
 from .status import AlarmBadge, LampChip
 
@@ -31,6 +32,10 @@ __all__ = [
     "LevelMeter",
     "LiveBarChart",
     "LiveLineChart",
+    "PulseBeacon",
+    "PulseMark",
+    "PulseRing",
+    "PulseTrain",
     "RadialGauge",
     "SignalTower",
     "Sparkline",
@@ -42,4 +47,5 @@ __all__ = [
     "TrendChart",
     "VerdictPanel",
     "Zone",
+    "pulse_envelope",
 ]
