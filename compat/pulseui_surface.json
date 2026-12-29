@@ -2,7 +2,7 @@
   "schema": 1,
   "package": "pulseui",
   "version": "0.3.2",
-  "modules": 141,
+  "modules": 144,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -78,6 +78,7 @@
     "DrillInTransitionStackedWidget",
     "DropDownPushButton",
     "DropDownToolButton",
+    "EXAMPLE",
     "EditableComboBox",
     "EditableModelComboBox",
     "ElevatedCardWidget",
@@ -108,6 +109,7 @@
     "HorizontalFlipView",
     "HorizontalPipsPager",
     "HorizontalSeparator",
+    "HostShell",
     "HyperlinkButton",
     "HyperlinkCard",
     "HyperlinkLabel",
@@ -170,6 +172,7 @@
     "OptionsConfigItem",
     "OptionsSettingCard",
     "OptionsValidator",
+    "PanelShell",
     "PasswordLineEdit",
     "PickerBase",
     "PickerColumnFormatter",
@@ -234,6 +237,8 @@
     "SegmentedWidget",
     "SettingCard",
     "SettingCardGroup",
+    "ShellFooter",
+    "ShellHeader",
     "ShortcutMenuItemDelegate",
     "SignalTower",
     "SimpleCardWidget",
@@ -309,11 +314,14 @@
     "VerticalPipsPager",
     "VerticalSeparator",
     "VideoWidget",
+    "WIDGETS",
     "WaveScope",
     "ZhDatePicker",
     "applyThemeColor",
+    "build",
     "drawIcon",
     "drawSvgIcon",
+    "exportPython",
     "fontFamilies",
     "fontStyleSheet",
     "getFont",
@@ -321,12 +329,14 @@
     "getStyleSheet",
     "isDarkTheme",
     "isDarkThemeMode",
+    "populate",
     "pulse_envelope",
     "qconfig",
     "qrouter",
     "renderQss",
     "resource",
     "sampleWave",
+    "schema",
     "setCustomStyleSheet",
     "setFont",
     "setFontFamilies",
@@ -337,6 +347,7 @@
     "theme",
     "themeColor",
     "toggleTheme",
+    "widgetSpecs",
     "writeSvg"
   ],
   "root_classes": [
@@ -440,6 +451,7 @@
     "HorizontalFlipView",
     "HorizontalPipsPager",
     "HorizontalSeparator",
+    "HostShell",
     "HyperlinkButton",
     "HyperlinkCard",
     "HyperlinkLabel",
@@ -502,6 +514,7 @@
     "OptionsConfigItem",
     "OptionsSettingCard",
     "OptionsValidator",
+    "PanelShell",
     "PasswordLineEdit",
     "PickerBase",
     "PickerColumnFormatter",
@@ -564,6 +577,8 @@
     "SegmentedWidget",
     "SettingCard",
     "SettingCardGroup",
+    "ShellFooter",
+    "ShellHeader",
     "ShortcutMenuItemDelegate",
     "SignalTower",
     "SimpleCardWidget",
@@ -643,8 +658,10 @@
   ],
   "root_functions": [
     "applyThemeColor",
+    "build",
     "drawIcon",
     "drawSvgIcon",
+    "exportPython",
     "fontFamilies",
     "fontStyleSheet",
     "getFont",
@@ -652,9 +669,11 @@
     "getStyleSheet",
     "isDarkTheme",
     "isDarkThemeMode",
+    "populate",
     "pulse_envelope",
     "renderQss",
     "sampleWave",
+    "schema",
     "setCustomStyleSheet",
     "setFont",
     "setFontFamilies",
@@ -665,6 +684,7 @@
     "theme",
     "themeColor",
     "toggleTheme",
+    "widgetSpecs",
     "writeSvg"
   ],
   "classes": {
@@ -2419,6 +2439,15 @@
         "paintEvent"
       ]
     },
+    "HostShell": {
+      "module": "scaffold/shell.py",
+      "methods": [
+        "addPage",
+        "goto",
+        "pages",
+        "resizeEvent"
+      ]
+    },
     "HuePanel": {
       "module": "widgets/feedback/dialog_box/color_dialog.py",
       "methods": [
@@ -3628,6 +3657,15 @@
     "PWINDOWPOS": {
       "module": "window/frameless/windows/c_structures.py",
       "methods": []
+    },
+    "PanelShell": {
+      "module": "scaffold/shell.py",
+      "methods": [
+        "addRow",
+        "body",
+        "paintEvent",
+        "setBody"
+      ]
     },
     "PasswordLineEdit": {
       "module": "widgets/basic/line_edit.py",
@@ -4885,6 +4923,30 @@
       "module": "widgets/settings/setting_card.py",
       "methods": [
         "paintEvent"
+      ]
+    },
+    "ShellFooter": {
+      "module": "scaffold/shell.py",
+      "methods": [
+        "setClockEnabled",
+        "setRightText",
+        "setStatus",
+        "status"
+      ]
+    },
+    "ShellHeader": {
+      "module": "scaffold/shell.py",
+      "methods": [
+        "addCommand",
+        "clearCommands",
+        "commands",
+        "setState",
+        "setStateText",
+        "setSubtitle",
+        "setTitle",
+        "state",
+        "subtitle",
+        "title"
       ]
     },
     "ShortcutMenuItemDelegate": {
@@ -6311,6 +6373,9 @@
     "asLampState": "widgets/industrial/base.py",
     "autoFallbackThemeColor": "theme/color.py",
     "borderColor": "widgets/industrial/base.py",
+    "build": "scaffold/blueprint.py",
+    "buildAbsolute": "scaffold/blueprint.py",
+    "buildLayout": "scaffold/blueprint.py",
     "checkAcrylicAvailability": "widgets/feedback/acrylic/acrylic_label.py",
     "checkColumnIndex": "widgets/datetime/picker_base.py",
     "checkIndex": "widgets/container/tab_view.py",
@@ -6319,6 +6384,7 @@
     "drawPen": "widgets/industrial/base.py",
     "drawSvgIcon": "icons/icon.py",
     "exceptionHandler": "core/exception_handler.py",
+    "exportPython": "scaffold/blueprint.py",
     "fallbackThemeColor": "theme/color.py",
     "findWindow": "window/frameless/utils/win32_utils.py",
     "fontFamilies": "theme/font.py",
@@ -6350,10 +6416,12 @@
     "isMaximized": "window/frameless/utils/win32_utils.py",
     "isSystemBorderAccentEnabled": "window/frameless/utils/win32_utils.py",
     "isWin7": "window/frameless/utils/win32_utils.py",
+    "makeWidget": "scaffold/blueprint.py",
     "mix": "widgets/industrial/base.py",
     "niceStep": "widgets/industrial/base.py",
     "paintFont": "widgets/industrial/base.py",
     "polarPoint": "widgets/industrial/base.py",
+    "populate": "scaffold/blueprint.py",
     "pulse_envelope": "widgets/pulse/mark.py",
     "qCleanupResources": "_rc/resource.py",
     "qInitResources": "_rc/resource.py",
@@ -6361,12 +6429,14 @@
     "releaseMouseLeftButton": "window/frameless/utils/win32_utils.py",
     "renderQss": "theme/style_sheet.py",
     "sampleWave": "widgets/pulse/scope.py",
+    "schema": "scaffold/blueprint.py",
     "setCustomStyleSheet": "theme/style_sheet.py",
     "setFont": "theme/font.py",
     "setFontFamilies": "theme/font.py",
     "setStyleSheet": "theme/style_sheet.py",
     "setTheme": "theme/style_sheet.py",
     "setThemeColor": "theme/style_sheet.py",
+    "splitProps": "scaffold/blueprint.py",
     "starSystemResize": "window/frameless/utils/__init__.py",
     "startSystemMove": "window/frameless/utils/__init__.py",
     "stateColor": "widgets/industrial/base.py",
@@ -6380,6 +6450,7 @@
     "trackColor": "widgets/industrial/base.py",
     "updateStyleSheet": "theme/style_sheet.py",
     "validColor": "theme/color.py",
+    "widgetSpecs": "scaffold/blueprint.py",
     "withAlpha": "widgets/industrial/base.py",
     "writeSvg": "icons/icon.py"
   }

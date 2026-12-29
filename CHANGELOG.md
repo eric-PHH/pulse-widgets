@@ -8,6 +8,18 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **`HostShell` / `PanelShell` main-window scaffolds** (`pulsewidgets.scaffold`, also exported
+  from the package root): `HostShell` is a multi-page production host window — sidebar, header with
+  a state lamp and command buttons, page stack, and a status footer with an optional clock;
+  `PanelShell` is the single-page variant for one-station windows, sharing `ShellHeader` /
+  `ShellFooter`. Same constructors, methods and registry (`register` / `widget` / `widgets`) as
+  `pulseui`, so a call site only changes its import line — except string icons, which are ignored
+  here (no bundled icon resources: pass a `QIcon`) and `addPage(position=...)`, which is accepted
+  but unused. Screenshot: `docs/images/scaffold-{light,dark}.png`, tests:
+  `tests/test_shell_scaffold.py`. The JSON blueprint tooling (`buildFromBlueprint`,
+  `exportBlueprintPython`, `blueprintSchema`) and the Designer stay `pulseui`-only for now, with
+  the reason documented in `docs/compat.md`.
+
 - **Four more industrial widgets**, written natively (no pulseui code is shared): `LevelMeter`
   (segmented LED level meter — per-zone colours, peak hold, OVL flag, 1..n channels),
   `SpectrumBars` (1/3-octave spectrum with a dB grid, peak line and

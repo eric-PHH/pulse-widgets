@@ -82,7 +82,7 @@ def main() -> int:
     assert region.save(str(OUT / "controls-light.png"))
 
     # The window shell, shown as its own frameless window.
-    from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+    from PySide6.QtWidgets import QGridLayout, QLabel, QVBoxLayout, QWidget
 
     from pulsewidgets.widgets import StatCard
     from pulsewidgets.window import FramelessWindow
@@ -116,6 +116,109 @@ def main() -> int:
         pump(500)
         assert window.grab().toImage().save(str(OUT / f"window-{name}.png"))
         window.close()
+
+    # 上位机骨架：导航 + 页头命令条 + 多页内容 + 状态条，一张图看整窗结构。
+    import math
+    import time
+
+    from pulsewidgets import (
+        BarMeter,
+        CycleTimer,
+        HeaderCardWidget,
+        SignalTower,
+        StatusLamp,
+        TrendChart,
+        VerdictPanel,
+    )
+    from pulsewidgets.scaffold import HostShell
+
+    for name in ("light", "dark"):
+        theme.set_theme(name)
+        host = HostShell(
+            "声学检测上位机",
+            "线体 A · 三工位",
+            footer={"left": "就绪 · 等待上料", "clock": True},
+        )
+        host.set_title("Pulse Widgets · HostShell")
+        host.addCommand("开始采集", primary=True)
+        host.addCommand("停止")
+        host.setState("run", "运行中")
+
+        overview = QWidget()
+        grid = QGridLayout(overview)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(10)
+
+        grid.setRowStretch(0, 3)
+        grid.setRowStretch(1, 2)
+
+        trend_card = HeaderCardWidget("实时趋势")
+        trend = TrendChart(channels=["CH1", "CH2"])
+        trend.setMinimumHeight(240)
+        for index in range(160):
+            trend.appendMany(
+                1.00 + 0.42 * math.sin(index / 9.0),
+                0.62 + 0.28 * math.cos(index / 7.0),
+                timestamp=time.time() - (159 - index) * 0.05,
+            )
+        trend_card.add_widget(trend)
+        grid.addWidget(trend_card, 0, 0, 1, 2)
+
+        verdict_card = HeaderCardWidget("判定")
+        verdict = VerdictPanel("外观检测")
+        verdict.setVerdict("ng")
+        verdict.setOkCount(96)
+        verdict.setNgCount(3)
+        verdict.setFixedHeight(190)
+        verdict_card.add_widget(verdict)
+        grid.addWidget(verdict_card, 1, 0)
+
+        load_card = HeaderCardWidget("负载 / 进给 / 油温")
+        load_column = QVBoxLayout()
+        load_column.setSpacing(10)
+        for text, value in (("主轴负载", 62), ("进给速度", 48), ("油温", 41)):
+            meter = BarMeter(text, 0, 100, "%")
+            meter.setValue(value)
+            load_column.addWidget(meter)
+        load_column.addStretch(1)
+        load_card.body.addLayout(load_column)
+        grid.addWidget(load_card, 1, 1)
+
+        station = QWidget()
+        station_column = QVBoxLayout(station)
+        station_column.setContentsMargins(0, 0, 0, 0)
+        station_column.setSpacing(10)
+        lamp_card = HeaderCardWidget("工位状态")
+        for text, state in (("门禁", "ok"), ("气密", "run"), ("扭矩", "warning")):
+            lamp_card.add_widget(StatusLamp(text, state))
+        station_column.addWidget(lamp_card)
+
+        cycle_card = HeaderCardWidget("节拍 / 安灯")
+        cycle_card.add_widget(CycleTimer("单件节拍", target=12.0))
+        cycle_card.add_widget(SignalTower(red=False, amber=True, green=True))
+        station_column.addWidget(cycle_card, 1)
+
+        params = QWidget()
+        params_column = QVBoxLayout(params)
+        params_column.setContentsMargins(0, 0, 0, 0)
+        params_column.setSpacing(10)
+        params_card = HeaderCardWidget("阈值")
+        for text, value in (("上限", 88), ("下限", 12)):
+            meter = BarMeter(text, 0, 100, "%")
+            meter.setValue(value)
+            params_card.add_widget(meter)
+        params_column.addWidget(params_card)
+        params_column.addStretch(1)
+
+        host.addPage("overview", overview, "总览")
+        host.addPage("station", station, "工位")
+        host.addPage("params", params, "参数")
+
+        host.resize(1120, 720)
+        host.show()
+        pump(500)
+        assert host.grab().toImage().save(str(OUT / f"scaffold-{name}.png"))
+        host.close()
     theme.set_theme("light")
 
     print(f"wrote {len(list(OUT.glob('*.png')))} images to {OUT}")

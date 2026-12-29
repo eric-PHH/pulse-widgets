@@ -163,6 +163,37 @@ window.show()
 
 Details: [`docs/window.md`](docs/window.md).
 
+## Host window scaffold
+
+Building a whole HMI by hand means assembling the same four things every time: a sidebar, a header
+with the line name and a few command buttons, a page stack, and a status bar. `HostShell` is that
+skeleton — fill it with your own pages:
+
+```python
+from pulsewidgets import HostShell, TrendChart
+
+host = HostShell("声学检测上位机", "线体 A · 三工位", footer={"left": "就绪", "clock": True})
+host.addCommand("开始采集", on_start, primary=True)
+host.addCommand("停止", on_stop)
+host.setState("run", "运行中")
+
+page = TrendChart(channels=["CH1", "CH2"])
+host.addPage("overview", page, "总览")
+host.addPage("params", settings_page, "参数")
+host.goto("params")
+```
+
+`PanelShell` is the single-page variant (header + body + footer, no sidebar) for one-station
+windows or for embedding. Both share `ShellHeader` / `ShellFooter`, keep a name registry
+(`register()` / `widget()` / `widgets()`), and take the same arguments as `pulseui`, so the only
+change when swapping packages is the import line.
+
+![Host window scaffold, light theme](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/scaffold-light.png)
+
+Icons: this package bundles no icon resources, so `icon="HOME"` is ignored — pass a `QIcon`.
+The JSON blueprint tooling (`buildFromBlueprint`, `exportBlueprintPython`) currently lives in
+`pulseui` only; see [`docs/compat.md`](docs/compat.md).
+
 ## Gallery
 
 The gallery ships inside the wheel: `pulse-widgets` (or `python -m pulsewidgets.gallery`)

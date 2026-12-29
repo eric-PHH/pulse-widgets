@@ -58,6 +58,7 @@ from .controls import (
     TabView,
     Tag,
 )
+from .scaffold import HostShell, PanelShell, ShellFooter, ShellHeader
 from .theme import ThemeManager, system_accent, system_accent_hex
 from .widgets import (
     AlarmBadge,
@@ -112,6 +113,7 @@ __all__ = [
     "FramelessMainWindow",
     "FramelessWindow",
     "HeaderCardWidget",
+    "HostShell",
     "IconButton",
     "IndustrialWidget",
     "InfoBadge",
@@ -127,6 +129,7 @@ __all__ = [
     "NavItem",
     "NavigationSidebar",
     "Pagination",
+    "PanelShell",
     "PasswordLineEdit",
     "Pivot",
     "PivotItem",
@@ -144,6 +147,8 @@ __all__ = [
     "RoundMenu",
     "SearchLineEdit",
     "SegmentedWidget",
+    "ShellFooter",
+    "ShellHeader",
     "SignalTower",
     "SimpleCardWidget",
     "Slider",
@@ -181,3 +186,4 @@ __all__ = [
     "themeColor",
     "toggleTheme",
 ]
+

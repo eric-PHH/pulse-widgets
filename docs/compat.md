@@ -90,3 +90,30 @@ Methods that are accepted for source compatibility but have no visual effect her
 where they are defined: `ProgressBar.setUseAni` and `TabView.setMovable`. Icon arguments
 (`addPage(..., icon=...)`, `PushButton(..., icon=...)`) are stored and drawn where the widget
 supports icons; `TabView` does not paint tab icons yet.
+
+## Main-window scaffolds
+
+`HostShell`, `PanelShell`, `ShellHeader` and `ShellFooter` exist in both packages with the same
+constructors, the same methods and the same page/registry API, so a line-for-line swap works:
+
+```python
+host = HostShell("声学检测", "线体 A · 三工位", footer={"left": "就绪", "clock": True})
+host.addCommand("开始采集", on_start, primary=True)
+host.addPage("overview", page, "总览")
+host.setState("run", "运行中")
+```
+
+Two differences stay inside this package on purpose:
+
+- **Icons.** `pulseui` maps `icon="HOME"` to an entry of its `PulseIcon` enum. This package bundles
+  no icon resources, so a string icon is ignored; pass a real `QIcon` if you want one drawn
+  (`addPage(..., icon=QIcon(...))`, `addCommand(..., icon=QIcon(...))`).
+- **Sidebar position.** `addPage(..., position=...)` and `transparent=` are accepted and ignored:
+  the sidebar here is a flat `NavigationSidebar`, always top-level, no grouped sections.
+
+`pulseui`'s second-generation tooling — the JSON blueprint (`buildFromBlueprint`,
+`exportBlueprintPython`, `blueprintSchema`) and the Qt-Designer-like `tools/designer.py` — is
+`pulseui`-only for now. The blueprint widget whitelist is keyed by pulseui's class names, and this
+package has no `BodyLabel` / `CaptionLabel` / `TableWidget` family to map them onto; shipping a
+half-mapping would break the "same document, either package" promise instead of keeping it.
+

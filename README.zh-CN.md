@@ -117,6 +117,35 @@ window.show()
 
 细节见 [`docs/window.md`](docs/window.md)。
 
+## 上位机主窗体骨架
+
+从头搭一个上位机，每次都要拼四样东西：侧边导航、带产线名和命令按钮的页头、页面栈、
+状态条。`HostShell` 就是这套骨架，你只管往里塞自己的页面：
+
+```python
+from pulsewidgets import HostShell, TrendChart
+
+host = HostShell("声学检测上位机", "线体 A · 三工位", footer={"left": "就绪", "clock": True})
+host.addCommand("开始采集", on_start, primary=True)
+host.addCommand("停止", on_stop)
+host.setState("run", "运行中")
+
+page = TrendChart(channels=["CH1", "CH2"])
+host.addPage("overview", page, "总览")
+host.addPage("params", settings_page, "参数")
+host.goto("params")
+```
+
+`PanelShell` 是单页版（页头 + 内容区 + 状态条，没有侧栏），一个工位一个窗口、或者嵌进别的
+界面时用。两者共用 `ShellHeader` / `ShellFooter`，带控件登记表（`register()` / `widget()` /
+`widgets()`），构造参数与 `pulseui` 一致——平替时只改 import 那一行。
+
+![上位机主窗体骨架 · 亮色](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/scaffold-light.png)
+
+图标：本包不打包图标资源，`icon="HOME"` 这类字符串会被忽略，要画图标就直接传 `QIcon`。
+JSON 蓝图工具（`buildFromBlueprint`、`exportBlueprintPython`）目前只在 `pulseui` 里有，
+原因见 [`docs/compat.md`](docs/compat.md)。
+
 ## 控件画廊
 
 画廊随 wheel 一起发布：装完直接 `pulse-widgets`（或 `python -m pulsewidgets.gallery`），每个控件都有实时数据、控制条和可直接复制的示例代码。
