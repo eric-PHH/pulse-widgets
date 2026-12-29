@@ -173,6 +173,12 @@ win.show()
 [`docs/blueprint.md`](docs/blueprint.md)、[`docs/compat.md`](docs/compat.md) 和给 AI 用的
 [`docs/skills/main-window-blueprint/SKILL.md`](docs/skills/main-window-blueprint/SKILL.md)。
 
+想看真的、不是截图：`examples\templates\run.bat` 打开**模板启动台**——左边九个模板，
+点「打开窗口」就把选中的壳当成独立窗口建出来（`tray` 会自动起托盘图标），右边那栏直接给出
+可复制的 Python 源码或 JSON spec，改标题和控件 `name` 就是自己的上位机。
+
+![模板启动台](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/demo-templates-launcher.png)
+
 ## 控件画廊
 
 画廊随 wheel 一起发布：装完直接 `pulse-widgets`（或 `python -m pulsewidgets.gallery`），每个控件都有实时数据、控制条和可直接复制的示例代码。

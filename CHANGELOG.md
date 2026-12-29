@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `examples/templates/` — **template launcher** demo (`app.py` + `app.md` + `run.bat` /
+  `build.bat` / `templates.spec`): lists the nine templates, opens the selected shell as its own
+  window via `buildFromBlueprint`, and shows the copyable Python source or JSON spec for it.
+- `docs/templates.json` — the nine template specs shipped in this repo (same document as
+  `pulseui`'s; both packages build it), so the launcher and `buildFromBlueprint` work after a clone.
+- Screenshots `docs/images/demo-templates-launcher.png` / `-dark.png`.
+
 ## [0.3.1] - 2026-12-29
 
 ### Added

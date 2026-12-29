@@ -1,7 +1,8 @@
-"""AI 蓝图：schema / build / exportPython，外加与主库 docs/templates.json 的跨包验证。
+"""AI 蓝图：schema / build / exportPython，外加九模板逐份构建验证。
 
-本包没有蓝图生成器，``docs/templates.json`` 由 ``pulseui`` 的 ``tools/export_templates.py``
-产出；这里直接吃同一份文件，验证“一份文档两个包都能跑”。
+``docs/templates.json`` 现在本仓也带一份（与 ``pulseui`` 同规格，源文件由主库的
+``tools/export_templates.py`` 产出）；测试优先吃本仓那份，独立克隆也能跑，退到主库那份
+仍可验证“一份文档两个包都能跑”。
 """
 
 from __future__ import annotations
@@ -26,7 +27,9 @@ from pulsewidgets import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = ROOT.parent / "docs" / "templates.json"
+OWN_TEMPLATES = ROOT / "docs" / "templates.json"
+SIBLING_TEMPLATES = ROOT.parent / "docs" / "templates.json"
+TEMPLATES = OWN_TEMPLATES if OWN_TEMPLATES.exists() else SIBLING_TEMPLATES
 
 
 def render(widget, width: int = 900, height: int = 600) -> QPixmap:

@@ -42,6 +42,14 @@ win = pw.buildFromBlueprint(SPEC)      # -> QMainWindow
 win.show()
 ```
 
+## 现成模板（抄现成的比从零写快）
+
+`docs/templates.json` 里九份 spec（与 pulseui 同规格）：`host_three_pages` 多页上位机、
+`panel_station` 单工位、`menu_shell` 菜单栏、`toolbar_shell` 工具栏、`dock_shell` 可停靠、
+`studio_shell` 编辑器式、`tray_shell` 托盘、`absolute_canvas` 绝对坐标、`minimal` 最小骨架。
+最省事的路径：`examples\templates\run.bat` 选一个 → 复制右侧 spec → 改 `title` 和控件
+`name` → `buildFromBlueprint(spec)` 跑起来。
+
 ## API
 
 - `buildFromBlueprint(spec) -> QMainWindow`
@@ -66,6 +74,6 @@ win.show()
 1. `{'type': 'stretch'}`，不是 `{'widget': 'stretch'}`。
 2. `ComboBox` 用 `"calls": [["addItems", [["A","B"]]]]`。
 3. 页面 route 与控件 `name` 别同名（`trendpage` vs `trend`）。
-4. 字符串图标在此包**被忽略**（无 `PulseIcon`）——传 `QIcon`。
+4. 字符串图标走本包自带的 `pulsewidgets.icon`（23 个名字，如 `"PLAY"`），未知名字返回空 `QIcon`；真 `QIcon` 原样透传。
 5. `TrayShell` 要 `shell.start()`；关闭默认收托盘。
 6. 深色/浅色走 `setTheme`；截图脚本不要设 `QT_QPA_PLATFORM`，否则中文变方块（pytest 里才用 offscreen）。

@@ -77,6 +77,10 @@ pw.exportBlueprintPython(spec)      # -> 可运行 .py 源码字符串
 
 ## 6. 九份现成模板
 
-`../docs/templates.json`（与 pulseui 共用）：`host_three_pages`、`panel_station`、`menu_shell`、
-`toolbar_shell`、`dock_shell`、`studio_shell`、`tray_shell`、`absolute_canvas`、`minimal`。
-`tests/test_blueprint.py` 会用这份文件逐份构建 + 导出编译，保证两边不会走散。
+`docs/templates.json`（与 pulseui 同规格，两个包都能构建）：`host_three_pages`、`panel_station`、
+`menu_shell`、`toolbar_shell`、`dock_shell`、`studio_shell`、`tray_shell`、`absolute_canvas`、
+`minimal`。`tests/test_blueprint.py` 会用这份文件逐份构建 + 导出编译，保证两边不会走散。
+
+想动手试：`examples\templates\run.bat` 打开模板启动台 —— 左边九个模板，右边「打开窗口」
+直接用 `buildFromBlueprint` 建出真实窗口（`tray` 会补 `start()`），旁边就是可复制的
+Python 源码 / JSON spec。

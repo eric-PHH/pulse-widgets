@@ -235,6 +235,13 @@ The only difference from `pulseui`: `exportBlueprintPython` emits the spec plus 
 `buildFromBlueprint(SPEC)` call instead of expanded literal calls, because string icons are
 resolved locally. See [`docs/compat.md`](docs/compat.md).
 
+To click through them instead of reading specs: `examples/templates/run.bat` opens the **template
+launcher** — nine templates on the left, “open window” builds the selected shell as its own
+window (tray included), and the right pane hands you the copy-pasteable Python source or JSON
+spec. Rename the titles and widget `name`s and it is your HMI.
+
+![Template launcher](https://raw.githubusercontent.com/eric-PHH/pulse-widgets/main/docs/images/demo-templates-launcher.png)
+
 ## Gallery
 
 The gallery ships inside the wheel: `pulse-widgets` (or `python -m pulsewidgets.gallery`)
