@@ -88,8 +88,10 @@ from .scaffold import widgetSpecs as blueprintWidgetSpecs
 from .theme import ThemeManager, system_accent, system_accent_hex
 from .widgets import (
     AlarmBadge,
+    AlarmBar,
     BarMeter,
     ChartWidget,
+    CTHistogram,
     CycleTimer,
     DialGauge,
     IndustrialWidget,
@@ -119,7 +121,7 @@ from .widgets import (
 )
 from .window import FramelessWindow, TitleBar, TitleBarButton
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 __all__ = [
     "__version__",
@@ -142,6 +144,8 @@ __all__ = [
     "ComboEntry",
     "ControlWidget",
     "Crumb",
+    "AlarmBar",
+    "CTHistogram",
     "CycleTimer",
     "DialGauge",
     "DockShell",

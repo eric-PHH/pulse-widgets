@@ -302,6 +302,31 @@
           "elapsed": "秒数，等价于 setElapsed"
         }
       },
+      "AlarmBar": {
+        "kwargs": {
+          "level": "warning",
+          "text": "",
+          "time": "",
+          "count": 0,
+          "compact": false
+        },
+        "hints": {
+          "level": "info / ok / warning / error，决定色条与图标",
+          "count": "未处理条数，0 不显示"
+        }
+      },
+      "CTHistogram": {
+        "kwargs": {
+          "unit": "s",
+          "target": null,
+          "bins": 14,
+          "lower": null
+        },
+        "hints": {
+          "samples": "节拍样本数组（列表）",
+          "target": "CT 上限，超限柱染红"
+        }
+      },
       "PulseRing": {
         "kwargs": {
           "value": null,
@@ -454,7 +479,7 @@
         "subtitle": "线体 A · 工位 1",
         "size": [
           1200,
-          780
+          800
         ],
         "state": "run",
         "footer": {
@@ -489,6 +514,14 @@
               "spacing": 10,
               "items": [
                 {
+                  "widget": "AlarmBar",
+                  "name": "alarm",
+                  "level": "warning",
+                  "text": "CH2 通道松动，建议下一件停机检查",
+                  "time": "12:04:11",
+                  "count": 3
+                },
+                {
                   "type": "row",
                   "spacing": 10,
                   "items": [
@@ -497,31 +530,42 @@
                         "title": "产线状态",
                         "fill": true,
                         "layout": {
-                          "type": "row",
-                          "spacing": 10,
+                          "type": "column",
+                          "spacing": 6,
                           "items": [
                             {
-                              "widget": "StatusLamp",
-                              "name": "lamp_run",
-                              "text": "运行",
-                              "state": "run"
+                              "type": "row",
+                              "spacing": 10,
+                              "items": [
+                                {
+                                  "widget": "StatusLamp",
+                                  "name": "lamp_run",
+                                  "text": "运行",
+                                  "state": "run"
+                                },
+                                {
+                                  "widget": "StatusLamp",
+                                  "name": "lamp_ok",
+                                  "text": "检测",
+                                  "state": "ok"
+                                },
+                                {
+                                  "type": "stretch"
+                                },
+                                {
+                                  "widget": "SignalTower",
+                                  "name": "tower",
+                                  "width": 26,
+                                  "green": true,
+                                  "amber": false,
+                                  "red": false
+                                }
+                              ],
+                              "stretch": 1
                             },
                             {
-                              "widget": "StatusLamp",
-                              "name": "lamp_ok",
-                              "text": "检测",
-                              "state": "ok"
-                            },
-                            {
-                              "type": "stretch"
-                            },
-                            {
-                              "widget": "SignalTower",
-                              "name": "tower",
-                              "width": 30,
-                              "green": true,
-                              "amber": false,
-                              "red": false
+                              "widget": "CaptionLabel",
+                              "text": "线体 A · 3 工位在线 · 采集 48 kHz"
                             }
                           ]
                         },
@@ -544,7 +588,7 @@
                               "unit": "%",
                               "text": "合格",
                               "stretch": 1,
-                              "min_width": 130
+                              "min_width": 150
                             },
                             {
                               "type": "column",
@@ -556,9 +600,14 @@
                                 },
                                 {
                                   "widget": "CaptionLabel",
-                                  "text": "良品 1247 件 · 不良 37 件"
+                                  "text": "良品 1247 · 不良 37"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "目标 ≥ 98% · 差 0.9 pt"
                                 }
-                              ]
+                              ],
+                              "stretch": 1
                             }
                           ]
                         },
@@ -572,7 +621,7 @@
                         "fill": true,
                         "layout": {
                           "type": "column",
-                          "spacing": 10,
+                          "spacing": 4,
                           "items": [
                             {
                               "widget": "CycleTimer",
@@ -580,6 +629,10 @@
                               "title": "节拍",
                               "target": 2.0,
                               "stretch": 1
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "上一件 1.96 s · 均值 1.98 s · 上限 2.00 s"
                             }
                           ]
                         },
@@ -609,7 +662,21 @@
                                 "声压 dB"
                               ],
                               "window": 12.0,
-                              "stretch": 1
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setThresholds",
+                                  [
+                                    [
+                                      [
+                                        -35,
+                                        "#b02a1f",
+                                        "噪声上限"
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
                             }
                           ]
                         },
@@ -626,7 +693,7 @@
                             "fill": true,
                             "layout": {
                               "type": "column",
-                              "spacing": 10,
+                              "spacing": 6,
                               "items": [
                                 {
                                   "widget": "VerdictPanel",
@@ -634,6 +701,7 @@
                                   "title": "声学判定",
                                   "verdict": "ok",
                                   "stretch": 1,
+                                  "min_height": 96,
                                   "calls": [
                                     [
                                       "setOkCount",
@@ -648,11 +716,19 @@
                                       ]
                                     ]
                                   ]
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "本件耗时 1.96 s · 上限 2.00 s"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "NG 主因：气隙超差 18 · 装配偏心 11"
                                 }
                               ]
                             },
                             "stretch": 1,
-                            "min_height": 190
+                            "min_height": 200
                           }
                         },
                         {
@@ -680,11 +756,15 @@
                                   "unit": "L/min",
                                   "value": 96,
                                   "stretch": 1
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "报警上限：主轴 85% · 气耗 120 L/min"
                                 }
                               ]
                             },
                             "stretch": 1,
-                            "min_height": 160
+                            "min_height": 170
                           }
                         }
                       ],
@@ -698,8 +778,8 @@
           },
           {
             "route": "station",
-            "title": "工位",
             "icon": "GAUGE",
+            "title": "工位",
             "layout": {
               "type": "row",
               "spacing": 10,
@@ -913,15 +993,15 @@
     },
     {
       "name": "panel_station",
-      "desc": "单页工位面板：波形 + 判定 + 节拍 + 电平/频谱，一个工位一个窗口",
+      "desc": "单页工位面板：报警条 + 波形 + 判定 + 节拍分布/频谱/电平，一个工位一个窗口",
       "spec": {
         "version": 2,
         "shell": "panel",
         "title": "检测工位 2",
         "subtitle": "声学 · 单工位",
         "size": [
-          960,
-          620
+          980,
+          660
         ],
         "state": "ok",
         "footer": {
@@ -939,6 +1019,15 @@
           "type": "column",
           "spacing": 10,
           "items": [
+            {
+              "widget": "AlarmBar",
+              "name": "alarm",
+              "level": "warning",
+              "text": "气隙偏大趋势（连续 18 件），建议复核夹具",
+              "time": "12:04:11",
+              "count": 1,
+              "compact": true
+            },
             {
               "type": "row",
               "spacing": 10,
@@ -998,7 +1087,12 @@
                           "name": "takt",
                           "title": "本件耗时",
                           "target": 2.0,
-                          "min_height": 84
+                          "min_height": 84,
+                          "max_height": 100
+                        },
+                        {
+                          "widget": "CaptionLabel",
+                          "text": "NG 主因：气隙超差 26 · 装配偏心 15"
                         }
                       ]
                     },
@@ -1014,27 +1108,53 @@
               "items": [
                 {
                   "card": {
-                    "title": "输入电平",
+                    "title": "节拍分布",
                     "fill": true,
                     "layout": {
                       "type": "column",
                       "spacing": 10,
                       "items": [
                         {
-                          "widget": "LevelMeter",
-                          "name": "mic",
-                          "text": "MIC",
-                          "minimum": -60,
-                          "maximum": 0,
-                          "unit": "dB",
-                          "value": -38,
+                          "widget": "CTHistogram",
+                          "name": "ct",
+                          "unit": "s",
+                          "target": 2.0,
+                          "bins": 14,
                           "stretch": 1,
-                          "max_width": 260
+                          "calls": [
+                            [
+                              "setSamples",
+                              [
+                                [
+                                  1.92,
+                                  1.88,
+                                  2.05,
+                                  1.97,
+                                  2.31,
+                                  1.92,
+                                  1.99,
+                                  2.12,
+                                  1.86,
+                                  1.94,
+                                  1.9,
+                                  2.02,
+                                  1.88,
+                                  1.95,
+                                  2.24,
+                                  1.91,
+                                  1.93,
+                                  1.87,
+                                  1.96,
+                                  1.98
+                                ]
+                              ]
+                            ]
+                          ]
                         }
                       ]
                     },
-                    "stretch": 1,
-                    "min_height": 140
+                    "stretch": 3,
+                    "min_height": 150
                   }
                 },
                 {
@@ -1078,11 +1198,36 @@
                       ]
                     },
                     "stretch": 2,
-                    "min_height": 140
+                    "min_height": 150
+                  }
+                },
+                {
+                  "card": {
+                    "title": "输入电平",
+                    "fill": true,
+                    "layout": {
+                      "type": "column",
+                      "spacing": 10,
+                      "items": [
+                        {
+                          "widget": "LevelMeter",
+                          "name": "mic",
+                          "text": "MIC",
+                          "minimum": -60,
+                          "maximum": 0,
+                          "unit": "dB",
+                          "value": -38,
+                          "stretch": 1,
+                          "max_width": 240
+                        }
+                      ]
+                    },
+                    "stretch": 2,
+                    "min_height": 150
                   }
                 }
               ],
-              "stretch": 1
+              "stretch": 2
             }
           ]
         }
@@ -1227,7 +1372,7 @@
                         "fill": true,
                         "layout": {
                           "type": "row",
-                          "spacing": 8,
+                          "spacing": 14,
                           "items": [
                             {
                               "widget": "PulseRing",
@@ -1235,6 +1380,26 @@
                               "value": 97,
                               "unit": "%",
                               "text": "直通率",
+                              "stretch": 1,
+                              "min_width": 150
+                            },
+                            {
+                              "type": "column",
+                              "spacing": 4,
+                              "items": [
+                                {
+                                  "widget": "BodyLabel",
+                                  "text": "今日 1284 件"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "良品 1247 · 不良 37"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "目标 ≥ 98% · 差 0.9 pt"
+                                }
+                              ],
                               "stretch": 1
                             }
                           ]
@@ -1249,7 +1414,7 @@
                         "fill": true,
                         "layout": {
                           "type": "column",
-                          "spacing": 10,
+                          "spacing": 4,
                           "items": [
                             {
                               "widget": "CycleTimer",
@@ -1257,6 +1422,10 @@
                               "title": "节拍",
                               "target": 2.0,
                               "stretch": 1
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "上一件 1.96 s · 均值 1.98 s · 上限 2.00 s"
                             }
                           ]
                         },
@@ -1285,7 +1454,21 @@
                                 "CH1",
                                 "CH2"
                               ],
-                              "stretch": 1
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setThresholds",
+                                  [
+                                    [
+                                      [
+                                        -35,
+                                        "#b02a1f",
+                                        "噪声上限"
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
                             }
                           ]
                         },
@@ -1298,7 +1481,7 @@
                         "fill": true,
                         "layout": {
                           "type": "column",
-                          "spacing": 10,
+                          "spacing": 6,
                           "items": [
                             {
                               "widget": "VerdictPanel",
@@ -1320,6 +1503,18 @@
                                   ]
                                 ]
                               ]
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "判定依据：气隙 0.42 mm · 偏心 0.06 mm"
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "本件耗时 1.96 s · 上限 2.00 s"
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "NG 主因：气隙超差 18 · 装配偏心 11"
                             }
                           ]
                         },
@@ -1581,7 +1776,7 @@
                         "fill": true,
                         "layout": {
                           "type": "row",
-                          "spacing": 8,
+                          "spacing": 14,
                           "items": [
                             {
                               "widget": "PulseRing",
@@ -1589,6 +1784,22 @@
                               "value": 97,
                               "unit": "%",
                               "text": "直通率",
+                              "stretch": 1,
+                              "min_width": 150
+                            },
+                            {
+                              "type": "column",
+                              "spacing": 4,
+                              "items": [
+                                {
+                                  "widget": "BodyLabel",
+                                  "text": "今日 1284 件"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "目标 ≥ 98% · 差 0.9 pt"
+                                }
+                              ],
                               "stretch": 1
                             }
                           ]
@@ -1612,12 +1823,12 @@
                               "duty": 0.35,
                               "cycles": 6,
                               "stretch": 1,
-                              "min_height": 112
+                              "min_height": 132
                             }
                           ]
                         },
                         "stretch": 3,
-                        "min_height": 176
+                        "min_height": 194
                       }
                     }
                   ]
@@ -1641,7 +1852,21 @@
                                 "CH1",
                                 "CH2"
                               ],
-                              "stretch": 1
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setThresholds",
+                                  [
+                                    [
+                                      [
+                                        -35,
+                                        "#b02a1f",
+                                        "噪声上限"
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
                             }
                           ]
                         },
@@ -1654,7 +1879,7 @@
                         "fill": true,
                         "layout": {
                           "type": "column",
-                          "spacing": 10,
+                          "spacing": 12,
                           "items": [
                             {
                               "widget": "BarMeter",
@@ -1673,7 +1898,19 @@
                               "value": 96
                             },
                             {
+                              "widget": "BarMeter",
+                              "name": "temp",
+                              "text": "温度",
+                              "maximum": 80,
+                              "unit": "℃",
+                              "value": 42
+                            },
+                            {
                               "type": "stretch"
+                            },
+                            {
+                              "widget": "CaptionLabel",
+                              "text": "报警上限：主轴 85% · 气耗 120 L/min · 温度 65 ℃"
                             }
                           ]
                         },
@@ -1711,15 +1948,15 @@
     },
     {
       "name": "dock_shell",
-      "desc": "可停靠工作台：中央标签页 + 右侧参数（增益/阈值/通道开关）+ 底部日志",
+      "desc": "可停靠工作台：中央标签页 + 右侧参数与节拍分布 + 底部带级别日志",
       "spec": {
         "version": 2,
         "shell": "dock",
         "title": "通道监视工作台",
         "subtitle": "线体 B · 四通道",
         "size": [
-          1240,
-          800
+          1280,
+          820
         ],
         "state": "ok",
         "footer": {
@@ -1745,8 +1982,16 @@
             "title": "示波器",
             "layout": {
               "type": "column",
-              "spacing": 10,
+              "spacing": 8,
               "items": [
+                {
+                  "widget": "AlarmBar",
+                  "name": "alarm",
+                  "level": "warning",
+                  "text": "CH4 输入未接 · 其余三通道正常",
+                  "time": "12:04:02",
+                  "compact": true
+                },
                 {
                   "widget": "WaveScope",
                   "name": "scope",
@@ -1772,7 +2017,21 @@
                     "CH1",
                     "CH2"
                   ],
-                  "stretch": 1
+                  "stretch": 1,
+                  "calls": [
+                    [
+                      "setThresholds",
+                      [
+                        [
+                          [
+                            -35,
+                            "#b02a1f",
+                            "噪声上限"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
                 }
               ]
             }
@@ -1782,7 +2041,7 @@
           {
             "area": "right",
             "title": "通道参数",
-            "size": 300,
+            "size": 340,
             "name": "dock_params",
             "layout": {
               "type": "column",
@@ -1795,7 +2054,7 @@
                   "maximum": 60,
                   "unit": "dB",
                   "value": 32,
-                  "min_height": 190
+                  "min_height": 150
                 },
                 {
                   "widget": "BarMeter",
@@ -1818,7 +2077,36 @@
                   "checked": true
                 },
                 {
-                  "type": "stretch"
+                  "widget": "CTHistogram",
+                  "name": "ct",
+                  "unit": "s",
+                  "target": 2.0,
+                  "stretch": 1,
+                  "min_height": 156,
+                  "bins": 10,
+                  "calls": [
+                    [
+                      "setSamples",
+                      [
+                        [
+                          1.92,
+                          1.88,
+                          2.05,
+                          1.97,
+                          2.31,
+                          1.92,
+                          1.99,
+                          2.12,
+                          1.86,
+                          1.94,
+                          1.9,
+                          2.02,
+                          1.88,
+                          1.95
+                        ]
+                      ]
+                    ]
+                  ]
                 }
               ]
             }
@@ -1826,26 +2114,98 @@
           {
             "area": "bottom",
             "title": "运行日志",
-            "size": 170,
+            "size": 182,
             "layout": {
               "type": "column",
-              "spacing": 4,
+              "spacing": 6,
               "items": [
                 {
-                  "widget": "CaptionLabel",
-                  "text": "12:04:11  触发捕获完成 · 脉宽 4.2 ms · 判定 OK"
+                  "type": "row",
+                  "spacing": 8,
+                  "items": [
+                    {
+                      "widget": "StatusLamp",
+                      "text": "",
+                      "state": "ok",
+                      "lampSize": 8
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "12:04:11",
+                      "min_width": 62
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "触发捕获完成 · 脉宽 4.2 ms · 判定 OK",
+                      "stretch": 1
+                    }
+                  ]
                 },
                 {
-                  "widget": "CaptionLabel",
-                  "text": "12:04:09  CH1 增益 32 dB · 阈值 45 %"
+                  "type": "row",
+                  "spacing": 8,
+                  "items": [
+                    {
+                      "widget": "StatusLamp",
+                      "text": "",
+                      "state": "run",
+                      "lampSize": 8
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "12:04:09",
+                      "min_width": 62
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "CH1 增益 32 dB · 阈值 45 %",
+                      "stretch": 1
+                    }
+                  ]
                 },
                 {
-                  "widget": "CaptionLabel",
-                  "text": "12:04:02  采集服务已连接 · 缓冲 2.4 s"
+                  "type": "row",
+                  "spacing": 8,
+                  "items": [
+                    {
+                      "widget": "StatusLamp",
+                      "text": "",
+                      "state": "warning",
+                      "lampSize": 8
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "12:04:02",
+                      "min_width": 62
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "CH4 输入未接，已跳过该通道",
+                      "stretch": 1
+                    }
+                  ]
                 },
                 {
-                  "widget": "CaptionLabel",
-                  "text": "12:03:58  工单 #B7712 开始 · 目标 200 件"
+                  "type": "row",
+                  "spacing": 8,
+                  "items": [
+                    {
+                      "widget": "StatusLamp",
+                      "text": "",
+                      "state": "idle",
+                      "lampSize": 8
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "12:03:58",
+                      "min_width": 62
+                    },
+                    {
+                      "widget": "CaptionLabel",
+                      "text": "工单 #B7712 开始 · 目标 200 件",
+                      "stretch": 1
+                    }
+                  ]
                 },
                 {
                   "type": "stretch"
@@ -1941,14 +2301,23 @@
         },
         "canvas": {
           "type": "column",
-          "spacing": 10,
+          "spacing": 8,
           "items": [
+            {
+              "widget": "AlarmBar",
+              "name": "alarm",
+              "level": "warning",
+              "text": "脉宽 15 ms 低于工艺下限 20 ms · 建议复核夹具",
+              "time": "12:04:37",
+              "count": 1,
+              "compact": true
+            },
             {
               "widget": "WaveScope",
               "name": "scope",
               "kind": "pulse",
-              "frequency": 2.0,
-              "duty": 0.12,
+              "frequency": 8.0,
+              "duty": 0.18,
               "triggerLevel": 0.45,
               "stretch": 1
             }
@@ -1956,7 +2325,7 @@
         },
         "panels": [
           {
-            "title": "属性",
+            "title": "属性 · 脉冲 #3",
             "size": 210,
             "layout": {
               "type": "column",
@@ -1994,7 +2363,7 @@
             "size": 230,
             "layout": {
               "type": "column",
-              "spacing": 10,
+              "spacing": 6,
               "items": [
                 {
                   "widget": "VerdictPanel",
@@ -2016,6 +2385,14 @@
                       ]
                     ]
                   ]
+                },
+                {
+                  "widget": "CaptionLabel",
+                  "text": "脉宽 15 ms · 幅值 0.82 V · 周期 125 ms"
+                },
+                {
+                  "widget": "CaptionLabel",
+                  "text": "判定阈值：脉宽 ≥ 20 ms 且幅值 ≥ 0.60 V"
                 }
               ]
             }
@@ -2072,6 +2449,14 @@
               "state": "run"
             },
             {
+              "widget": "AlarmBar",
+              "name": "note",
+              "level": "ok",
+              "text": "自上次同步 12 分钟 · 0 条待传",
+              "time": "12:05:38",
+              "compact": true
+            },
+            {
               "widget": "BarMeter",
               "name": "cache",
               "text": "缓存占用",
@@ -2084,7 +2469,8 @@
               "name": "uptime",
               "title": "本次运行",
               "target": 3600.0,
-              "min_height": 92
+              "min_height": 92,
+              "max_height": 104
             },
             {
               "widget": "TrendChart",
@@ -2093,7 +2479,21 @@
                 "输入 dB"
               ],
               "min_height": 110,
-              "stretch": 1
+              "stretch": 1,
+              "calls": [
+                [
+                  "setThresholds",
+                  [
+                    [
+                      [
+                        -30,
+                        "#b02a1f",
+                        "上限"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
             }
           ]
         }

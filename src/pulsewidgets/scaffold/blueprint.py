@@ -57,7 +57,9 @@ from ..controls.slider import Slider
 from ..controls.table_view import SpinBox, TableWidget
 from ..controls.toggle import CheckBox
 from ..icons import icon as namedIcon
+from ..widgets.industrial.alarm_bar import AlarmBar
 from ..widgets.industrial.bar_meter import BarMeter
+from ..widgets.industrial.ct_histogram import CTHistogram
 from ..widgets.industrial.cycle_timer import CycleTimer
 from ..widgets.industrial.dial_gauge import DialGauge
 from ..widgets.industrial.level_meter import LevelMeter
@@ -118,6 +120,8 @@ WIDGETS = {
     "SpectrumBars": SpectrumBars,
     "VerdictPanel": VerdictPanel,
     "CycleTimer": CycleTimer,
+    "AlarmBar": AlarmBar,
+    "CTHistogram": CTHistogram,
     "PulseRing": PulseRing,
     "PulseBeacon": PulseBeacon,
     "PulseTrain": PulseTrain,
@@ -146,6 +150,9 @@ HINTS = {
     "TrendChart": {"series": "点数数组，按时间顺序进通道 0"},
     "VerdictPanel": {"verdict": "ok / ng，等价于 setVerdict('ok')"},
     "CycleTimer": {"elapsed": "秒数，等价于 setElapsed"},
+    "AlarmBar": {"level": "error / warning / ok / info",
+                 "text": "消息正文", "time": "右侧时间文本",
+                 "count": "累计条数胶囊", "compact": "紧凑高度"},
     "WaveScope": {
         "kind": "sin / square / tri / saw / pulse / noise / chirp / ecg",
         "channels": "1..4",

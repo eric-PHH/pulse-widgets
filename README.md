@@ -104,6 +104,7 @@ thread — only property changes and painting must stay on the GUI thread.
 | `TrendChart` | Industrial scrolling trend | multiple channels, thresholds, grid, legend |
 | `LevelMeter` / `SpectrumBars` | Industrial level display | LED segments split into zones with peak hold and OVL; 1/3-octave bars with dB grid, peak line, accent or level colouring |
 | `VerdictPanel` / `CycleTimer` | Pass/fail and takt time | OK/NG verdict slab with counts and yield rate, blinking; cycle timer that turns red past its target |
+| `AlarmBar` / `CTHistogram` | Line-level alarm strip and cycle-time spread | `AlarmBar(`'warning'`, text, time=..., count=3)` breathes on `error`; `CTHistogram` bins CT samples with a mean line and a red CT limit |
 | `PulseRing` / `PulseBeacon` | Pulse-motif feedback | breathing ring with a progress arc and one-shot ripples; beacon with state-coloured radar waves and an adjustable period |
 | `PulseTrain` / `PulseMark` | Trigger pulses, brand mark | square-wave trigger train with period, duty and trigger ticks scrolling right-to-left; ECG-style mark with word and tagline |
 | `WaveScope` | Mini digital scope, 1–4 channels | sine / square / triangle / saw / pulse / ECG / chirp / noise, per-channel visible-cycle count, duty, amplitude and DC offset; overlaid channels get their own colour and a Vpp / RMS read-out row; optional trigger-level line with amber crossing dots, a time-base read-out, RUN / STOP freeze, optional animated sweep, plus the `sampleWave()` helper |

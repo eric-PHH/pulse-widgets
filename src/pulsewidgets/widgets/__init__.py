@@ -2,7 +2,9 @@ from .bar_chart import LiveBarChart
 from .base import ChartWidget
 from .gauge import RadialGauge, Zone
 from .industrial import (
+    AlarmBar,
     BarMeter,
+    CTHistogram,
     CycleTimer,
     DialGauge,
     IndustrialWidget,
@@ -53,7 +55,9 @@ __all__ = [
     "TankGauge",
     "Threshold",
     "TrendChart",
+    "AlarmBar",
     "VerdictPanel",
+    "CTHistogram",
     "WaveScope",
     "Zone",
     "pulse_envelope",

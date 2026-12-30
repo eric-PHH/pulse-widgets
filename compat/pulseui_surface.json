@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "package": "pulseui",
-  "version": "0.3.3",
-  "modules": 145,
+  "version": "0.3.4",
+  "modules": 147,
   "root_names": [
     "AMTimePicker",
     "AcrylicBrush",
@@ -25,6 +25,7 @@
     "AcrylicWidget",
     "Action",
     "AdaptiveFlowLayout",
+    "AlarmBar",
     "AvatarWidget",
     "BarMeter",
     "BodyLabel",
@@ -32,6 +33,7 @@
     "BreadcrumbBar",
     "BreadcrumbItem",
     "CHANNEL_COLORS",
+    "CTHistogram",
     "CalendarPicker",
     "CaptionLabel",
     "CardGroupWidget",
@@ -379,12 +381,14 @@
     "AcrylicWidget",
     "Action",
     "AdaptiveFlowLayout",
+    "AlarmBar",
     "AvatarWidget",
     "BarMeter",
     "BodyLabel",
     "BoolValidator",
     "BreadcrumbBar",
     "BreadcrumbItem",
+    "CTHistogram",
     "CalendarPicker",
     "CaptionLabel",
     "CardGroupWidget",
@@ -948,6 +952,30 @@
         "paintEvent"
       ]
     },
+    "AlarmBar": {
+      "module": "widgets/industrial/alarm_bar.py",
+      "methods": [
+        "clear",
+        "count",
+        "isBlinking",
+        "isCompact",
+        "level",
+        "minimumSizeHint",
+        "paintEvent",
+        "setAlarm",
+        "setBlinking",
+        "setCompact",
+        "setCount",
+        "setLevel",
+        "setText",
+        "setTime",
+        "sizeHint",
+        "startBlinking",
+        "stopBlinking",
+        "text",
+        "time"
+      ]
+    },
     "AngleObject": {
       "module": "anim/animation.py",
       "methods": [
@@ -1153,6 +1181,27 @@
       "methods": [
         "colorChanged",
         "setColor"
+      ]
+    },
+    "CTHistogram": {
+      "module": "widgets/industrial/ct_histogram.py",
+      "methods": [
+        "addSample",
+        "addSamples",
+        "bins",
+        "clear",
+        "mean",
+        "minimumSizeHint",
+        "p95",
+        "paintEvent",
+        "samples",
+        "setBins",
+        "setSamples",
+        "setTarget",
+        "setUnit",
+        "sizeHint",
+        "target",
+        "unit"
       ]
     },
     "CalendarPicker": {

@@ -1,6 +1,8 @@
 """industrial —— 工业控制类控件（自绘，无额外依赖）"""
+from .alarm_bar import AlarmBar
 from .bar_meter import BarMeter
 from .base import STATE_COLORS, STATE_LABELS, IndustrialWidget, LampState, stateColor
+from .ct_histogram import CTHistogram
 from .cycle_timer import CycleTimer
 from .dial_gauge import DialGauge
 from .level_meter import DEFAULT_ZONES, LevelMeter
@@ -30,4 +32,6 @@ __all__ = [
     'DEFAULT_BANDS',
     'VerdictPanel',
     'CycleTimer',
+    'AlarmBar',
+    'CTHistogram',
 ]

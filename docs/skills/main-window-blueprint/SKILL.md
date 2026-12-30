@@ -1,7 +1,7 @@
 ---
 name: pulsewidgets-main-window
 description: 用 pulsewidgets（PySide6 / MIT）快速搭工业上位机主窗体。给出一份 JSON 蓝图即得可运行主窗（host/panel/menu/toolbar/dock/studio/tray 七种壳）；平替 pulseui 只换包名。
-version: 0.3.1
+version: 0.3.2
 ---
 
 # 用 pulsewidgets 搭工业上位机主窗体
@@ -46,9 +46,17 @@ win.show()
 
 一张页面分三层，别把卡片平铺进 grid：
 
-1. **KPI 条**：3 张卡一行，`min_height` 取 170~180（脉冲串要 112 才不会裁刻度）；
-2. **主区**：左边波形/趋势 `stretch 3`，右边一列判定 + 负载，每张 `min_height` 170~190；
+0. **报警条**（可选但很值）：页面第一行放一条 `AlarmBar`，高 41（`compact` 约 33），
+   写"当前最该被看见的那件事"——`level`（error/warning/ok/info）+ 文案 + 时间 + `count` 条数胶囊；
+   `error` 自带呼吸，不用自己写定时器。
+1. **KPI 条**：3 张卡一行，`min_height` 取 170~180（脉冲串放卡里要 132 才不会裁刻度）；
+2. **主区**：左边波形/趋势 `stretch 3`，右边一列判定 + 负载，每张 `min_height` 170~200；
+   窄栏（320 左右）里放 `CTHistogram` 看节拍分布很合适（上限药丸会自动挪位）；
 3. **状态条**：走 `footer`，别塞进页面。
+
+想让界面一眼"像产线在跑"，靠的是这几处语义，不是配色：KPI 卡补"良品 1247 · 不良 37"、
+趋势挂 `"calls": [["setThresholds", [[[-35, "#b02a1f", "噪声上限"]]]]]`、
+判定卡下面写"NG 主因：气隙超差 18 · 装配偏心 11"、负载卡写"报警上限：主轴 85% · 气耗 120 L/min"。
 
 ```python
 {"type": "column", "spacing": 10, "items": [
@@ -93,7 +101,7 @@ win.show()
 - `exportBlueprintPython(spec) -> str`：**SPEC 常量 + build 调用**（不是展开式）
 - `blueprintSchema()`、`blueprintWidgetSpecs()`、`BLUEPRINT_WIDGETS`、`BLUEPRINT_EXAMPLE`
 
-## 37 个可用控件（`widget` 取值，`blueprintWidgetSpecs()` 为准）
+## 39 个可用控件（`widget` 取值，`blueprintWidgetSpecs()` 为准）
 
 按钮/输入：`PrimaryPushButton` `PushButton` `TransparentPushButton` `ToolButton` `SwitchButton`
 `CheckBox` `ComboBox` `LineEdit` `SearchLineEdit` `SpinBox`
@@ -101,9 +109,9 @@ win.show()
 展示：`BodyLabel` `StrongBodyLabel` `CaptionLabel` `SubtitleLabel` `TitleLabel` `LargeTitleLabel`
 `ProgressBar` `ProgressRing` `Slider` `TableWidget` `SimpleCardWidget` `HeaderCardWidget`
 
-工业/脉冲：`StatusLamp` `SignalTower` `CycleTimer` `BarMeter` `LevelMeter` `DialGauge` `TankGauge`
-`SpectrumBars` `TrendChart` `WaveScope` `VerdictPanel` `PulseTrain` `PulseRing` `PulseBeacon`
-`PulseMark`
+工业/脉冲：`StatusLamp` `SignalTower` `CycleTimer` `AlarmBar` `CTHistogram` `BarMeter` `LevelMeter`
+`DialGauge` `TankGauge` `SpectrumBars` `TrendChart` `WaveScope` `VerdictPanel` `PulseTrain`
+`PulseRing` `PulseBeacon` `PulseMark`
 
 ## 六个坑
 

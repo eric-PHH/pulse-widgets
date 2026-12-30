@@ -4,10 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.2] - 2026-12-30
 
 ### Added
 
+- `AlarmBar` — the line-level alarm strip: level colour + icon + message + time + a count pill,
+  with a breathing `error` state; `compact` variant for dense layouts (`setAlarm`, `clear`).
+- `CTHistogram` — cycle-time spread: binned bars, a mean line, a red CT limit with a pill label,
+  bins past the limit tinted red, and samples / mean / P95 in the header (`setSamples`, `addSample`).
+- Both widgets are registered in `buildFromBlueprint` (39 widgets now), exported from
+  `pulsewidgets.widgets`, and covered by `tests/test_alarm_ct_widgets.py`.
 - `examples/templates/` — **template launcher** demo (`app.py` + `app.md` + `run.bat` /
   `build.bat` / `templates.spec`): lists the nine templates, opens the selected shell as its own
   window via `buildFromBlueprint`, and shows the copyable Python source or JSON spec for it.
@@ -17,27 +23,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `TrendChart` grid ticks now also appear on negative spans (the old `int()` truncation dropped
+  every tick below zero), the time axis shows `0s` instead of `-0s`, and threshold labels are
+  drawn as pills above the line instead of bare text over it — mirrors `pulseui`.
+- The nine template specs gained industrial semantics: an alarm strip on the overview / scope /
+  canvas pages, KPI captions (target, last piece, NG main cause), a `-35 dB` threshold line on
+  every trend, and a CT histogram in the narrow parameter dock.
 - **Nine templates re-laid-out as industrial three bands** (KPI row → main area → status bar):
-  the KPI row now uses 176 px cards (a `CycleTimer`/`PulseTrain` inside one was being clipped),
-  the main area keeps `stretch 3` trend plus a `stretch 1` verdict/load column, and every card
-  sets `fill: True` so content no longer sticks to the top half.
-- `TrendChart` inside a template screenshot is seeded by `tools/render_templates.py`, so the
-  published images show curves instead of an empty grid; nine light + three dark template
-  screenshots regenerated.
-- `docs/blueprint.md` / `docs/skills/main-window-blueprint/SKILL.md` gained a three-band layout
-  recipe and the "layout keys must go inside `{"card": {...}}`" pitfall, which is what produced
-  the empty grid column and the clipped pulse train in the old images.
-
-### Fixed
-
-- `buildLayout` now reads `stretch` / `row_span` / `column_span` / `align` / size keys from the
-  card object (`item["card"]`) as well as from the item, so `column_span` written inside a card
-  is no longer silently dropped.
+  the KPI row uses 176 px cards (a `CycleTimer`/`PulseTrain` inside one was being clipped), the
+  main area keeps a `stretch 3` trend plus a `stretch 1` verdict/load column, and every card sets
+  `fill: True` so content no longer sticks to the top half.
 
 ## [0.3.1] - 2026-12-29
-
 ### Added
-
 - **JSON blueprint layer** (`pulsewidgets.scaffold`, also at the package root as
   `buildFromBlueprint` / `populateBlueprint` / `exportBlueprintPython` / `blueprintSchema` /
   `blueprintWidgetSpecs`, plus `BLUEPRINT_EXAMPLE` and `BLUEPRINT_WIDGETS`). Independent MIT
@@ -58,20 +56,15 @@ All notable changes to this project are documented here. The format follows
 - `docs/blueprint.md` and `docs/skills/main-window-blueprint/SKILL.md` (AI-facing cheat sheet).
 - `tests/test_blueprint.py`: builds and exports all nine published templates from
   `../docs/templates.json`.
-
 ## [Unreleased]
-
 ## [0.3.0] - 2026-12-29
-
 ### Added
-
 - **Five more window shells** (`pulsewidgets.scaffold`, exported from the package root):
   `MenuShell` (menu bar + page stack), `ToolBarShell` (tool strip with a right-aligned widget bay),
   `DockShell` (central `QTabWidget` + four-way `QDockWidget`s), `StudioShell` (tool box + options
   bar + canvas + panel column) and `TrayShell` (`QSystemTrayIcon` + tray menu, closing hides the
   window). Signatures mirror `pulseui.scaffold.shells`, so swapping the package name still works;
   icons are `QIcon` only (no bundled `PulseIcon`).
-
 - **`HostShell` / `PanelShell` main-window scaffolds** (`pulsewidgets.scaffold`, also exported
   from the package root): `HostShell` is a multi-page production host window — sidebar, header with
   a state lamp and command buttons, page stack, and a status footer with an optional clock;
@@ -83,7 +76,6 @@ All notable changes to this project are documented here. The format follows
   `tests/test_shell_scaffold.py`. The JSON blueprint tooling (`buildFromBlueprint`,
   `exportBlueprintPython`, `blueprintSchema`) and the Designer stay `pulseui`-only for now, with
   the reason documented in `docs/compat.md`.
-
 - **Four more industrial widgets**, written natively (no pulseui code is shared): `LevelMeter`
   (segmented LED level meter — per-zone colours, peak hold, OVL flag, 1..n channels),
   `SpectrumBars` (1/3-octave spectrum with a dB grid, peak line and
@@ -121,11 +113,8 @@ All notable changes to this project are documented here. The format follows
   channel-1 crossing, with `triggerEdge` `"rise"` / `"fall"`; and `setRunning(False)` / `single()`
   freeze the sweep while the read-outs stay on screen. The in-screen badge shows `RUN` / `STOP`
   plus the time base, and is skipped when the plot is shorter than 110 px so small tiles stay clean.
-
 ## [0.2.0] — 2026-12-28
-
 ### Added
-
 - **pulseui spellings on the package root.** `from pulsewidgets import PushButton,
   PrimaryPushButton, TransparentPushButton, ToolButton, TransparentToolButton, SwitchButton,
   RoundMenu, TabWidget, BreadcrumbBar, FramelessMainWindow, Theme, setTheme, toggleTheme,
@@ -231,7 +220,6 @@ All notable changes to this project are documented here. The format follows
 - Gallery: a `卡片与切换` page (cards, badges, both switchers, two sliders) and an
   `工业控件` page (lamps, signal tower, meters, gauges, trend chart), plus
   `tools/render_cards.py` and `docs/images/cards-{light,dark}.png`.
-
 - `FramelessWindow` — main window without the system frame: self-drawn `TitleBar`, DWM
   shadow, 8-way resize, Win11 snap layouts, Mica / Mica Alt / Acrylic backdrops with a
   Windows 10 acrylic fallback, dark title bar and theme-synced caption colours. Falls back
@@ -251,9 +239,7 @@ All notable changes to this project are documented here. The format follows
 - `ControlWidget` — public base class with theme subscription and interaction state for
   your own controls.
 - Gallery page `基础控件 Buttons & Inputs`.
-
 ### Changed
-
 - `Theme` members now carry pulseui's values — `Theme.LIGHT.value == "Light"` instead of
   `"light"`, so serialised themes and `pulseui`'s own enum compare equal.
   `setTheme("dark")` / `setTheme(Theme.DARK)` behave exactly as before.
@@ -277,13 +263,9 @@ All notable changes to this project are documented here. The format follows
   package name and nothing else, colours included. `system_accent()` is unaffected: it
   still reports the accent Windows is actually using, and `follow_system_accent()` still
   overrides the default on purpose.
-
 ## [0.1.0] — 2026-12-24
-
 First public release.
-
 ### Added
-
 - `LiveLineChart` — multi-series streaming line chart with sliding time window, fixed or
   auto Y range, threshold bands, hover crosshair, legend, pause/freeze, min/max envelope
   downsampling for dense data.
@@ -307,8 +289,6 @@ First public release.
   themes, layer-boundary enforcement, idle-repaint and dense-paint performance guards.
 - Packaging: PEP 621 metadata, PEP 561 `py.typed`, MIT license, GitHub Actions CI and
   trusted-publishing release workflow.
-
 [Unreleased]: https://github.com/eric-PHH/pulse-widgets/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.2.0
 [0.1.0]: https://github.com/eric-PHH/pulse-widgets/releases/tag/v0.1.0
-
