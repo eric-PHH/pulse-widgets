@@ -123,3 +123,7 @@ win.show()
 6. 深色/浅色走 `setTheme`；截图脚本不要设 `QT_QPA_PLATFORM`，否则中文变方块（pytest 里才用 offscreen）。
 7. `{"card": {...}}` 的布局键要写在卡片内层（`{"card": {"title": ..., "stretch": 2, "column_span": 2}}`）；
    写在外层 `{"card": {...}, "stretch": 2}` 会被忽略 —— 这就是模板里 grid 右侧空格、脉冲被卡边裁掉的老原因。
+
+## 深浅两套
+
+同一份 spec 用 `--dark` 渲一遍就是深色版：`python tools/render_templates.py --dark`。壳层的页签条、停靠面板、菜单栏都按 token 上色，切 `ThemeManager.instance().set_theme("dark")` 之后不需要重建界面。

@@ -256,10 +256,13 @@ class LevelMeter(IndustrialWidget):
 
         segmentGap = 2.0
         segmentH = max(2.0, (area.height() - segmentGap * (self._segments - 1)) / self._segments)
-        barW = max(6.0, (area.width() - 6 * (self._channels - 1)) / self._channels)
+        barW = max(6.0, min(26.0, (area.width() - 6 * (self._channels - 1))
+                             / self._channels))
+        totalW = barW * self._channels + 6 * (self._channels - 1)
+        originX = area.center().x() - totalW / 2.0
 
         for channel in range(self._channels):
-            left = area.left() + channel * (barW + 6)
+            left = originX + channel * (barW + 6)
 
             # 熄灭的段：整列先铺一层槽底，省掉逐段求色
             painter.setPen(Qt.NoPen)

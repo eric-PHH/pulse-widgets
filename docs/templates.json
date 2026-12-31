@@ -628,7 +628,21 @@
                               "name": "takt",
                               "title": "节拍",
                               "target": 2.0,
-                              "stretch": 1
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setElapsed",
+                                  [
+                                    1.96
+                                  ]
+                                ],
+                                [
+                                  "setDecimals",
+                                  [
+                                    2
+                                  ]
+                                ]
+                              ]
                             },
                             {
                               "widget": "CaptionLabel",
@@ -1088,7 +1102,21 @@
                           "title": "本件耗时",
                           "target": 2.0,
                           "min_height": 84,
-                          "max_height": 100
+                          "max_height": 100,
+                          "calls": [
+                            [
+                              "setElapsed",
+                              [
+                                1.96
+                              ]
+                            ],
+                            [
+                              "setDecimals",
+                              [
+                                2
+                              ]
+                            ]
+                          ]
                         },
                         {
                           "widget": "CaptionLabel",
@@ -1421,7 +1449,21 @@
                               "name": "takt",
                               "title": "节拍",
                               "target": 2.0,
-                              "stretch": 1
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setElapsed",
+                                  [
+                                    1.96
+                                  ]
+                                ],
+                                [
+                                  "setDecimals",
+                                  [
+                                    2
+                                  ]
+                                ]
+                              ]
                             },
                             {
                               "widget": "CaptionLabel",
@@ -1759,10 +1801,27 @@
                               "green": true
                             },
                             {
-                              "widget": "StatusLamp",
-                              "name": "run",
-                              "text": "运行",
-                              "state": "run"
+                              "type": "column",
+                              "spacing": 6,
+                              "items": [
+                                {
+                                  "widget": "StatusLamp",
+                                  "name": "run",
+                                  "text": "运行",
+                                  "state": "run"
+                                },
+                                {
+                                  "widget": "StatusLamp",
+                                  "name": "probe",
+                                  "text": "检测",
+                                  "state": "ok"
+                                },
+                                {
+                                  "widget": "CaptionLabel",
+                                  "text": "3 工位在线 · 采集 48 kHz"
+                                }
+                              ],
+                              "stretch": 1
                             }
                           ]
                         },
@@ -1916,6 +1975,136 @@
                         },
                         "stretch": 1,
                         "min_height": 240
+                      }
+                    }
+                  ],
+                  "stretch": 1
+                },
+                {
+                  "type": "row",
+                  "spacing": 10,
+                  "items": [
+                    {
+                      "card": {
+                        "title": "节拍分布",
+                        "fill": true,
+                        "layout": {
+                          "type": "column",
+                          "spacing": 10,
+                          "items": [
+                            {
+                              "widget": "CTHistogram",
+                              "name": "ct",
+                              "unit": "s",
+                              "target": 2.0,
+                              "bins": 12,
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setSamples",
+                                  [
+                                    [
+                                      1.84,
+                                      1.9,
+                                      1.96,
+                                      1.92,
+                                      1.98,
+                                      2.02,
+                                      2.06,
+                                      1.88,
+                                      1.94,
+                                      2.1,
+                                      1.86,
+                                      1.99,
+                                      1.95,
+                                      1.97,
+                                      2.03,
+                                      1.91
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        "stretch": 3,
+                        "min_height": 176
+                      }
+                    },
+                    {
+                      "card": {
+                        "title": "频谱 / 电平",
+                        "fill": true,
+                        "layout": {
+                          "type": "row",
+                          "spacing": 14,
+                          "items": [
+                            {
+                              "widget": "SpectrumBars",
+                              "name": "spectrum",
+                              "stretch": 1,
+                              "calls": [
+                                [
+                                  "setValues",
+                                  [
+                                    [
+                                      -52,
+                                      -47,
+                                      -41,
+                                      -36,
+                                      -30,
+                                      -27,
+                                      -33,
+                                      -38,
+                                      -44,
+                                      -49,
+                                      -55,
+                                      -58,
+                                      -60,
+                                      -58,
+                                      -56,
+                                      -54
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            },
+                            {
+                              "widget": "LevelMeter",
+                              "name": "mic",
+                              "text": "MIC / LINE",
+                              "minimum": -60,
+                              "maximum": 0,
+                              "unit": "dB",
+                              "value": -38,
+                              "stretch": 1,
+                              "max_width": 200,
+                              "calls": [
+                                [
+                                  "setChannels",
+                                  [
+                                    2
+                                  ]
+                                ],
+                                [
+                                  "setValues",
+                                  [
+                                    -38,
+                                    -44
+                                  ]
+                                ],
+                                [
+                                  "setPeakHold",
+                                  [
+                                    true
+                                  ]
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        "stretch": 3,
+                        "min_height": 176
                       }
                     }
                   ],
@@ -2316,8 +2505,8 @@
               "widget": "WaveScope",
               "name": "scope",
               "kind": "pulse",
-              "frequency": 8.0,
-              "duty": 0.18,
+              "frequency": 5.0,
+              "duty": 0.12,
               "triggerLevel": 0.45,
               "stretch": 1
             }
@@ -2335,25 +2524,33 @@
                   "widget": "BarMeter",
                   "name": "amp",
                   "text": "幅值",
-                  "maximum": 100,
-                  "unit": "%",
-                  "value": 45
+                  "maximum": 1.0,
+                  "unit": " V",
+                  "value": 0.82,
+                  "calls": [
+                    [
+                      "setDecimals",
+                      [
+                        2
+                      ]
+                    ]
+                  ]
                 },
                 {
                   "widget": "BarMeter",
                   "name": "width",
                   "text": "脉宽",
-                  "maximum": 100,
-                  "unit": "%",
-                  "value": 12
+                  "maximum": 30.0,
+                  "unit": " ms",
+                  "value": 15
                 },
                 {
                   "widget": "BarMeter",
                   "name": "period",
                   "text": "周期",
-                  "maximum": 100,
-                  "unit": "%",
-                  "value": 100
+                  "maximum": 200.0,
+                  "unit": " ms",
+                  "value": 125
                 }
               ]
             }
@@ -2470,7 +2667,15 @@
               "title": "本次运行",
               "target": 3600.0,
               "min_height": 92,
-              "max_height": 104
+              "max_height": 104,
+              "calls": [
+                [
+                  "setElapsed",
+                  [
+                    2535.0
+                  ]
+                ]
+              ]
             },
             {
               "widget": "TrendChart",

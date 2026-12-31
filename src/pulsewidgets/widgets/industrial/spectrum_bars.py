@@ -7,6 +7,8 @@ colour or coloured by level.
 
 from __future__ import annotations
 
+import math
+
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFontMetrics, QLinearGradient, QPainter
 from PySide6.QtWidgets import QSizePolicy
@@ -184,7 +186,9 @@ class SpectrumBars(IndustrialWidget):
         plot = self._plotRect()
 
         # dB 网格与刻度
-        step = niceStep(self._maximum - self._minimum, 4)
+        # 刻度条数跟着控件高度走，矮控件上不叠字
+        maxLabels = max(2, int(plot.height() / max(12.0, fm.height() + 4)))
+        step = niceStep(self._maximum - self._minimum, min(5, max(3, maxLabels)))
         value = self._minimum
         painter.setFont(self.font())
         while value <= self._maximum + 1e-9:
@@ -200,6 +204,8 @@ class SpectrumBars(IndustrialWidget):
         # 柱与峰值
         count = len(self._bands)
         barW = max(2.0, (plot.width() - self._gap * (count - 1)) / count)
+        labelW = max((fm.horizontalAdvance(b) for b in self._bands), default=0) + 6
+        stride = max(1, int(math.ceil(labelW / max(1.0, barW + self._gap))))
         for index, band in enumerate(self._bands):
             left = plot.left() + index * (barW + self._gap)
             fraction = self._fraction(self._values[index])
@@ -223,8 +229,8 @@ class SpectrumBars(IndustrialWidget):
                 painter.setPen(drawPen(withAlpha(textColor(), 200), 1.4, roundCap=True))
                 painter.drawLine(QPointF(left, py), QPointF(left + barW, py))
 
-            # 频标：柱太窄时隔一个显示，避免叠字
-            if barW >= 22 or index % 2 == 0:
+            # 频标：按字宽算抽稀步长，柱再窄也不会叠字
+            if index % stride == 0:
                 painter.setPen(subTextColor())
                 painter.drawText(
                     QRectF(left - self._gap / 2, plot.bottom() + 3, barW + self._gap, fm.height()),

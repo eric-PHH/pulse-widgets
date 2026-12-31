@@ -112,7 +112,7 @@ class PulseTrain(IndustrialWidget):
         width = float(self.width())
         height = float(self.height())
         header = max(18.0, height * 0.24)
-        area = QRectF(10.0, header + 4.0, max(10.0, width - 20.0),
+        area = QRectF(22.0, header + 4.0, max(10.0, width - 32.0),
                       max(20.0, height - header - 14.0))
 
         # 读数行
@@ -123,7 +123,7 @@ class PulseTrain(IndustrialWidget):
         readout = (f'周期 {formatValue(self._period, 2)} {self._unit}    '
                    f'占空 {round(self._duty * 100)}% ({formatValue(self._period * self._duty, 3)} '
                    f'{self._unit})    脉冲 {self._pulses}')
-        p.drawText(QRectF(10.0, 0, width - 20.0, header), Qt.AlignVCenter | Qt.AlignLeft, readout)
+        p.drawText(QRectF(22.0, 0, width - 32.0, header), Qt.AlignVCenter | Qt.AlignLeft, readout)
 
         # 轨道
         p.setPen(Qt.NoPen)
@@ -194,8 +194,10 @@ class PulseTrain(IndustrialWidget):
         font.setPointSizeF(max(6.0, header * 0.4))
         p.setFont(font)
         p.setPen(subTextColor())
-        p.drawText(QRectF(2.0, area.top() - 2.0, 12.0, 10.0), Qt.AlignLeft | Qt.AlignTop, '1')
-        p.drawText(QRectF(2.0, area.bottom() - 10.0, 12.0, 10.0), Qt.AlignLeft | Qt.AlignTop, '0')
+        p.drawText(QRectF(2.0, area.top() - 2.0, 16.0, 12.0),
+                   Qt.AlignRight | Qt.AlignVCenter, '1')
+        p.drawText(QRectF(2.0, area.bottom() - 12.0, 16.0, 12.0),
+                   Qt.AlignRight | Qt.AlignVCenter, '0')
 
         # 外框
         p.setPen(drawPen(borderColor(), 1.0))

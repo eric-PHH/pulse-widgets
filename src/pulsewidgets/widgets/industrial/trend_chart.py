@@ -255,12 +255,12 @@ class TrendChart(IndustrialWidget):
             painter.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y))
             if label:
                 painter.setFont(smallFont)
-                boxW = fm.horizontalAdvance(label) + 10
+                boxW = fm.horizontalAdvance(label) + 14
                 boxH = fm.height() + 2
                 top = y - boxH - 3
                 if top < plot.top() + 1:
                     top = y + 3
-                box = QRectF(plot.right() - boxW - 2, top, boxW, boxH)
+                box = QRectF(plot.left() + 4, top, boxW, boxH)
                 painter.setPen(Qt.NoPen)
                 painter.setBrush(surfaceColor())
                 painter.drawRoundedRect(box, 3, 3)

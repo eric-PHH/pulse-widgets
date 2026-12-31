@@ -164,17 +164,17 @@ class SignalTower(IndustrialWidget):
             painter.setBrush(grad)
             painter.setPen(drawPen(withAlpha(color.darker(120), 210), 1.0))
         else:
-            # 熄灭段：降饱和 + 提亮（深色主题则压暗），只留一点色相，避免"脏"
+            # 熄灭段：去饱和压成灰罩，只留一丝色相；否则三只灯看着像全亮
             hue, sat, light, alpha = color.getHslF()
             if self._isDark():
-                off = QColor.fromHslF(hue, sat * 0.34, 0.24, alpha)
+                off = QColor.fromHslF(hue, sat * 0.22, 0.26, alpha)
             else:
-                off = QColor.fromHslF(hue, sat * 0.78, 0.44, alpha)
+                off = QColor.fromHslF(hue, sat * 0.20, 0.80, alpha)
             grad = QLinearGradient(rect.topLeft(), rect.bottomLeft())
-            grad.setColorAt(0.0, off.lighter(106))
-            grad.setColorAt(1.0, off.darker(104))
+            grad.setColorAt(0.0, off.lighter(104))
+            grad.setColorAt(1.0, off.darker(108))
             painter.setBrush(grad)
-            painter.setPen(drawPen(withAlpha(color, 90), 1.0))
+            painter.setPen(drawPen(withAlpha(borderColor(), 150), 1.0))
 
         painter.drawPath(path)
 
